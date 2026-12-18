@@ -1,0 +1,52 @@
+services:
+  redis:
+    image: redis:7.4-alpine
+    container_name: engagepilot-redis
+    restart: unless-stopped
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --maxmemory-policy
+      - noeviction
+    ports:
+      - "6379:6379"
+    volumes:
+      - engagepilot_redis_data:/data
+    healthcheck:
+      test:
+        - CMD
+        - redis-cli
+        - ping
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  knowledge-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    container_name: engagepilot-knowledge-worker
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: ${DOCKER_DATABASE_URL}
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_KNOWLEDGE_QUEUE: knowledge
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      redis:
+        condition: service_healthy
+    command:
+      - celery
+      - -A
+      - app.tasks.celery_app:celery_app
+      - worker
+      - --loglevel=INFO
+      - --queues=knowledge
+      - --concurrency=2
+
+volumes:
+  engagepilot_redis_data:

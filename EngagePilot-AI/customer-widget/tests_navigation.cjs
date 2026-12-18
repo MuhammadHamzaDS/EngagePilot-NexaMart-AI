@@ -1,0 +1,15 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const source = fs.readFileSync(path.join(__dirname, 'dist', 'engagepilot-widget.js'), 'utf8');
+const snippet = source.match(/  function requestedStorePage\(message\) \{[\s\S]*?\n  \}/);
+assert.ok(snippet, 'Navigation resolver exists');
+const resolve = new Function(`${snippet[0]}\nreturn requestedStorePage;`)();
+assert.equal(resolve('open product page').path, '/products');
+assert.equal(resolve('home page par jana hai').path, '/');
+assert.equal(resolve('show me the cart page').path, '/cart');
+assert.equal(resolve('take me to my orders page').path, '/orders');
+assert.equal(resolve('add product to cart'), null, 'Cart write request must go to AI');
+assert.equal(resolve('what is the return policy?'), null, 'RAG request must go to AI');
+assert.equal(resolve('open https://evil.example'), null, 'External URLs are not navigated');
+console.log('7 navigation checks passed.');

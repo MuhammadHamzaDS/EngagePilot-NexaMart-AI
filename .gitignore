@@ -1,0 +1,106 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+service-account*.json
+
+# Python environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node.js
+node_modules/
+dist/
+build/
+.vite/
+.next/
+coverage/
+
+# Databases and backups
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql
+*.backup
+*.bak
+*.bak.*
+*.zip
+*.rar
+*.7z
+*backup*/
+backups/
+
+# Private media and customer uploads
+media/
+uploads/
+customer_photos/
+generated_images/
+tryon_results/
+sessions/
+data/
+
+# AI model weights
+*.task
+*.onnx
+*.pt
+*.pth
+*.safetensors
+*.tflite
+*.h5
+
+# Logs and temporary files
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.pid
+
+# Django generated files
+staticfiles/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Testing artifacts
+test-results/
+playwright-report/
+
+# Local development backups
+*.bak*
+*.backup*
+*.*_backup*
+*_backup_*/
+
+# Database backups
+*.dump
+*.sqlite3
+*.sqlite3-journal
+
+# Private keys
+*.pem
+*.key
+*.p12
+*.pfx
+

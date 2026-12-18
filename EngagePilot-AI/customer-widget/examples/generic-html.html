@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EngagePilot Generic Website Example</title>
+</head>
+<body>
+  <h1>Your existing website</h1>
+  <p>The widget floats above the site and does not require React.</p>
+
+  <script
+    src="../dist/engagepilot-widget.js"
+    data-engagepilot
+    data-connection-id="PUBLIC_CONNECTION_ID"
+    data-bridge-url="http://127.0.0.1:8001/api/v1/widget"
+    data-identity-bridge-url="http://127.0.0.1:8000/api/integrations/engagepilot/widget/customer-session/"
+    data-auth-token-storage-key="access_token"
+    data-exclude-paths="/login,/register,/forgot-password,/reset-password,/verify-email,/admin"
+    data-position="bottom-right"
+    data-accent="#C6FF3D"
+    data-demo="false"
+  ></script>
+</body>
+</html>

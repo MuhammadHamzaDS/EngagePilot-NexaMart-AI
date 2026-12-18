@@ -1,0 +1,15 @@
+from django.conf import settings
+from django.db import migrations, models
+import django.db.models.deletion
+import django.utils.timezone
+
+
+class Migration(migrations.Migration):
+    initial = True
+    dependencies = [migrations.swappable_dependency(settings.AUTH_USER_MODEL), ("orders", "0001_initial")]
+    operations = [
+        migrations.CreateModel(name="WhatsAppLinkCode", fields=[("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")), ("digest", models.CharField(max_length=64, unique=True)), ("expires_at", models.DateTimeField()), ("created_at", models.DateTimeField(default=django.utils.timezone.now)), ("notifications_opt_in", models.BooleanField(default=False)), ("customer", models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name="engagepilot_whatsapp_code", to=settings.AUTH_USER_MODEL))]),
+        migrations.CreateModel(name="WhatsAppCustomerLink", fields=[("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")), ("phone_number_id", models.CharField(max_length=64)), ("wa_id", models.CharField(max_length=32)), ("notifications_opt_in", models.BooleanField(default=False)), ("linked_at", models.DateTimeField(default=django.utils.timezone.now)), ("customer", models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name="engagepilot_whatsapp_links", to=settings.AUTH_USER_MODEL))], options={"constraints": [models.UniqueConstraint(fields=["phone_number_id", "wa_id"], name="uq_ep_wa_sender")]}),
+        migrations.CreateModel(name="AgentCheckoutReceipt", fields=[("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")), ("idempotency_key", models.CharField(max_length=160)), ("created_at", models.DateTimeField(default=django.utils.timezone.now)), ("customer", models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to=settings.AUTH_USER_MODEL)), ("order", models.ForeignKey(null=True, on_delete=django.db.models.deletion.PROTECT, to="orders.order"))], options={"constraints": [models.UniqueConstraint(fields=["customer", "idempotency_key"], name="uq_ep_agent_checkout")]}),
+        migrations.CreateModel(name="WhatsAppOrderNotification", fields=[("id", models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name="ID")), ("status", models.CharField(default="pending", max_length=20)), ("attempts", models.PositiveSmallIntegerField(default=0)), ("next_attempt_at", models.DateTimeField(default=django.utils.timezone.now)), ("error", models.CharField(blank=True, max_length=240)), ("created_at", models.DateTimeField(default=django.utils.timezone.now)), ("sent_at", models.DateTimeField(null=True)), ("link", models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to="engagepilot_integration.whatsappcustomerlink")), ("order", models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to="orders.order"))], options={"constraints": [models.UniqueConstraint(fields=["order", "link"], name="uq_ep_wa_order_notice")]})
+    ]

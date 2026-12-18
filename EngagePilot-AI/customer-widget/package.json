@@ -1,0 +1,15 @@
+{
+  "name": "@engagepilot/customer-widget",
+  "version": "0.3.2",
+  "private": true,
+  "description": "Standalone Shadow DOM customer widget for EngagePilot AI.",
+  "files": [
+    "dist",
+    "examples",
+    "docs",
+    "README.md"
+  ],
+  "scripts": {
+    "check": "node --check dist/engagepilot-widget.js"
+  }
+}

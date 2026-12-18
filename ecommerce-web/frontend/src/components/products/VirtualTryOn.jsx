@@ -1,0 +1,229 @@
+import React, { useEffect, useState } from "react";
+import apiClient from "../../api/client";
+import "./VirtualTryOn.css";
+
+export default function VirtualTryOn({ product, productImage, isAuthenticated }) {
+  const [open, setOpen] = useState(false);
+  const [photo, setPhoto] = useState(null);
+  const [preview, setPreview] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [result, setResult] = useState("");
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!photo) {
+      setPreview("");
+      return;
+    }
+
+    const url = URL.createObjectURL(photo);
+    setPreview(url);
+
+    return () => URL.revokeObjectURL(url);
+  }, [photo]);
+
+  function reset() {
+    setPhoto(null);
+    setConsent(false);
+    setResult("");
+    setError("");
+  }
+
+  function selectPhoto(event) {
+    const file = event.target.files?.[0];
+    setError("");
+    setResult("");
+    setPhoto(null);
+    setConsent(false);
+
+    if (!file) return;
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      setError("Please upload a JPG, PNG or WEBP image.");
+      return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      setError("Maximum image size is 10 MB.");
+      return;
+    }
+
+    setPhoto(file);
+  }
+
+  async function generate() {
+    if (!photo || !consent || loading) return;
+
+    setLoading(true);
+    setError("");
+    setResult("");
+
+    try {
+      const data = new FormData();
+      data.append("photo", photo);
+      data.append("consent", "true");
+
+      const response = await apiClient.post(
+        `/virtual-tryon/generate/${product.id}/`,
+        data,
+        { timeout: 180000 }
+      );
+
+      const image = response.data?.result_image;
+
+      if (!image || !image.startsWith("data:image/jpeg;base64,")) {
+        throw new Error("Invalid AI result.");
+      }
+
+      setResult(image);
+    } catch (err) {
+      setError(
+        err.response?.data?.error ||
+        "Unable to generate your try-on. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  if (!["MEN", "WOMEN", "UNISEX"].includes(product.gender)) {
+    return null;
+  }
+
+  return (
+    <div className="nx-vto">
+      <button
+        type="button"
+        className="nx-vto-launch"
+        onClick={() => setOpen(true)}
+      >
+        AI Virtual Try-On
+        <small>Discover your new look</small>
+      </button>
+
+      {open && (
+        <div className="nx-vto-overlay">
+          <section
+            className="nx-vto-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label="AI Virtual Try-On"
+          >
+            <button
+              type="button"
+              className="nx-vto-close"
+              disabled={loading}
+              onClick={() => {
+                reset();
+                setOpen(false);
+              }}
+              aria-label="Close"
+            >
+              X
+            </button>
+
+            <span className="nx-vto-label">NEXAMART AI STUDIO</span>
+            <h2>Try It On. Virtually.</h2>
+            <p>Preview how {product.name} could look on you.</p>
+
+            {!isAuthenticated ? (
+              <p>Please sign in to use Virtual Try-On.</p>
+            ) : (
+              <>
+                <div className="nx-vto-grid">
+                  <div>
+                    <h4>Your Photo</h4>
+
+                    <label className="nx-vto-upload">
+                      {preview ? (
+                        <img src={preview} alt="Your uploaded photo" />
+                      ) : (
+                        <span>
+                          Upload your photo
+                          <small>JPG, PNG, WEBP - Max 10 MB</small>
+                        </span>
+                      )}
+
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        onChange={selectPhoto}
+                        disabled={loading}
+                      />
+                    </label>
+                  </div>
+
+                  <div>
+                    <h4>Selected Outfit</h4>
+                    <div className="nx-vto-image">
+                      <img src={productImage} alt={product.name} />
+                    </div>
+                  </div>
+                </div>
+
+                <p className="nx-vto-tip">
+                  Use a clear, front-facing photo with good lighting.
+                  Only upload a photo you have permission to use.
+                </p>
+
+                <label className="nx-vto-consent">
+                  <input
+                    type="checkbox"
+                    checked={consent}
+                    disabled={loading}
+                    onChange={e => setConsent(e.target.checked)}
+                  />
+                  I consent to sending my photo to the external
+                  AI provider FASHN for virtual try-on processing.
+                </label>
+
+                <button
+                  type="button"
+                  className="nx-vto-generate"
+                  disabled={!photo || !consent || loading}
+                  onClick={generate}
+                >
+                  {loading ? "AI is creating your look..." : "Generate My Look"}
+                </button>
+
+                {loading && (
+                  <div className="nx-vto-loading" role="status">
+                    <div className="nx-vto-spinner" />
+                    Generating your AI outfit preview...
+                  </div>
+                )}
+
+                {error && (
+                  <p className="nx-vto-error" role="alert">{error}</p>
+                )}
+
+                {result && (
+                  <div className="nx-vto-result">
+                    <h3>Your AI Look</h3>
+                    <img src={result} alt="AI generated outfit preview" />
+
+                    <div className="nx-vto-actions">
+                      <a href={result} download="nexamart-tryon.jpg">
+                        Download Result
+                      </a>
+
+                      <button type="button" onClick={reset}>
+                        Try Again
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                <p className="nx-vto-tip">
+                  AI-generated visual preview. Actual fit, color
+                  and garment details may differ.
+                </p>
+              </>
+            )}
+          </section>
+        </div>
+      )}
+    </div>
+  );
+}

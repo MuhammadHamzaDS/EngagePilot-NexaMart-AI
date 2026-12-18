@@ -1,0 +1,28 @@
+{% comment %}
+  EngagePilot Shopify App Embed block.
+  In production these values should come from the installed Shopify app / app embed settings.
+{% endcomment %}
+<script
+  src="{{ 'engagepilot-widget.js' | asset_url }}"
+  data-engagepilot
+  data-connection-id="{{ block.settings.connection_id | escape }}"
+  data-bridge-url="{{ block.settings.bridge_url | escape }}"
+  data-position="{{ block.settings.position | default: 'bottom-right' }}"
+  data-accent="{{ block.settings.accent | default: '#C6FF3D' }}"
+></script>
+
+{% schema %}
+{
+  "name": "EngagePilot AI",
+  "target": "body",
+  "settings": [
+    { "type": "text", "id": "connection_id", "label": "Public connection ID" },
+    { "type": "text", "id": "bridge_url", "label": "Secure widget bridge URL" },
+    { "type": "select", "id": "position", "label": "Position", "default": "bottom-right", "options": [
+      { "value": "bottom-right", "label": "Bottom right" },
+      { "value": "bottom-left", "label": "Bottom left" }
+    ]},
+    { "type": "color", "id": "accent", "label": "Accent", "default": "#C6FF3D" }
+  ]
+}
+{% endschema %}

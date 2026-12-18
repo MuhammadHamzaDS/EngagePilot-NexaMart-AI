@@ -1,0 +1,36 @@
+name: Agent and PostgreSQL verification
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: nexamart_ci
+          POSTGRES_PASSWORD: local-ci-only
+          POSTGRES_DB: nexamart_agent_ci
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      SECRET_KEY: isolated-ci-test-key-not-for-deployment
+      DEBUG: 'False'
+      DB_NAME: nexamart_agent_ci
+      DB_USER: nexamart_ci
+      DB_PASSWORD: local-ci-only
+      DB_HOST: 127.0.0.1
+      DB_PORT: '5432'
+      NEXAMART_AGENT_TEST_ROOT: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements.txt -r reference_store/ecommerce-web/backend/requirements.txt
+      - run: python -m pytest -q
+      - run: python manage.py check
+        working-directory: reference_store/ecommerce-web/backend
+      - run: python manage.py test apps.engagepilot_integration --verbosity 2 --noinput
+        working-directory: reference_store/ecommerce-web/backend

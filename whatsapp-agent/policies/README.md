@@ -1,0 +1,1 @@
+Put business-owner-approved policy paragraphs in return.txt, delivery.txt, payment.txt, warranty.txt, privacy.txt. Separate paragraphs with a blank line. Never use invented policies. No policy defaults are included. Restart not needed. Do not put customer records here.

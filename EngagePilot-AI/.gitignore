@@ -1,0 +1,53 @@
+# PushPilot safety rules
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+credentials.json
+service-account*.json
+node_modules/
+dist/
+build/
+out/
+coverage/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.idea/
+
+# Local development snapshots
+step*-openapi.json
+
+# Local backups / temporary development artifacts
+.security-backup-*/
+*.bak
+*.bak_*
+patch_*.py
+auth_context.txt
+project-structure.txt
+FILE_MANIFEST.sha256
+
+# Local archives
+*.zip
+*.rar
+*.7z
+
+# Local snapshots
+step*-context.txt
+*-context.txt
+step*-openapi.json
+
+# Keep standalone EngagePilot widget distributable
+!customer-widget/dist/
+!customer-widget/dist/**

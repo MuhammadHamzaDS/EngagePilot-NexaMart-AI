@@ -1,0 +1,775 @@
+
+======================================================================
+FILE: app\agent_core\nodes.py
+FUNCTION: build_pre_routed_inventory_check
+======================================================================
+def build_pre_routed_inventory_check(
+    *,
+    state: AgentState,
+    available_capabilities: set[str],
+) -> dict[str, Any] | None:
+    """Pre-route an explicit live inventory check before LLM routing."""
+
+    if (
+        "inventory.check"
+        not in available_capabilities
+    ):
+        return None
+
+    latest_message = state.get(
+        "latest_message",
+        "",
+    )
+
+    if not isinstance(
+        latest_message,
+        str,
+    ):
+        return None
+
+    arguments = extract_inventory_check_arguments(
+        latest_message=latest_message,
+    )
+
+    if arguments is None:
+        return None
+
+    product_query = arguments[
+        "product_query"
+    ]
+
+    detected_language = detect_simple_language(
+        latest_message
+    )
+
+    return {
+        "route": "tool",
+        "capability_key": "inventory.check",
+        "arguments": arguments,
+        "normalized_user_request": (
+            f"Check stock for {product_query}"
+        ),
+        "detected_language": detected_language,
+        "response_language": detected_language,
+        "clarification_question": None,
+        "confidence": 1.0,
+        "decision_note": (
+            "An explicit live inventory check was deterministically "
+            "identified from a human product reference. The connected "
+            "store will resolve the trusted product or variant identifier."
+        ),
+    }
+
+======================================================================
+FILE: app\services\capability_argument_resolution.py
+FUNCTION: normalize_match_text
+======================================================================
+def normalize_match_text(
+        value: Any,
+    ) -> str:
+        """Normalize text for deterministic matching."""
+
+        if not isinstance(
+            value,
+            str,
+        ):
+            return ""
+
+        return " ".join(
+            value.casefold().split()
+        )
+
+======================================================================
+FILE: app\services\capability_argument_resolution.py
+FUNCTION: resolve_inventory_check
+======================================================================
+async def resolve_inventory_check(
+        self,
+        session: AsyncSession,
+        *,
+        connection_id: UUID,
+        input_payload: dict[str, Any],
+    ) -> dict[str, Any]:
+        """
+        Resolve inventory.check human product text through trusted store data.
+
+        The language model/router is never trusted to invent platform IDs.
+        Simple products may resolve to a product identifier. Products with
+        variants resolve to one exact variant; ambiguous variant selections
+        are rejected instead of guessed.
+        """
+
+        resolved_payload = dict(
+            input_payload
+        )
+
+        requested_quantity = resolved_payload.get(
+            "requested_quantity",
+            1,
+        )
+
+        if (
+            not isinstance(
+                requested_quantity,
+                int,
+            )
+            or isinstance(
+                requested_quantity,
+                bool,
+            )
+            or requested_quantity < 1
+        ):
+            raise CapabilityArgumentResolutionError(
+                "inventory.check requires requested_quantity to be "
+                "a positive whole number."
+            )
+
+        resolved_payload[
+            "requested_quantity"
+        ] = requested_quantity
+
+        item_id = self.normalize_text(
+            resolved_payload.get(
+                "item_id"
+            )
+        )
+
+        trusted_identifier_prefixes = (
+            "gid://",
+            "product:",
+            "variant:",
+        )
+
+        if (
+            item_id is not None
+            and item_id.lower().startswith(
+                trusted_identifier_prefixes
+            )
+        ):
+            resolved_payload[
+                "item_id"
+            ] = item_id
+            resolved_payload[
+                "resolution_source"
+            ] = "trusted_item_identifier"
+
+            return resolved_payload
+
+        product_query = self.normalize_text(
+            resolved_payload.get(
+                "product_query"
+            )
+        )
+
+        if product_query is None:
+            product_query = item_id
+
+        if product_query is None:
+            raise CapabilityArgumentResolutionError(
+                "A product name, SKU, or trusted item identifier is "
+                "required before inventory can be checked."
+            )
+
+        if len(product_query) > 500:
+            raise CapabilityArgumentResolutionError(
+                "The product search text is too long."
+            )
+
+        variant_query = self.normalize_text(
+            resolved_payload.get(
+                "variant_query"
+            )
+        )
+
+        if (
+            variant_query is not None
+            and len(variant_query) > 200
+        ):
+            raise CapabilityArgumentResolutionError(
+                "The variant search text is too long."
+            )
+
+        (
+            connection,
+            _connector_definition,
+            connector_adapter,
+            credentials,
+        ) = await self.get_connector_context(
+            session,
+            connection_id=connection_id,
+        )
+
+        try:
+            search_result = await connector_adapter.search_products(
+                connection=connection,
+                credentials=credentials,
+                input_payload={
+                    "query": product_query,
+                    "limit": 10,
+                    "cursor": None,
+                    "available_only": False,
+                    "min_price": None,
+                    "max_price": None,
+                    "vendor": None,
+                    "product_type": None,
+                    "tag": None,
+                },
+                connector_configuration={},
+            )
+        except ConnectorAdapterError as exc:
+            raise CapabilityArgumentResolutionError(
+                f"Product resolution failed: {exc}"
+            ) from exc
+
+        products = search_result.output_payload.get(
+            "products"
+        )
+
+        if not isinstance(
+            products,
+            list,
+        ):
+            raise CapabilityArgumentResolutionError(
+                "The connected store returned an invalid product search "
+                "response."
+            )
+
+        products = [
+            product
+            for product in products
+            if isinstance(
+                product,
+                dict,
+            )
+        ]
+
+        if not products:
+            raise CapabilityArgumentResolutionError(
+                f"No product matched '{product_query}'."
+            )
+
+        def normalize_match_text(
+            value: Any,
+        ) -> str:
+            if value is None:
+                return ""
+
+            text = str(
+                value
+            ).casefold()
+
+            return " ".join(
+                "".join(
+                    character
+                    if character.isalnum()
+                    else " "
+                    for character in text
+                ).split()
+            )
+
+        normalized_product_query = normalize_match_text(
+            product_query
+        )
+
+        def product_identifier(
+            product: dict[str, Any],
+        ) -> str | None:
+            for key in (
+                "external_id",
+                "id",
+                "product_id",
+            ):
+                value = self.normalize_text(
+                    product.get(
+                        key
+                    )
+                )
+
+                if value is not None:
+                    return value
+
+            return None
+
+        def variant_identifier(
+            variant: dict[str, Any],
+        ) -> str | None:
+            for key in (
+                "external_id",
+                "id",
+                "variant_id",
+            ):
+                value = self.normalize_text(
+                    variant.get(
+                        key
+                    )
+                )
+
+                if value is not None:
+                    return value
+
+            return None
+
+        selected_product: dict[str, Any] | None = None
+
+        if len(products) == 1:
+            selected_product = products[
+                0
+            ]
+        else:
+            exact_matches: list[
+                dict[str, Any]
+            ] = []
+
+            for product in products:
+                exact_values = (
+                    product.get(
+                        "title"
+                    ),
+                    product.get(
+                        "name"
+                    ),
+                    product.get(
+                        "sku"
+                    ),
+                    product_identifier(
+                        product
+                    ),
+                )
+
+                if any(
+                    normalize_match_text(
+                        value
+                    )
+                    == normalized_product_query
+                    for value in exact_values
+                    if value is not None
+                ):
+                    exact_matches.append(
+                        product
+                    )
+
+            if len(exact_matches) == 1:
+                selected_product = exact_matches[
+                    0
+                ]
+            else:
+                query_tokens = {
+                    token
+                    for token in normalized_product_query.split()
+                    if token
+                }
+
+                token_matches: list[
+                    dict[str, Any]
+                ] = []
+
+                if query_tokens:
+                    for product in products:
+                        searchable_text = normalize_match_text(
+                            " ".join(
+                                str(
+                                    value
+                                )
+                                for value in (
+                                    product.get(
+                                        "title"
+                                    ),
+                                    product.get(
+                                        "name"
+                                    ),
+                                    product.get(
+                                        "sku"
+                                    ),
+                                )
+                                if value is not None
+                            )
+                        )
+
+                        searchable_tokens = set(
+                            searchable_text.split()
+                        )
+
+                        if query_tokens.issubset(
+                            searchable_tokens
+                        ):
+                            token_matches.append(
+                                product
+                            )
+
+                if len(token_matches) == 1:
+                    selected_product = token_matches[
+                        0
+                    ]
+
+        if selected_product is None:
+            raise CapabilityArgumentResolutionError(
+                "Multiple products matched the inventory request. "
+                "Please specify the product more precisely."
+            )
+
+        raw_variants = selected_product.get(
+            "variants"
+        )
+
+        variants = (
+            [
+                variant
+                for variant in raw_variants
+                if isinstance(
+                    variant,
+                    dict,
+                )
+            ]
+            if isinstance(
+                raw_variants,
+                list,
+            )
+            else []
+        )
+
+        selected_variant: dict[str, Any] | None = None
+
+        if variant_query is not None:
+            normalized_variant_query = normalize_match_text(
+                variant_query
+            )
+
+            variant_matches: list[
+                dict[str, Any]
+            ] = []
+
+            for variant in variants:
+                searchable_values = (
+                    variant.get(
+                        "title"
+                    ),
+                    variant.get(
+                        "name"
+                    ),
+                    variant.get(
+                        "sku"
+                    ),
+                    variant_identifier(
+                        variant
+                    ),
+                )
+
+                if any(
+                    normalized_variant_query
+                    in normalize_match_text(
+                        value
+                    )
+                    for value in searchable_values
+                    if value is not None
+                ):
+                    variant_matches.append(
+                        variant
+                    )
+
+            if len(variant_matches) != 1:
+                raise CapabilityArgumentResolutionError(
+                    "The requested product variant could not be resolved "
+                    "to one exact connected-store variant."
+                )
+
+            selected_variant = variant_matches[
+                0
+            ]
+
+        elif len(variants) == 1:
+            selected_variant = variants[
+                0
+            ]
+
+        elif len(variants) > 1:
+            raise CapabilityArgumentResolutionError(
+                "This product has multiple variants. Please specify the "
+                "variant before inventory is checked."
+            )
+
+        if selected_variant is not None:
+            resolved_item_id = variant_identifier(
+                selected_variant
+            )
+
+            if resolved_item_id is None:
+                raise CapabilityArgumentResolutionError(
+                    "The connected store variant does not expose a trusted "
+                    "identifier."
+                )
+
+            resolved_payload[
+                "item_id"
+            ] = resolved_item_id
+            resolved_payload[
+                "resolved_variant_title"
+            ] = (
+                selected_variant.get(
+                    "title"
+                )
+                or selected_variant.get(
+                    "name"
+                )
+            )
+        else:
+            resolved_item_id = product_identifier(
+                selected_product
+            )
+
+            if resolved_item_id is None:
+                raise CapabilityArgumentResolutionError(
+                    "The connected store product does not expose a trusted "
+                    "identifier."
+                )
+
+            resolved_payload[
+                "item_id"
+            ] = resolved_item_id
+
+        resolved_payload[
+            "product_query"
+        ] = product_query
+        resolved_payload[
+            "resolution_source"
+        ] = "connected_store_product_search"
+        resolved_payload[
+            "resolved_product_title"
+        ] = (
+            selected_product.get(
+                "title"
+            )
+            or selected_product.get(
+                "name"
+            )
+        )
+
+        return resolved_payload
+
+======================================================================
+FILE: app\services\capability_argument_resolution.py
+FUNCTION: select_variant
+======================================================================
+def select_variant(
+        self,
+        *,
+        product: dict[str, Any],
+        variant_query: str | None,
+    ) -> dict[str, Any]:
+        """Select one exact product variant without guessing."""
+
+        raw_variants = product.get(
+            "variants"
+        )
+
+        if not isinstance(
+            raw_variants,
+            list,
+        ):
+            raise CapabilityArgumentResolutionError(
+                "The resolved product did not return variants."
+            )
+
+        variants = [
+            variant
+            for variant in raw_variants
+            if isinstance(
+                variant,
+                dict,
+            )
+        ]
+
+        if not variants:
+            raise CapabilityArgumentResolutionError(
+                "The resolved product does not have "
+                "a usable variant."
+            )
+
+        if variant_query is None:
+            if len(variants) == 1:
+                return variants[0]
+
+            variant_names = [
+                str(
+                    variant.get(
+                        "title",
+                        "Unnamed variant",
+                    )
+                )
+                for variant in variants[:8]
+            ]
+
+            raise CapabilityArgumentResolutionError(
+                "This product has multiple variants. "
+                "Specify the required size, color, or variant. "
+                "Available variants include: "
+                + ", ".join(
+                    variant_names
+                )
+            )
+
+        normalized_variant_query = (
+            self.normalize_match_text(
+                variant_query
+            )
+        )
+
+        exact_title_matches = [
+            variant
+            for variant in variants
+            if self.normalize_match_text(
+                variant.get(
+                    "title"
+                )
+            )
+            == normalized_variant_query
+        ]
+
+        if len(exact_title_matches) == 1:
+            return exact_title_matches[0]
+
+        query_tokens = set(
+            normalized_variant_query.split()
+        )
+
+        descriptive_matches: list[
+            dict[str, Any]
+        ] = []
+
+        for variant in variants:
+            variant_text = (
+                self.build_variant_match_text(
+                    variant
+                )
+            )
+
+            variant_tokens = set(
+                variant_text.split()
+            )
+
+            if (
+                query_tokens
+                and query_tokens.issubset(
+                    variant_tokens
+                )
+            ):
+                descriptive_matches.append(
+                    variant
+                )
+
+        if len(descriptive_matches) == 1:
+            return descriptive_matches[0]
+
+        if len(descriptive_matches) > 1:
+            raise CapabilityArgumentResolutionError(
+                "More than one product variant matched "
+                f"'{variant_query}'. Please be more specific."
+            )
+
+        raise CapabilityArgumentResolutionError(
+            "No product variant matched "
+            f"'{variant_query}'."
+        )
+
+======================================================================
+FILE: app\services\capability_argument_resolution.py
+FUNCTION: build_variant_match_text
+======================================================================
+def build_variant_match_text(
+        self,
+        variant: dict[str, Any],
+    ) -> str:
+        """Build searchable normalized text for one variant."""
+
+        text_parts: list[str] = []
+
+        title = variant.get(
+            "title"
+        )
+
+        if isinstance(
+            title,
+            str,
+        ):
+            text_parts.append(
+                title
+            )
+
+        sku = variant.get(
+            "sku"
+        )
+
+        if isinstance(
+            sku,
+            str,
+        ):
+            text_parts.append(
+                sku
+            )
+
+        options = variant.get(
+            "options"
+        )
+
+        if isinstance(
+            options,
+            list,
+        ):
+            for option in options:
+                if not isinstance(
+                    option,
+                    dict,
+                ):
+                    continue
+
+                option_name = option.get(
+                    "name"
+                )
+
+                option_value = option.get(
+                    "value"
+                )
+
+                if isinstance(
+                    option_name,
+                    str,
+                ):
+                    text_parts.append(
+                        option_name
+                    )
+
+                if isinstance(
+                    option_value,
+                    str,
+                ):
+                    text_parts.append(
+                        option_value
+                    )
+
+        return self.normalize_match_text(
+            " ".join(
+                text_parts
+            )
+        )
+
+======================================================================
+FILE: app\services\capability_argument_resolution.py
+FUNCTION: normalize_match_text
+======================================================================
+def normalize_match_text(
+            value: Any,
+        ) -> str:
+            if value is None:
+                return ""
+
+            text = str(
+                value
+            ).casefold()
+
+            return " ".join(
+                "".join(
+                    character
+                    if character.isalnum()
+                    else " "
+                    for character in text
+                ).split()
+            )

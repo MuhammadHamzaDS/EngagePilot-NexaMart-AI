@@ -1,0 +1,52 @@
+[
+  {
+    "path": "apps/engagepilot_integration/models.py",
+    "before": "8419f48bd309e2a15d31b50871cb4b0886464990ca416a852d699d0ad313c11a",
+    "after": "ccbac3e53d61769b70a8e5a0b3e06241dd8c8a9ce57a31f0c72db536046338ec"
+  },
+  {
+    "path": "apps/engagepilot_integration/migrations/0002_whatsapp_lifecycle.py",
+    "before": null,
+    "after": "583165bbee3e6c8f9dccf0e8ed71777cac562ef2f8b745c5832a1d7f03af4006"
+  },
+  {
+    "path": "apps/engagepilot_integration/lifecycle.py",
+    "before": null,
+    "after": "bd0adb0bbd7e7be91d3704290999e1836798de8d8888f30ede17d4ec7996355b"
+  },
+  {
+    "path": "apps/engagepilot_integration/lifecycle_views.py",
+    "before": null,
+    "after": "49c61f2242a3fb90e3cead6ebf2628e4418a9bad5a6f3512ee89ab133e947480"
+  },
+  {
+    "path": "apps/engagepilot_integration/urls.py",
+    "before": "4d12b412f308380e452c69e591376b71a277606b1786df305b1b8ce14595faa6",
+    "after": "b823b6ce9293789753f480d694b0876cb8dbdc1a8664d0e9a38b48a29f020f5d"
+  },
+  {
+    "path": "apps/engagepilot_integration/signals.py",
+    "before": "030496bbc2668a9687789139a92936024070f5baff36b6db87b93af5b41d849b",
+    "after": "1633132096948b8e9f01715ea1aa3a7c76de4e7f95e5948610c7e8becea54fea"
+  },
+  {
+    "path": "apps/engagepilot_integration/whatsapp_views.py",
+    "before": "f42102e8b77b0bbdbda5ae8314db3ed62bbc7b8e2477892cc60262d45d0de27c",
+    "after": "aa3597a09d992af5e44c844730863b7677503ea967526039212e23cdd6eb7f58"
+  },
+  {
+    "path": "apps/engagepilot_integration/test_lifecycle.py",
+    "before": null,
+    "after": "4f5d38fb7a195fc094a910d8f1d57b6a8f0321bb6fec3ca59d8c051d85ce2f2e"
+  },
+  {
+    "path": "apps/engagepilot_integration/test_agent_http.py",
+    "before": null,
+    "after": "6e0859efb2747e186838455ce018e0d83dabc9a80f92176718da37edec17dd57"
+  },
+  {
+    "path": "config/settings.py",
+    "before": "bcda0bdf31a56790a23aa0a089ec60e9b1f629ce0ffabdba598ab8e80401037e",
+    "after": "9bc1656a43aa2e41cfc08688aa192f717e66949323e73876d8344794de01c9e4"
+  }
+]

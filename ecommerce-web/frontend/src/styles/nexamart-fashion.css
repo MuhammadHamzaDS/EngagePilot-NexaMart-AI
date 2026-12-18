@@ -1,0 +1,614 @@
+
+.nx-announcement {
+    background: #211e1a;
+    color: #fff;
+    padding: 10px 16px;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+}
+
+.ec-navbar {
+    background: #fff !important;
+}
+
+.ec-navbar__brand-name {
+    font-family: Georgia, serif !important;
+    letter-spacing: 3px;
+    color: #211e1a !important;
+}
+
+.nx-hero {
+    position: relative;
+    width: 100%;
+    height: clamp(480px, 52vw, 780px);
+    overflow: hidden;
+    background: #b9a58d;
+}
+
+.nx-hero > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.nx-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg, rgba(0,0,0,.52), transparent 85%
+    );
+    pointer-events: none;
+}
+
+.nx-hero-overlay {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 7%;
+    transform: translateY(-50%);
+    color: white;
+    max-width: 560px;
+}
+
+.nx-hero-overlay > span {
+    font-size: 12px;
+    letter-spacing: 5px;
+}
+
+.nx-hero-overlay h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(48px, 6vw, 94px);
+    line-height: 1.03;
+    font-weight: 400;
+    margin: 20px 0;
+    color: white;
+}
+
+.nx-hero-overlay p {
+    font-size: 17px;
+    color: #fff;
+    margin-bottom: 30px;
+}
+
+.nx-shop-button {
+    display: inline-block;
+    background: #fff;
+    color: #222 !important;
+    padding: 17px 27px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: background .25s;
+}
+
+.nx-shop-button:hover {
+    background: #e4d4bf;
+}
+
+.nx-collection-section {
+    padding: 70px 4%;
+    background: #faf8f4;
+}
+
+.nx-section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.nx-section-heading > span {
+    color: #947b5f;
+    letter-spacing: 4px;
+    font-size: 11px;
+}
+
+.nx-section-heading h2 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(32px, 4vw, 52px);
+    margin: 14px 0;
+    color: #211e1a;
+}
+
+.nx-section-heading p {
+    color: #746c63;
+}
+
+.nx-collections {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 24px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.nx-collection-card {
+    display: block;
+    color: #211e1a !important;
+    text-decoration: none;
+    text-align: center;
+}
+
+.nx-collection-image {
+    aspect-ratio: 3/4;
+    overflow: hidden;
+    background: #e7ded1;
+}
+
+.nx-collection-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .65s ease;
+}
+
+.nx-collection-card:hover img {
+    transform: scale(1.045);
+}
+
+.nx-collection-copy {
+    padding: 24px 10px;
+}
+
+.nx-collection-copy h3 {
+    font-family: Georgia, serif;
+    font-size: clamp(22px,2.5vw,34px);
+    font-weight: 400;
+    margin-bottom: 8px;
+}
+
+.nx-collection-copy p {
+    color: #746c63;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.nx-collection-copy span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    border-bottom: 1px solid #a99174;
+    padding-bottom: 5px;
+}
+
+.nx-filter {
+    display: grid;
+    gap: 8px;
+    margin: 16px 0;
+    font-size: 13px;
+}
+
+.nx-filter input,
+.nx-filter select {
+    width: 100%;
+    background: white;
+    color: #222;
+    border: 1px solid #d8d0c5;
+    padding: 12px;
+    border-radius: 0;
+}
+
+.products-page-header {
+    background: #f3eee6 !important;
+}
+
+.products-page-header h1,
+.featured-section h2,
+.categories-section h2 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+}
+
+.ec-footer {
+    background: #211e1a !important;
+}
+
+@media(max-width: 768px) {
+    .nx-hero {
+        height: 560px;
+    }
+
+    .nx-hero > img {
+        object-position: 58% center;
+    }
+
+    .nx-hero-overlay {
+        left: 6%;
+        right: 6%;
+        top: auto;
+        bottom: 35px;
+        transform: none;
+    }
+
+    .nx-hero::after {
+        background: linear-gradient(
+            0deg,rgba(0,0,0,.72),transparent 85%
+        );
+    }
+
+    .nx-collections {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 14px;
+    }
+
+    .nx-collection-card:last-child {
+        grid-column: 1 / -1;
+        width: 65%;
+        justify-self: center;
+    }
+
+    .nx-collection-section {
+        padding: 40px 16px;
+    }
+}
+
+/* Premium branding refinement */
+
+.ec-navbar__brand-mark {
+    background: #211e1a !important;
+    color: #e8d7bc !important;
+    border-radius: 2px !important;
+}
+
+.ec-navbar__brand-name {
+    font-family: Georgia, serif !important;
+    font-size: 26px !important;
+    letter-spacing: 2px !important;
+}
+
+.ec-navbar__row {
+    background: #ffffff;
+}
+
+.nx-hero > img {
+    object-position: center top;
+}
+
+.nx-hero-overlay h1 {
+    font-size: clamp(44px, 5vw, 78px);
+}
+
+.nx-hero-overlay {
+    max-width: 480px;
+}
+
+.nx-hero::after {
+    background: linear-gradient(
+        90deg, rgba(0,0,0,.48), transparent 75%
+    );
+}
+
+@media (max-width: 768px) {
+    .nx-hero > img {
+        object-position: 58% top;
+    }
+
+    .nx-hero::after {
+        background: linear-gradient(
+            0deg, rgba(0,0,0,.72), transparent 85%
+        );
+    }
+}
+
+
+/* NexaMart premium product cards */
+
+.nx-fashion-product {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    overflow: hidden;
+}
+
+.nx-fashion-product:hover {
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.nx-fashion-product .product-image-wrapper {
+    aspect-ratio: 3 / 4;
+    height: auto !important;
+    background: #f3efe9;
+    border-radius: 0 !important;
+    overflow: hidden;
+    position: relative;
+}
+
+.nx-fashion-product .product-image-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.nx-fashion-product .product-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    padding: 0 !important;
+    transition: transform .6s ease;
+}
+
+.nx-fashion-product:hover .product-image-wrapper img {
+    transform: scale(1.035);
+}
+
+.nx-fashion-product .wishlist-button {
+    background: #fff !important;
+    color: #211e1a !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.nx-fashion-product .wishlist-button--active {
+    color: #a33c42 !important;
+}
+
+.nx-fashion-product .wishlist-button--active svg {
+    fill: currentColor;
+}
+
+.nx-fashion-product .quick-add-button {
+    position: absolute;
+    left: 12px !important;
+    right: 12px !important;
+    bottom: 12px !important;
+    width: calc(100% - 24px) !important;
+    background: #211e1a !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 14px 8px !important;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+}
+
+.nx-fashion-product .quick-add-button:disabled {
+    background: #777 !important;
+    cursor: not-allowed;
+}
+
+.nx-fashion-product .quick-add-button svg {
+    display: none;
+}
+
+.nx-fashion-product .product-content {
+    padding: 16px 5px 22px !important;
+    text-align: left;
+}
+
+.nx-fashion-product .product-meta {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #8b7965;
+}
+
+.nx-fashion-product .product-title-link h3 {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    line-height: 1.4;
+    font-weight: 400;
+    color: #211e1a;
+    margin: 10px 0;
+}
+
+.nx-product-details {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+    color: #746c63;
+    margin: 8px 0;
+}
+
+.nx-fashion-product .product-price strong {
+    color: #211e1a !important;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.nx-fashion-product .discount-badge {
+    background: #211e1a !important;
+    color: #fff !important;
+    border-radius: 0 !important;
+}
+
+@media(max-width: 600px) {
+    .nx-fashion-product .product-title-link h3 {
+        font-size: 17px;
+    }
+
+    .nx-fashion-product .quick-add-button {
+        font-size: 10px;
+        letter-spacing: .5px;
+    }
+}
+
+
+/* Premium fashion product detail */
+
+.nx-fashion-detail {
+    background: #fff;
+    color: #211e1a;
+}
+
+.nx-fashion-detail .premium-product-summary h1 {
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.2;
+}
+
+.nx-fashion-detail .premium-product-main-image {
+    aspect-ratio: 3 / 4;
+    height: auto;
+    background: #f3efe9;
+    border-radius: 0;
+    overflow: hidden;
+}
+
+.nx-fashion-detail .premium-product-main-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nx-fashion-detail .premium-product-summary {
+    box-shadow: none;
+    border-radius: 0;
+}
+
+.nx-fashion-detail .premium-product-price strong {
+    color: #211e1a;
+}
+
+.nx-fashion-picker {
+    padding: 20px 0;
+    border-top: 1px solid #e5dfd6;
+    border-bottom: 1px solid #e5dfd6;
+    margin: 20px 0;
+}
+
+.nx-option-group {
+    margin-bottom: 20px;
+}
+
+.nx-option-group h4 {
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.nx-size-options,
+.nx-color-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.nx-size-options button {
+    min-width: 48px;
+    min-height: 45px;
+    padding: 10px;
+    background: white;
+    border: 1px solid #c9c2b8;
+    color: #211e1a;
+    cursor: pointer;
+}
+
+.nx-size-options button.active {
+    background: #211e1a;
+    border-color: #211e1a;
+    color: white;
+}
+
+.nx-size-options button:disabled {
+    opacity: .4;
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+.nx-color {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #c9c2b8;
+    cursor: pointer;
+}
+
+.nx-color.active {
+    outline: 2px solid #211e1a;
+    outline-offset: 4px;
+}
+
+.nx-size-note {
+    color: #746c63;
+    font-size: 12px;
+    margin: 14px 0;
+}
+
+.nx-size-guide {
+    font-size: 13px;
+    color: #51483e;
+}
+
+.nx-size-guide summary {
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.nx-size-guide p {
+    white-space: pre-wrap;
+    margin-top: 10px;
+}
+
+.nx-fashion-detail .premium-add-cart {
+    background: #211e1a !important;
+    color: white !important;
+    border-radius: 0;
+}
+
+.nx-buy-now {
+    width: 100%;
+    padding: 16px;
+    margin: 14px 0;
+    border: 1px solid #211e1a;
+    background: white;
+    color: #211e1a;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+.nx-buy-now:hover:not(:disabled) {
+    background: #211e1a;
+    color: white;
+}
+
+.nx-buy-now:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.nx-garment-specs {
+    margin: 20px 0;
+}
+
+.nx-garment-specs > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 13px 0;
+    border-bottom: 1px solid #e5dfd6;
+    font-size: 14px;
+}
+
+.nx-garment-specs span {
+    text-align: right;
+    color: #746c63;
+}
+
+@media(max-width: 600px) {
+    .nx-fashion-detail .premium-product-summary h1 {
+        font-size: 30px;
+    }
+
+    .nx-size-options {
+        gap: 8px;
+    }
+
+    .nx-size-options button {
+        min-width: 44px;
+    }
+}
