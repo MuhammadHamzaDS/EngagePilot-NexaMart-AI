@@ -1,6 +1,3 @@
- cd "C:\Users\Leovo\OneDrive\Desktop\agent\EngagePilot-NexaMart-Ready"
-
-@'
 <div align="center">
 
 <img src="ecommerce-web/frontend/public/fashion/banners/hero.png" width="100%" alt="NexaMart Fashion">
@@ -533,21 +530,3 @@ These results represent recorded development checkpoints rather than full produc
 <a href="https://github.com/MuhammadHamzaDS/EngagePilot-NexaMart-AI">
 <img src="https://img.shields.io/badge/GitHub-MuhammadHamzaDS-181717?style=for-the-badge&logo=github">
 </a>
-
-**Built with Python, React & Artificial Intelligence**
-
-</div>
-'@ | Set-Content README.md -Encoding utf8
-
-Write-Host "SUCCESS: Premium README created" -ForegroundColor Green
-
-git add README.md
-
-gitleaks git --staged --redact
-
-if ($LASTEXITCODE -eq 0) {
-    git commit -m "Add premium GitHub README with visual architecture and project documentation"
-    if ($LASTEXITCODE -eq 0) {
-        git push
-    }
-}
