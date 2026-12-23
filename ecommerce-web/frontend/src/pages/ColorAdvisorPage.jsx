@@ -42,6 +42,179 @@ function ColorCard({ color }) {
   );
 }
 
+
+function NexaMartPDFButton({ result }) {
+
+  const [generating, setGenerating] = useState(false);
+  const [pdfError, setPdfError] = useState("");
+  const [success, setSuccess] = useState(false);
+
+  async function handleDownload() {
+
+    if (generating || !result) return;
+
+    setGenerating(true);
+    setPdfError("");
+    setSuccess(false);
+
+    try {
+
+      const { generateColorReport } = await import(
+        "../utils/colorReportPDF.js"
+      );
+
+      await generateColorReport(result, CATEGORY_NAMES);
+
+      setSuccess(true);
+
+    } catch (error) {
+
+      console.error("PDF generation failed", error);
+
+      setPdfError(
+        "Unable to generate your report. Please try again."
+      );
+
+    } finally {
+
+      setGenerating(false);
+
+    }
+  }
+
+  return (
+    <div
+      style={{
+        background: "linear-gradient(135deg,#103A31,#22584A)",
+        padding: "28px",
+        borderRadius: "18px",
+        margin: "24px 0 32px",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        flexWrap: "wrap",
+        gap: "20px",
+        border: "1px solid #B79962",
+        boxShadow: "0 12px 35px rgba(18,61,52,0.14)"
+      }}
+    >
+
+      <div style={{ flex: "1 1 260px" }}>
+
+        <span
+          style={{
+            color: "#E4C897",
+            fontSize: "10px",
+            fontWeight: "600",
+            letterSpacing: "2.5px"
+          }}
+        >
+          PERSONAL COLOR STUDIO
+        </span>
+
+        <h3
+          style={{
+            fontFamily: "Georgia, serif",
+            color: "#FFF9EF",
+            fontSize: "27px",
+            fontWeight: "400",
+            margin: "10px 0"
+          }}
+        >
+          Your Personal Color Report
+        </h3>
+
+        <p
+          style={{
+            color: "#D4E2DB",
+            fontSize: "14px",
+            lineHeight: "1.7",
+            margin: 0
+          }}
+        >
+          Save your personalized palettes, style profile,
+          outfit combinations and clothing recommendations.
+        </p>
+
+      </div>
+
+      <div>
+
+        <button
+          type="button"
+          onClick={handleDownload}
+          disabled={generating}
+          style={{
+            background: generating
+              ? "#D6C8AB"
+              : "linear-gradient(135deg,#F3E1BC,#D8B97E)",
+            color: "#123D34",
+            padding: "16px 24px",
+            border: "none",
+            borderRadius: "10px",
+            fontWeight: "700",
+            fontSize: "14px",
+            cursor: generating ? "wait" : "pointer",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: "10px",
+            boxShadow: "0 5px 15px rgba(0,0,0,0.12)"
+          }}
+        >
+
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3v12" />
+            <path d="m7 10 5 5 5-5" />
+            <path d="M4 16v4h16v-4" />
+          </svg>
+
+          {generating
+            ? "Preparing your PDF..."
+            : "Download My Report"}
+
+        </button>
+
+        <div aria-live="polite">
+
+          {success && (
+            <p style={{
+              color: "#C3F3D7",
+              fontSize: "12px",
+              marginTop: "10px"
+            }}>
+              Report generated. Check your downloads.
+            </p>
+          )}
+
+          {pdfError && (
+            <p style={{
+              color: "#FFD0C7",
+              fontSize: "12px",
+              marginTop: "10px"
+            }}>
+              {pdfError}
+            </p>
+          )}
+
+        </div>
+
+      </div>
+
+    </div>
+  );
+}
+
 export default function ColorAdvisorPage() {
   const [photo, setPhoto] = useState(null);
   const [preview, setPreview] = useState("");
@@ -331,6 +504,8 @@ export default function ColorAdvisorPage() {
             </span>
 
             <h2>Your Style Profile</h2>
+
+            <NexaMartPDFButton result={result} />
 
             <div className="pcs-profile-grid">
 
