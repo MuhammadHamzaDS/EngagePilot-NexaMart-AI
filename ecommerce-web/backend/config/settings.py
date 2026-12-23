@@ -428,3 +428,10 @@ CACHES["whatsapp_rate_limit"] = {
 
 # NEXAMART_FUTURE_EMAIL_CUTOFF_SETTING
 NEXAMART_EMAIL_WORKER_CUTOFF = config("NEXAMART_EMAIL_WORKER_CUTOFF", default="")
+
+
+# NexaMart Personal Fashion Profile
+INSTALLED_APPS = [
+    *INSTALLED_APPS,
+    "apps.fashion_profile.apps.FashionProfileConfig",
+]
