@@ -1,3 +1,4 @@
+import FashionProfilePage from "../pages/FashionProfilePage";
 import FashionStudioPage from "../pages/FashionStudioPage";
 import {
   Navigate,
@@ -379,6 +380,16 @@ function AppRoutes() {
       </Route>
 
       <Route element={<MainLayout />}>
+
+        <Route
+          path="/fashion-profile"
+          element={
+            <ProtectedRoute>
+              <FashionProfilePage />
+            </ProtectedRoute>
+          }
+        />
+
 
         <Route
           path="/fashion-studio"

@@ -76,6 +76,8 @@ const tools = [
     description:
       "Manage your favorite styles, colors, sizes and shopping preferences.",
     icon: FiUser,
+    link: "/fashion-profile",
+    available: true,
     label: "PERSONALIZATION",
   },
   {
