@@ -11,7 +11,7 @@ import {
   FiSliders,
   FiGrid,
   FiHeart,
-  FiGitCompare,
+  FiColumns,
   FiDroplet,
 } from "react-icons/fi";
 
@@ -82,7 +82,7 @@ const tools = [
     title: "Product Comparison",
     description:
       "Compare prices, fabric, fit and available sizes before choosing.",
-    icon: FiGitCompare,
+    icon: FiColumns,
     label: "COMPARE & CHOOSE",
   },
 ];

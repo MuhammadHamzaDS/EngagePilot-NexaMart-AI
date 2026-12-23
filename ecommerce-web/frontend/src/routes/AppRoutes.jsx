@@ -1,3 +1,4 @@
+import FashionStudioPage from "../pages/FashionStudioPage";
 import {
   Navigate,
   Route,
@@ -218,6 +219,9 @@ function AppRoutes() {
           element={<AdminDashboardPage />}
         />
 
+        
+        
+
         <Route
           path="products"
           element={<AdminProductsPage />}
@@ -375,6 +379,13 @@ function AppRoutes() {
       </Route>
 
       <Route element={<MainLayout />}>
+
+        <Route
+          path="/fashion-studio"
+          element={<FashionStudioPage />}
+        />
+
+
         <Route
           path="/color-advisor"
           element={

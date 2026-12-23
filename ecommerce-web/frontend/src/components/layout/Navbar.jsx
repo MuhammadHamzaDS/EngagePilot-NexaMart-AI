@@ -1,3 +1,4 @@
+import "../../styles/fashion-studio.css";
 import {
   useEffect,
   useRef,
@@ -98,6 +99,151 @@ const accountLinks = [
     icon: FiBell,
   },
 ];
+
+
+
+function NexaFashionMenu() {
+
+  const [open, setOpen] = useState(false);
+  const menuRef = useRef(null);
+  const triggerRef = useRef(null);
+  const location = useLocation();
+
+  useEffect(() => {
+    setOpen(false);
+  }, [location.pathname, location.search]);
+
+  useEffect(() => {
+
+    function outside(event) {
+      if (
+        menuRef.current &&
+        !menuRef.current.contains(event.target)
+      ) {
+        setOpen(false);
+      }
+    }
+
+    function escape(event) {
+      if (event.key === "Escape" && open) {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    }
+
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+
+  }, [open]);
+
+  return (
+    <div
+      className="nfs-navigation"
+      ref={menuRef}
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setOpen(false);
+        }
+      }}
+    >
+
+      <button
+        ref={triggerRef}
+        type="button"
+        className="nfs-navigation-trigger"
+        aria-expanded={open}
+        aria-controls="nfs-navigation-panel"
+        onClick={() => setOpen(previous => !previous)}
+      >
+        <FiStar />
+        AI Fashion Studio
+        <FiChevronDown
+          style={{
+            transform: open ? "rotate(180deg)" : "none",
+            transition: "transform .25s"
+          }}
+        />
+      </button>
+
+      {open && (
+        <div
+          id="nfs-navigation-panel"
+          className="nfs-navigation-panel"
+        >
+
+          <div className="nfs-navigation-header">
+            <span>NEXAMART</span>
+            <strong>AI Fashion Studio</strong>
+            <p>Discover your personal style.</p>
+          </div>
+
+          <div className="nfs-navigation-body">
+
+            <Link
+              to="/fashion-studio"
+              onClick={() => setOpen(false)}
+            >
+              <FiGrid />
+              <div>
+                <strong>Explore AI Studio</strong>
+                <small>All fashion tools</small>
+              </div>
+            </Link>
+
+            <Link
+              to="/color-advisor"
+              onClick={() => setOpen(false)}
+            >
+              <FiStar />
+              <div>
+                <strong>Personal Color Advisor</strong>
+                <small>Discover your colors</small>
+              </div>
+            </Link>
+
+            <div className="nfs-upcoming">
+
+              <div>
+                <FiUser />
+                Fashion Profile
+              </div>
+
+              <small>Coming soon</small>
+
+            </div>
+
+            <div className="nfs-upcoming">
+
+              <div>
+                <FiShoppingBag />
+                Smart Size Finder
+              </div>
+
+              <small>Coming soon</small>
+
+            </div>
+
+          </div>
+
+          <Link
+            to="/fashion-studio#fashion-tools"
+            className="nfs-navigation-footer"
+            onClick={() => setOpen(false)}
+          >
+            View all fashion tools
+          </Link>
+
+        </div>
+      )}
+
+    </div>
+  );
+}
 
 
 function Navbar() {
@@ -347,10 +493,7 @@ function Navbar() {
           <Link to="/products?gender=WOMEN">Women</Link>
           <Link to="/products?gender=MEN">Men</Link>
           <Link to="/products?gender=KIDS">Kids</Link>
-          <NavLink to="/color-advisor">
-            <FiStar />
-            AI Style Advisor
-          </NavLink>
+          <NexaFashionMenu />
 
           <Link to="/products?browse=categories">
             <FiGrid />
@@ -689,6 +832,14 @@ function Navbar() {
 
             
             <nav className="ec-drawer__nav">
+              <Link
+                to="/fashion-studio"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <FiGrid />
+                AI Fashion Studio
+              </Link>
+
               <Link
                 to="/color-advisor"
                 onClick={() => setIsMobileMenuOpen(false)}
