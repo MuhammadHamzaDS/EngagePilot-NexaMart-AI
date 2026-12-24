@@ -1,3 +1,4 @@
+import ColorProfileSync from "../components/ColorProfileSync";
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import apiClient from "../api/client";
@@ -506,6 +507,9 @@ export default function ColorAdvisorPage() {
             <h2>Your Style Profile</h2>
 
             <NexaMartPDFButton result={result} />
+
+            <ColorProfileSync result={result} />
+
 
             <div className="pcs-profile-grid">
 

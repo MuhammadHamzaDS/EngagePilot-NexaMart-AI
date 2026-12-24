@@ -1,3 +1,4 @@
+import { SavedColorPalette } from "../components/ColorProfileSync";
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -769,11 +770,11 @@ export default function FashionProfilePage() {
                   </div>
                 </label>
 
-                {form.seasonal_palette && (
-                  <div className="fp-season">
-                    Your saved palette
-                    <strong>{form.seasonal_palette}</strong>
-                  </div>
+                {form.color_profile_consent && (
+                  <SavedColorPalette
+                    season={form.seasonal_palette}
+                    colors={form.recommended_colors}
+                  />
                 )}
 
                 {exists && (

@@ -1,0 +1,241 @@
+.nxcp-box,
+.nxcp-saved {
+    background: linear-gradient(135deg,#f8f6ef,#f1f5ef);
+    border: 1px solid #dfdfd0;
+    border-radius: 20px;
+    padding: clamp(22px,3vw,38px);
+    margin: 26px 0;
+    color: #173e33;
+}
+
+.nxcp-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.nxcp-heading > svg {
+    width: 48px;
+    height: 48px;
+    padding: 12px;
+    border-radius: 14px;
+    background: #173e33;
+    color: #e4c995;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.nxcp-heading span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #98743f;
+}
+
+.nxcp-heading h3 {
+    margin: 6px 0 0;
+    font-family: Georgia,serif;
+    font-size: clamp(23px,3vw,32px);
+    font-weight: 400;
+    color: #173e33;
+}
+
+.nxcp-box > p,
+.nxcp-saved > p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #64736a;
+    margin: 18px 0;
+}
+
+.nxcp-preview {
+    display: flex;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 22px 0;
+    box-shadow: 0 5px 15px #0000000b;
+}
+
+.nxcp-preview span {
+    flex: 1;
+    height: 68px;
+    transition: flex .25s ease;
+}
+
+.nxcp-preview span:hover {
+    flex: 1.8;
+}
+
+.nxcp-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 35px;
+    margin-bottom: 24px;
+}
+
+.nxcp-info div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.nxcp-info small {
+    color: #718078;
+    font-size: 12px;
+}
+
+.nxcp-info strong {
+    font-family: Georgia,serif;
+    font-size: 23px;
+    color: #173e33;
+    font-weight: 400;
+}
+
+.nxcp-consent {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 16px;
+    background: #ffffffcc;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.7;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.nxcp-consent input {
+    flex-shrink: 0;
+    width: 19px;
+    height: 19px;
+    margin-top: 2px;
+    accent-color: #173e33;
+}
+
+.nxcp-button {
+    background: #153e34;
+    color: white;
+    padding: 16px 25px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.nxcp-button:hover {
+    background: #26614d;
+}
+
+.nxcp-button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.nxcp-privacy {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 17px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #64736a;
+}
+
+.nxcp-privacy svg {
+    flex-shrink: 0;
+}
+
+.nxcp-success {
+    background: #e2f0e5;
+    color: #175437;
+    padding: 20px;
+    border-radius: 13px;
+}
+
+.nxcp-success > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.nxcp-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    color: #173e33;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.nxcp-error {
+    color: #a83737 !important;
+    background: #fff0ed;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.nxcp-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.nxcp-item {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e9e6de;
+    padding-bottom: 12px;
+}
+
+.nxcp-swatch {
+    height: 78px;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.nxcp-item strong,
+.nxcp-item small {
+    display: block;
+    padding: 0 10px;
+    overflow-wrap: anywhere;
+}
+
+.nxcp-item strong {
+    font-size: 12px;
+    color: #173e33;
+    margin-bottom: 6px;
+}
+
+.nxcp-item small {
+    font-size: 11px;
+    color: #78847b;
+}
+
+@media(max-width:650px) {
+    .nxcp-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .nxcp-button {
+        width: 100%;
+    }
+
+    .nxcp-preview span {
+        height: 50px;
+    }
+
+    .nxcp-info {
+        gap: 20px;
+    }
+}
