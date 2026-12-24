@@ -442,3 +442,10 @@ INSTALLED_APPS = [
     *INSTALLED_APPS,
     "apps.size_finder.apps.SizeFinderConfig",
 ]
+
+
+# NexaMart Fabric Intelligence
+INSTALLED_APPS = [
+    *INSTALLED_APPS,
+    "apps.fabric_intelligence.apps.FabricIntelligenceConfig",
+]
