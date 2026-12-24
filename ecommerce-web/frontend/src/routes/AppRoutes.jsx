@@ -1,3 +1,4 @@
+import FabricIntelligencePage from "../pages/FabricIntelligencePage";
 import SizeFinderPage from "../pages/SizeFinderPage";
 import FashionProfilePage from "../pages/FashionProfilePage";
 import FashionStudioPage from "../pages/FashionStudioPage";
@@ -381,6 +382,16 @@ function AppRoutes() {
       </Route>
 
       <Route element={<MainLayout />}>
+
+        <Route
+          path="/fabric-intelligence"
+          element={
+            <ProtectedRoute>
+              <FabricIntelligencePage />
+            </ProtectedRoute>
+          }
+        />
+
 
         <Route
           path="/size-finder"

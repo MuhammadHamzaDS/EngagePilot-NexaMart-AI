@@ -1,0 +1,764 @@
+.nfi-page {
+  background: #f7f5ef;
+  color: #173e33;
+  padding: 28px 24px 90px;
+  min-height: 100vh;
+}
+
+.nfi-page * {
+  box-sizing: border-box;
+}
+
+.nfi-container {
+  max-width: 1280px;
+  margin: auto;
+}
+
+.nfi-breadcrumb {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 23px;
+  font-size: 13px;
+  color: #697b70;
+}
+
+.nfi-breadcrumb a {
+  color: #173e33;
+  text-decoration: none;
+}
+
+.nfi-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  background: #123b30;
+  border-radius: 25px;
+  overflow: hidden;
+}
+
+.nfi-hero-copy {
+  padding: clamp(32px,5vw,70px);
+  align-self: center;
+}
+
+.nfi-hero-copy > span,
+.nfi-weather > span {
+  color: #dec18c;
+  letter-spacing: 2.5px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.nfi-hero h1 {
+  font-family: Georgia,serif;
+  color: white;
+  font-size: clamp(48px,6vw,85px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -2px;
+  margin: 24px 0;
+}
+
+.nfi-hero h1 em {
+  color: #e6cb9a;
+}
+
+.nfi-hero p {
+  font-size: 16px;
+  color: #d8e4db;
+  line-height: 1.8;
+}
+
+.nfi-hero-image {
+  position: relative;
+  min-height: 390px;
+}
+
+.nfi-hero-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.nfi-hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,#123b30,transparent 45%);
+}
+
+.nfi-hero-stats {
+  display: flex;
+  gap: 35px;
+  margin-top: 32px;
+}
+
+.nfi-hero-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.nfi-hero-stats strong {
+  font: 32px Georgia,serif;
+  color: #e6cb9a;
+}
+
+.nfi-hero-stats small {
+  color: #dce6de;
+  font-size: 12px;
+}
+
+.nfi-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 30px 0;
+}
+
+.nfi-tabs button {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 12px;
+  background: white;
+  border: 1px solid #e4e4dc;
+  color: #31473c;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.nfi-tabs button.active {
+  background: #173e33;
+  color: white;
+}
+
+.nfi-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.nfi-panel {
+  border-radius: 21px;
+  background: white;
+  border: 1px solid #e8e5dd;
+  padding: clamp(22px,3vw,40px);
+  margin-bottom: 25px;
+  min-width: 0;
+}
+
+.nfi-kicker {
+  color: #997641;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.3px;
+}
+
+.nfi-panel h2,
+.nfi-weather h2 {
+  font: 400 clamp(26px,3vw,36px) Georgia,serif;
+  margin: 12px 0 25px;
+  color: #153e34;
+}
+
+.nfi-fields {
+  border: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.nfi-profile {
+  padding: 20px;
+  background: #eef4ee;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  border-radius: 13px;
+  margin-bottom: 25px;
+  cursor: pointer;
+}
+
+.nfi-profile > svg {
+  font-size: 25px;
+  flex-shrink: 0;
+}
+
+.nfi-profile strong {
+  font-size: 14px;
+}
+
+.nfi-profile p {
+  margin: 5px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #69786e;
+}
+
+.nfi-profile input {
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+  accent-color: #153e34;
+  flex-shrink: 0;
+}
+
+.nfi-inputs {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 20px;
+}
+
+.nfi-inputs label,
+.nfi-field {
+  font-size: 13px;
+  font-weight: 500;
+  color: #354d40;
+}
+
+.nfi-inputs input,
+.nfi-inputs select,
+.nfi-field select,
+.nfi-search {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  border: 1px solid #e0e3da;
+  background: #fbfcf9;
+  border-radius: 10px;
+  padding: 13px 15px;
+  margin-top: 9px;
+  font-size: 14px;
+  color: #173e33;
+  outline: none;
+}
+
+.nfi-inputs input:focus,
+.nfi-inputs select:focus,
+.nfi-field select:focus,
+.nfi-search:focus {
+  border-color: #215942;
+  box-shadow: 0 0 0 3px #21594212;
+}
+
+.nfi-field {
+  display: block;
+  margin-top: 22px;
+}
+
+.nfi-primary {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border: none;
+  border-radius: 11px;
+  min-height: 55px;
+  padding: 15px;
+  background: #153e34;
+  color: white;
+  margin-top: 25px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nfi-primary:hover {
+  background: #275f4a;
+}
+
+.nfi-page button:disabled {
+  cursor: wait;
+  opacity: .55;
+}
+
+.nfi-weather {
+  padding: clamp(24px,3vw,40px);
+  border-radius: 21px;
+  color: white;
+  background: linear-gradient(145deg,#10392f,#245a47);
+  margin-bottom: 25px;
+}
+
+.nfi-weather h2,
+.nfi-weather h3 {
+  color: white;
+}
+
+.nfi-weather h3 {
+  font: 26px Georgia,serif;
+  margin: 10px 0;
+}
+
+.nfi-weather p {
+  color: #dce7de;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.nfi-weather label {
+  display: block;
+  font-size: 13px;
+}
+
+.nfi-weather select,
+.nfi-weather input {
+  display: block;
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 10px;
+  width: 100%;
+  border: 1px solid #ffffff30;
+  min-height: 50px;
+  background: #ffffff12;
+  color: white;
+  font-size: 15px;
+}
+
+.nfi-weather select option {
+  background: white;
+  color: #173e33;
+}
+
+.nfi-weather-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.nfi-weather-modes button {
+  padding: 11px 14px;
+  color: white;
+  background: transparent;
+  border: 1px solid #ffffff36;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.nfi-weather-modes button.active {
+  background: #e3ca9b;
+  border-color: #e3ca9b;
+  color: #153e34;
+}
+
+.nfi-temperature {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 35px;
+}
+
+.nfi-temperature svg {
+  font-size: 55px;
+  color: #e7cd9b;
+}
+
+.nfi-temperature strong {
+  font: 400 clamp(50px,6vw,75px) Georgia,serif;
+}
+
+.nfi-weather-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 10px;
+  margin: 28px 0;
+}
+
+.nfi-weather-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid #ffffff1c;
+  background: #ffffff0d;
+  padding: 18px 12px;
+  border-radius: 12px;
+}
+
+.nfi-weather-grid svg {
+  font-size: 22px;
+  color: #e7cd9b;
+}
+
+.nfi-weather-grid small {
+  color: #cddece;
+  font-size: 11px;
+}
+
+.nfi-weather-grid strong {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.nfi-weather-source,
+.nfi-weather a {
+  display: block;
+  font-size: 11px;
+  margin-top: 10px;
+  color: #dce7de;
+}
+
+.nfi-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.nfi-fabric,
+.nfi-product {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e8e5dc;
+  border-radius: 16px;
+  background: white;
+  overflow: hidden;
+  transition: transform .2s,box-shadow .2s;
+}
+
+.nfi-fabric:hover,
+.nfi-product:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px #173e3312;
+}
+
+.nfi-texture {
+  min-height: 125px;
+  display: grid;
+  place-items: center;
+  color: #ffffffaa;
+  font-size: 35px;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      #ffffff12 0,
+      #ffffff12 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #00000008 0,
+      #00000008 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+.nfi-fabric-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 23px;
+}
+
+.nfi-fabric-content > small,
+.nfi-product-body small {
+  font-size: 10px;
+  color: #94723e;
+  letter-spacing: 1px;
+}
+
+.nfi-fabric h3,
+.nfi-product h3 {
+  font: 400 25px Georgia,serif;
+  color: #153e34;
+  margin: 10px 0;
+}
+
+.nfi-fabric p,
+.nfi-detail p,
+.nfi-muted {
+  color: #6f796f;
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+.nfi-trait {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 0;
+  border-top: 1px solid #efede6;
+  font-size: 12px;
+}
+
+.nfi-trait span {
+  color: #778178;
+}
+
+.nfi-trait strong {
+  text-align: right;
+  font-weight: 600;
+}
+
+.nfi-reasons {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.nfi-reasons span {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 12px;
+  color: #286148;
+}
+
+.nfi-text-button {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  border: none;
+  background: transparent;
+  color: #153e34;
+  padding: 16px 0 0;
+  margin-top: auto;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nfi-stats {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.nfi-stats div {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  background: #f1f5ef;
+  border-radius: 13px;
+  gap: 6px;
+}
+
+.nfi-stats strong {
+  font: 35px Georgia,serif;
+}
+
+.nfi-stats span {
+  font-size: 12px;
+  color: #62776a;
+}
+
+.nfi-notice,
+.nfi-error {
+  padding: 16px;
+  background: #f7f3e8;
+  color: #806431;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.nfi-error {
+  background: #fff0ed;
+  color: #a43636;
+}
+
+.nfi-search {
+  max-width: 500px;
+  margin-bottom: 25px;
+}
+
+.nfi-detail {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  align-items: center;
+  gap: 30px;
+  padding: 25px;
+  background: #f8f6f0;
+  border-radius: 16px;
+  margin-bottom: 28px;
+  scroll-margin-top: 170px;
+}
+
+.nfi-detail-texture {
+  min-height: 300px;
+  height: 100%;
+  border-radius: 13px;
+}
+
+.nfi-detail h4 {
+  margin: 15px 0 5px;
+}
+
+.nfi-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 18px;
+}
+
+.nfi-product {
+  color: #173e33;
+  text-decoration: none;
+}
+
+.nfi-product-image {
+  aspect-ratio: 4/5;
+  background: #efeee9;
+  display: grid;
+  place-items: center;
+  font-size: 40px;
+  color: #a9b5a8;
+  position: relative;
+}
+
+.nfi-product-image img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  inset: 0;
+}
+
+.nfi-product-body {
+  padding: 18px;
+}
+
+.nfi-product-body h3 {
+  font-size: 20px;
+}
+
+.nfi-product-body span {
+  display: block;
+  font-size: 12px;
+  color: #357154;
+  margin-top: 10px;
+}
+
+.nfi-table-wrap {
+  overflow-x: auto;
+  margin-top: 30px;
+}
+
+.nfi-comparison table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 600px;
+  text-align: left;
+}
+
+.nfi-comparison th,
+.nfi-comparison td {
+  padding: 19px;
+  border-bottom: 1px solid #e8e5dd;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.nfi-comparison thead {
+  color: white;
+  background: #153e34;
+}
+
+.nfi-comparison tbody tr:nth-child(even) {
+  background: #f7f6f1;
+}
+
+.nfi-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 65vh;
+  color: #153e34;
+}
+
+#nfi-results {
+  scroll-margin-top: 170px;
+}
+
+.nfi-page button:focus-visible,
+.nfi-page a:focus-visible {
+  outline: 3px solid #b4925c;
+  outline-offset: 4px;
+}
+
+@media(max-width:1000px) {
+  .nfi-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .nfi-grid,
+  .nfi-product-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .nfi-weather {
+    order: -1;
+  }
+}
+
+@media(max-width:650px) {
+
+  .nfi-page {
+    padding: 18px 14px 65px;
+  }
+
+  .nfi-hero,
+  .nfi-grid,
+  .nfi-detail,
+  .nfi-inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .nfi-hero-image {
+    min-height: 230px;
+  }
+
+  .nfi-hero-image::after {
+    background: linear-gradient(180deg,#123b30,transparent 45%);
+  }
+
+  .nfi-tabs button {
+    flex: 1 1 100%;
+  }
+
+  .nfi-stats {
+    gap: 7px;
+  }
+
+  .nfi-stats div {
+    padding: 13px 10px;
+  }
+
+  .nfi-stats strong {
+    font-size: 26px;
+  }
+
+  .nfi-product-grid {
+    gap: 10px;
+  }
+
+  .nfi-product-body {
+    padding: 12px;
+  }
+
+  .nfi-product-body h3 {
+    font-size: 17px;
+  }
+
+  .nfi-panel {
+    padding: 22px 16px;
+  }
+
+  .nfi-weather-grid strong {
+    font-size: 13px;
+  }
+}

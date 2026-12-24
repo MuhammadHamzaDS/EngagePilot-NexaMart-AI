@@ -64,6 +64,8 @@ const tools = [
     description:
       "Understand fabric properties, seasonal suitability and garment care.",
     icon: FiGrid,
+    link: "/fabric-intelligence",
+    available: true,
     label: "MATERIAL GUIDE",
   },
   {
