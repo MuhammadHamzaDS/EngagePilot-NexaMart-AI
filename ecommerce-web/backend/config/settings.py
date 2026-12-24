@@ -435,3 +435,10 @@ INSTALLED_APPS = [
     *INSTALLED_APPS,
     "apps.fashion_profile.apps.FashionProfileConfig",
 ]
+
+
+# NexaMart Smart Size Finder
+INSTALLED_APPS = [
+    *INSTALLED_APPS,
+    "apps.size_finder.apps.SizeFinderConfig",
+]
