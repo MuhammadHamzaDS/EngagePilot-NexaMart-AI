@@ -34,6 +34,8 @@ const tools = [
       "Find your ideal clothing size based on measurements and fitting preferences.",
     icon: FiSliders,
     image: "/fashion/collections/men.png",
+    link: "/size-finder",
+    available: true,
     label: "PERSONAL FIT",
   },
   {

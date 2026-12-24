@@ -911,6 +911,31 @@ function ProductDetailPage() {
 
             <h1>{product.name}</h1>
 
+              {product?.slug && product?.gender && (
+                <Link
+                  to={`/size-finder?product=${encodeURIComponent(product.slug)}`}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "9px",
+                    width: "fit-content",
+                    margin: "15px 0",
+                    padding: "12px 19px",
+                    borderRadius: "9px",
+                    border: "1px solid #b8cbbf",
+                    background: "#eef4ee",
+                    color: "#153e34",
+                    fontSize: "14px",
+                    fontWeight: 600,
+                    textDecoration: "none",
+                  }}
+                >
+                  Find My Size
+                  <FiChevronRight />
+                </Link>
+              )}
+
+
             <div className="premium-product-rating">
               <div>
                 {Array.from(

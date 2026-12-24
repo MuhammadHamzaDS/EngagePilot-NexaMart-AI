@@ -1,3 +1,4 @@
+import SizeFinderPage from "../pages/SizeFinderPage";
 import FashionProfilePage from "../pages/FashionProfilePage";
 import FashionStudioPage from "../pages/FashionStudioPage";
 import {
@@ -380,6 +381,16 @@ function AppRoutes() {
       </Route>
 
       <Route element={<MainLayout />}>
+
+        <Route
+          path="/size-finder"
+          element={
+            <ProtectedRoute>
+              <SizeFinderPage />
+            </ProtectedRoute>
+          }
+        />
+
 
         <Route
           path="/fashion-profile"

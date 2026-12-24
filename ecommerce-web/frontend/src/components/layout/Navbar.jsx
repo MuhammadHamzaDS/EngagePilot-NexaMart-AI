@@ -217,16 +217,16 @@ function NexaFashionMenu() {
               </div>
             </Link>
 
-            <div className="nfs-upcoming">
-
+            <Link
+              to="/size-finder"
+              onClick={() => setOpen(false)}
+            >
+              <FiShoppingBag />
               <div>
-                <FiShoppingBag />
-                Smart Size Finder
+                <strong>Smart Size Finder</strong>
+                <small>Find your personal fit</small>
               </div>
-
-              <small>Coming soon</small>
-
-            </div>
+            </Link>
 
           </div>
 
@@ -832,6 +832,14 @@ function Navbar() {
 
             
             <nav className="ec-drawer__nav">
+              <Link
+                to="/size-finder"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <FiShoppingBag />
+                Smart Size Finder
+              </Link>
+
               <Link
                 to="/fashion-profile"
                 onClick={() => setIsMobileMenuOpen(false)}
