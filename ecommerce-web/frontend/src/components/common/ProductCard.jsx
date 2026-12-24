@@ -1,3 +1,4 @@
+import CompareButton from "./CompareButton";
 import {
   useMemo,
   useState,
@@ -399,6 +400,10 @@ function ProductCard({
             </del>
           )}
         </div>
+
+        {isFashion && (
+          <CompareButton product={product} />
+        )}
 
         {actionMessage && (
           <p className="product-card-action-message">

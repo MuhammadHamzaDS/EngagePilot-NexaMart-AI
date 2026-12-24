@@ -1,3 +1,4 @@
+import ProductComparisonPage from "../pages/ProductComparisonPage";
 import FabricIntelligencePage from "../pages/FabricIntelligencePage";
 import SizeFinderPage from "../pages/SizeFinderPage";
 import FashionProfilePage from "../pages/FashionProfilePage";
@@ -382,6 +383,16 @@ function AppRoutes() {
       </Route>
 
       <Route element={<MainLayout />}>
+
+        <Route
+          path="/product-comparison"
+          element={
+            <ProtectedRoute>
+              <ProductComparisonPage />
+            </ProtectedRoute>
+          }
+        />
+
 
         <Route
           path="/fabric-intelligence"

@@ -1,3 +1,5 @@
+import { ComparisonProvider } from "../../context/ComparisonContext";
+import ComparisonBar from "../common/ComparisonBar";
 import {
   Outlet,
 } from "react-router-dom";
@@ -11,6 +13,7 @@ import Navbar from "./Navbar";
 
 function MainLayout() {
   return (
+    <ComparisonProvider>
     <div className="ec-app-shell">
       <ScrollToTop />
 
@@ -23,7 +26,9 @@ function MainLayout() {
       </main>
 
       <Footer />
+      <ComparisonBar />
     </div>
+    </ComparisonProvider>
   );
 }
 
