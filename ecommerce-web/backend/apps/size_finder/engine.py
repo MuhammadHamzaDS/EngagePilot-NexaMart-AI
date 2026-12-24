@@ -1,3 +1,4 @@
+from .chart_policy import chart_allowed
 from decimal import Decimal, InvalidOperation
 
 
@@ -184,7 +185,7 @@ def recommend_size(*, charts, measurements, unit="cm"):
 
     verified = [
         chart for chart in charts
-        if chart.is_verified
+        if chart_allowed(chart)
         and chart.is_active
         and chart.size.is_active
     ]

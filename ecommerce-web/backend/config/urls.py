@@ -15,6 +15,7 @@ from apps.api_security.error_views import (
 
 
 urlpatterns = [
+    path("api/size-finder/", include("apps.size_finder.urls")),
     path("api/fashion-profile/", include("apps.fashion_profile.urls")),
     path("api/color-advisor/", include("apps.color_advisor.urls")),
     path("api/virtual-tryon/", include("apps.virtual_tryon.urls")),
