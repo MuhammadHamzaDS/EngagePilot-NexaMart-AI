@@ -449,3 +449,10 @@ INSTALLED_APPS = [
     *INSTALLED_APPS,
     "apps.fabric_intelligence.apps.FabricIntelligenceConfig",
 ]
+
+
+# NexaMart Smart Product Comparison
+INSTALLED_APPS = [
+    *INSTALLED_APPS,
+    "apps.product_comparison.apps.ProductComparisonConfig",
+]
