@@ -1,3 +1,4 @@
+import ProductFabricGuide from "../components/products/ProductFabricGuide";
 import {
   useEffect,
   useMemo,
@@ -934,6 +935,13 @@ function ProductDetailPage() {
                   <FiChevronRight />
                 </Link>
               )}
+
+              <ProductFabricGuide
+                key={product?.slug}
+                product={product}
+              />
+
+
 
 
             <div className="premium-product-rating">
