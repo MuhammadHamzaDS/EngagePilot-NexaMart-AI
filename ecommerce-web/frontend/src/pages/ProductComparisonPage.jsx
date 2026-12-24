@@ -1,3 +1,10 @@
+import {
+  ComparisonInsights,
+  ComparisonPreferences,
+  MatchScore,
+  ColorSwatches,
+} from "../components/common/ComparisonInsights";
+
 import React, { useEffect, useState } from "react";
 
 import { Link } from "react-router-dom";
@@ -27,6 +34,10 @@ export default function ProductComparisonPage() {
   const [loading, setLoading] = useState(false);
   const [retry, setRetry] = useState(0);
 
+  const [preferences, setPreferences] = useState({
+    use_profile: false,
+  });
+
   const items = comparison?.items || [];
 
   const ids = items.map(item => item.id).join(",");
@@ -34,6 +45,7 @@ export default function ProductComparisonPage() {
   useEffect(() => {
 
     let active = true;
+    const controller = new AbortController();
 
     setResult(null);
     setError("");
@@ -53,9 +65,9 @@ export default function ProductComparisonPage() {
       "/product-comparison/compare/",
       {
         product_ids: productIds,
-        use_profile: false,
+        ...preferences,
       },
-      { timeout: 20000 }
+      { timeout: 30000, signal: controller.signal }
     ).then(response => {
 
       const data = response.data?.data ?? response.data;
@@ -81,9 +93,10 @@ export default function ProductComparisonPage() {
 
     return () => {
       active = false;
+      controller.abort();
     };
 
-  }, [ids, retry]);
+  }, [ids, retry, preferences]);
 
   return (
     <main className="ncmp-page">
@@ -171,6 +184,14 @@ export default function ProductComparisonPage() {
 
         )}
 
+        {items.length >= 2 && (
+          <ComparisonPreferences
+            loading={loading}
+            onApply={setPreferences}
+            applied={preferences}
+          />
+        )}
+
         {loading && (
 
           <div className="ncmp-loading">
@@ -198,6 +219,8 @@ export default function ProductComparisonPage() {
         {result && !loading && !error && items.length >= 2 && (
 
           <section className="ncmp-table-section">
+
+            <ComparisonInsights result={result} />
 
             <span className="ncmp-kicker">
               SIDE BY SIDE
@@ -264,8 +287,39 @@ export default function ProductComparisonPage() {
                 <tbody>
 
                   {[
+                    ["Personal Match", product =>
+                      <MatchScore evaluation={product.evaluation} />],
+
+                    ["Recommended Size", product =>
+                      product.recommended_size
+                        ? String(product.recommended_size)
+                        : "Not determined"],
+
+                    ["Size Availability", product =>
+                      product.matching_size_in_stock === true
+                        ? "Available"
+                        : product.matching_size_in_stock === false
+                          ? "Unavailable"
+                          : "Not assessed"],
+
+                    ["Size Guidance", product =>
+                      product.size_notice || product.fit_note],
+
+                    ["Color Palette", product =>
+                      <ColorSwatches product={product} />],
+
                     ["Price", product =>
                       `Rs. ${Number(product.final_price).toLocaleString("en-PK")}`],
+
+                    ["Lowest Variant Price", product =>
+                      product.minimum_price != null
+                        ? `Rs. ${Number(product.minimum_price).toLocaleString("en-PK")}`
+                        : null],
+
+                    ["Highest Variant Price", product =>
+                      product.maximum_price != null
+                        ? `Rs. ${Number(product.maximum_price).toLocaleString("en-PK")}`
+                        : null],
 
                     ["Discount", product =>
                       `${product.pricing?.discount_percentage || 0}%`],
@@ -307,6 +361,16 @@ export default function ProductComparisonPage() {
 
                     ["Reviews", product =>
                       String(product.review_count ?? 0)],
+
+                    ["Why It Matches", product =>
+                      Array.isArray(product.evaluation?.strengths)
+                        ? product.evaluation.strengths.join(" / ")
+                        : null],
+
+                    ["Things to Consider", product =>
+                      Array.isArray(product.evaluation?.considerations)
+                        ? product.evaluation.considerations.join(" / ")
+                        : null],
 
                     ["Care Instructions", product =>
                       product.care_instructions],

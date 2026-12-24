@@ -185,6 +185,17 @@ function NexaFashionMenu() {
           <div className="nfs-navigation-body">
 
             <Link
+              to="/product-comparison"
+              onClick={() => setOpen(false)}
+            >
+              <FiGrid />
+              <div>
+                <strong>Compare Products</strong>
+                <small>Compare price, fit, fabric and style</small>
+              </div>
+            </Link>
+
+            <Link
               to="/fabric-intelligence"
               onClick={() => setOpen(false)}
             >
@@ -844,6 +855,14 @@ function Navbar() {
 
             
             <nav className="ec-drawer__nav">
+
+              <Link
+                to="/product-comparison"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <FiGrid />
+                Compare Products
+              </Link>
 
               <Link
                 to="/fabric-intelligence"

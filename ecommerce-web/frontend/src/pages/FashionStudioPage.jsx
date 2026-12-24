@@ -89,6 +89,8 @@ const tools = [
     description:
       "Compare prices, fabric, fit and available sizes before choosing.",
     icon: FiColumns,
+    link: "/product-comparison",
+    available: true,
     label: "COMPARE & CHOOSE",
   },
 ];
