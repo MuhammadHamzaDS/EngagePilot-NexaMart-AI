@@ -1,3 +1,4 @@
+from .outfit_cart import OutfitCartView
 from django.urls import path
 
 from .views import (
@@ -12,6 +13,11 @@ app_name = "carts"
 
 
 urlpatterns = [
+    path(
+        "outfit/",
+        OutfitCartView.as_view(),
+        name="outfit-cart",
+    ),
     path(
         "",
         CartDetailView.as_view(),

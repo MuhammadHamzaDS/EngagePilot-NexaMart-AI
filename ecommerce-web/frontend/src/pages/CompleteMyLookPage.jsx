@@ -1,3 +1,4 @@
+import OutfitCart from "../components/common/OutfitCart";
 
 import React, {
   useEffect,
@@ -1031,6 +1032,17 @@ export default function CompleteMyLookPage() {
                     </div>
 
                   </div>
+
+                  <OutfitCart
+                    key={JSON.stringify([
+                      result.base_product.id,
+                      result.base_variant_id,
+                      lookIndex,
+                      look.items.map(item => item.id),
+                    ])}
+                    result={result}
+                    look={look}
+                  />
 
                   <p className="nlo-muted">{result.notice}</p>
 
