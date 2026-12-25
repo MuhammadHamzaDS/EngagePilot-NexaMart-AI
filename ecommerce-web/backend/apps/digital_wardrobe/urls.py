@@ -1,3 +1,4 @@
+from .recommendation_views import WardrobeRecommendationView
 
 from django.urls import path
 
@@ -20,6 +21,13 @@ router.register(
 
 
 urlpatterns = [
+
+    path(
+        "recommend/",
+        WardrobeRecommendationView.as_view(),
+        name="wardrobe-recommend",
+    ),
+
 
     path(
         "items/<int:pk>/image/",
