@@ -1,3 +1,8 @@
+from .shopping_views import (
+    ShoppingConfigView,
+    ShoppingRecommendationView,
+)
+
 from .planner_views import (
     SavedOutfitListView,
     SavedOutfitDetailView,
@@ -30,6 +35,18 @@ router.register(
 
 
 urlpatterns = [
+    path(
+        "shopping/config/",
+        ShoppingConfigView.as_view(),
+        name="shopping-config",
+    ),
+
+    path(
+        "shopping/recommend/",
+        ShoppingRecommendationView.as_view(),
+        name="shopping-recommend",
+    ),
+
 
     path(
         "outfits/",
