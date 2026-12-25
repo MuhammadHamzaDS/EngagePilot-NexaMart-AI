@@ -1,3 +1,4 @@
+import WardrobeQuickCart from "./WardrobeQuickCart";
 
 import React, {
   useEffect,
@@ -170,13 +171,15 @@ function ShoppingCard({ product }) {
 
         </details>
 
+        <WardrobeQuickCart
+          recommendation={product}
+        />
+
         <Link
           to={`/products/${encodeURIComponent(product.slug)}`}
           className="wsc-shop">
 
-          {product.requires_variant_selection
-            ? "Choose size & shop"
-            : "Shop now"}
+          View product details
 
           <FiArrowRight />
 
