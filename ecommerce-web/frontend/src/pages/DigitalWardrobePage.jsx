@@ -1,3 +1,4 @@
+import WardrobeStylist from "./WardrobeStylist";
 
 import React, { useEffect, useState } from "react";
 import {
@@ -370,7 +371,13 @@ export default function DigitalWardrobePage() {
         ))}
       </section>
 
-      {/* WARDROBE_INTELLIGENCE */}
+      <WardrobeStylist
+        PrivateImage={PrivateImage}
+        refresh={refresh}
+        message={message}
+      />
+
+      {/* WARDROBE_PLANNER */}
 
       <section className="dw-collection">
         <div className="dw-heading">
