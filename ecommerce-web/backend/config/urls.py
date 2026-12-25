@@ -16,6 +16,11 @@ from apps.api_security.error_views import (
 
 urlpatterns = [
     path(
+        "api/digital-wardrobe/",
+        include("apps.digital_wardrobe.urls"),
+    ),
+
+    path(
         "api/outfit-recommender/",
         include("apps.outfit_recommender.urls"),
     ),
