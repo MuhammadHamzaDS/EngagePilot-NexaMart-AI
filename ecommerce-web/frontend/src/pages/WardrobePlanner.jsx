@@ -1,3 +1,4 @@
+import { MarkWorn } from "./WardrobeAnalytics";
 
 import React, {
   useEffect,
@@ -539,6 +540,16 @@ export default function WardrobePlanner({
                           onClick={() => removePlan(plan)}>
                           <FiTrash2 /> Remove
                         </button>
+
+                        {day.date <= todayKey() && (
+                          <MarkWorn
+                            outfitId={plan.outfit_id}
+                            name={plan.name}
+                            initialDate={day.date}
+                            onChange={onChange}
+                            message={message}
+                          />
+                        )}
 
                         {/* PLANNER_WEAR_ACTION */}
 

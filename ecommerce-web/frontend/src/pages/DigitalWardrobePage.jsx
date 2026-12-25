@@ -1,3 +1,4 @@
+import WardrobeAnalytics from "./WardrobeAnalytics";
 import WardrobePlanner from "./WardrobePlanner";
 import WardrobeLookbook from "./WardrobeLookbook";
 import WardrobeStylist from "./WardrobeStylist";
@@ -104,7 +105,25 @@ export default function DigitalWardrobePage() {
   const [items, setItems] = useState([]);
   const [lookRevision, setLookRevision] = useState(0);
 
-  const refreshLooks = () => {
+  const refreshLooks = (wearResult) => {
+    if (wearResult && typeof wearResult === "object") {
+      const created = Array.isArray(wearResult.created)
+        ? wearResult.created.length
+        : wearResult.created;
+
+      const existing = Array.isArray(wearResult.existing)
+        ? wearResult.existing.length
+        : wearResult.existing;
+
+      setNotice(
+        created === 0 && existing > 0
+          ? "This wear was already recorded."
+          : "Wear history updated successfully."
+      );
+
+      setRefresh(value => value + 1);
+    }
+
     setLookRevision(value => value + 1);
   };
   const [stats, setStats] = useState({});
@@ -401,7 +420,13 @@ export default function DigitalWardrobePage() {
         message={message}
       />
 
-      {/* WARDROBE_ANALYTICS */}
+      <WardrobeAnalytics
+        refresh={refresh}
+        revision={lookRevision}
+        message={message}
+      />
+
+      {/* WARDROBE_SHOPPING */}
 
       <section className="dw-collection">
         <div className="dw-heading">

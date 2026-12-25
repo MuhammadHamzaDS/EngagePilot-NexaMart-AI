@@ -1,3 +1,4 @@
+import { MarkWorn } from "./WardrobeAnalytics";
 
 import React, {
   useEffect,
@@ -593,6 +594,13 @@ export default function WardrobeLookbook({
                         </button>
 
                       </div>
+
+                      <MarkWorn
+                        outfitId={outfit.id}
+                        name={outfit.name}
+                        onChange={onChange}
+                        message={message}
+                      />
 
                       {/* LOOKBOOK_PLANNER_ACTIONS */}
 
