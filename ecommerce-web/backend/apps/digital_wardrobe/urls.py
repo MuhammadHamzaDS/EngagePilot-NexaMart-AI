@@ -1,3 +1,12 @@
+from .planner_views import (
+    SavedOutfitListView,
+    SavedOutfitDetailView,
+    WeeklyPlannerView,
+    PlanDetailView,
+    MarkWornView,
+    WearHistoryView,
+)
+
 from .recommendation_views import WardrobeRecommendationView
 
 from django.urls import path
@@ -21,6 +30,43 @@ router.register(
 
 
 urlpatterns = [
+
+    path(
+        "outfits/",
+        SavedOutfitListView.as_view(),
+        name="saved-outfits",
+    ),
+
+    path(
+        "outfits/<int:pk>/",
+        SavedOutfitDetailView.as_view(),
+        name="saved-outfit-detail",
+    ),
+
+    path(
+        "outfits/<int:pk>/worn/",
+        MarkWornView.as_view(),
+        name="mark-outfit-worn",
+    ),
+
+    path(
+        "planner/",
+        WeeklyPlannerView.as_view(),
+        name="weekly-planner",
+    ),
+
+    path(
+        "planner/<int:pk>/",
+        PlanDetailView.as_view(),
+        name="planner-detail",
+    ),
+
+    path(
+        "history/",
+        WearHistoryView.as_view(),
+        name="wear-history",
+    ),
+
 
     path(
         "recommend/",
