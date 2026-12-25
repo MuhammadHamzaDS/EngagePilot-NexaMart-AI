@@ -1,0 +1,705 @@
+
+.nlo-page {
+  --green: #153e34;
+  --gold: #e7cd9d;
+  --paper: #f7f5ef;
+  --line: #e3dfd5;
+  background: #faf9f6;
+  color: var(--green);
+  min-height: 100vh;
+  padding-bottom: 130px;
+}
+
+.nlo-page *,
+.nlo-page *::before,
+.nlo-page *::after {
+  box-sizing: border-box;
+}
+
+.nlo-page button,
+.nlo-page input,
+.nlo-page select {
+  font-family: inherit;
+}
+
+.nlo-page button {
+  cursor: pointer;
+}
+
+.nlo-page button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.nlo-page a {
+  text-decoration: none;
+}
+
+.nlo-hero {
+  min-height: 490px;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg,
+      rgba(12,42,34,.96),
+      rgba(12,42,34,.73) 38%,
+      rgba(12,42,34,.12) 100%),
+    url("/fashion/banners/hero.png") center 35% / cover;
+}
+
+.nlo-hero-content {
+  padding: 75px 7%;
+  color: white;
+  max-width: 780px;
+}
+
+.nlo-brand,
+.nlo-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.nlo-brand {
+  color: #e7cd9d;
+}
+
+.nlo-kicker {
+  color: #927044;
+}
+
+.nlo-page h1,
+.nlo-page h2,
+.nlo-page h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.nlo-hero h1 {
+  font-size: clamp(62px, 7vw, 112px);
+  color: white;
+  margin: 22px 0;
+  letter-spacing: -3px;
+}
+
+.nlo-hero h1 em {
+  color: var(--gold);
+}
+
+.nlo-hero p {
+  max-width: 475px;
+  line-height: 1.8;
+  font-size: 17px;
+  color: #eee;
+  margin-bottom: 32px;
+}
+
+.nlo-gold,
+.nlo-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  padding: 18px 30px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all .2s ease;
+}
+
+.nlo-gold {
+  background: #f0dbb7;
+  color: #153e34;
+}
+
+.nlo-button {
+  background: #153e34;
+  color: white;
+}
+
+.nlo-button:hover:not(:disabled) {
+  background: #28604e;
+}
+
+.nlo-container {
+  width: min(1360px, 92%);
+  margin: auto;
+}
+
+.nlo-steps {
+  display: flex;
+  justify-content: space-around;
+  gap: 20px;
+  padding: 27px 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.nlo-section {
+  padding: 55px 0;
+  scroll-margin-top: 185px;
+}
+
+.nlo-page h2 {
+  font-size: clamp(32px, 4vw, 54px);
+  margin: 13px 0 27px;
+}
+
+.nlo-toolbar,
+.nlo-setting-head,
+.nlo-budget > div,
+.nlo-result-head,
+.nlo-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.nlo-tabs,
+.nlo-occasions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nlo-tabs button,
+.nlo-occasions button,
+.nlo-reset {
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--green);
+  padding: 12px 21px;
+  border-radius: 30px;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.nlo-tabs button[aria-pressed="true"],
+.nlo-occasions button[aria-pressed="true"] {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+
+.nlo-search {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 18px;
+  min-height: 48px;
+  width: min(100%, 330px);
+}
+
+.nlo-search input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+}
+
+.nlo-search:focus-within {
+  outline: 2px solid var(--green);
+}
+
+.nlo-muted {
+  font-size: 14px;
+  color: #69736d;
+  line-height: 1.7;
+  margin: 18px 0;
+}
+
+.nlo-catalog {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+  max-height: 680px;
+  overflow-y: auto;
+  padding: 5px 10px 15px 4px;
+  scrollbar-color: #adbaa8 #efeee8;
+}
+
+.nlo-card,
+.nlo-piece {
+  border: 1px solid #e8e4db;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  text-align: left;
+  padding: 0;
+  color: var(--green);
+  min-width: 0;
+  transition: box-shadow .2s ease;
+}
+
+.nlo-card:hover {
+  box-shadow: 0 12px 25px #153e3415;
+}
+
+.nlo-card[aria-pressed="true"] {
+  outline: 3px solid #1d5945;
+  outline-offset: 1px;
+}
+
+.nlo-photo {
+  width: 100%;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  background: #efede6;
+}
+
+.nlo-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .4s ease;
+}
+
+.nlo-card:hover img {
+  transform: scale(1.045);
+}
+
+.nlo-placeholder {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background-image: linear-gradient(
+    145deg, #ffffffb0, #ffffff42
+  );
+}
+
+.nlo-placeholder svg {
+  font-size: 45px;
+  color: #153e34;
+  background: #ffffffbb;
+  padding: 10px;
+  border-radius: 50%;
+}
+
+.nlo-placeholder small {
+  background: #ffffffdc;
+  color: #153e34;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+.nlo-card-info {
+  padding: 17px;
+  display: grid;
+  gap: 8px;
+}
+
+.nlo-card-info small,
+.nlo-piece-body > small,
+.nlo-current small {
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #846d4b;
+}
+
+.nlo-card-info strong {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.nlo-selected {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  background: var(--green);
+  color: white;
+}
+
+.nlo-settings {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(22px, 4vw, 50px);
+  scroll-margin-top: 185px;
+}
+
+.nlo-settings h3 {
+  font-size: 25px;
+  margin: 25px 0 16px;
+}
+
+.nlo-current,
+.nlo-empty,
+.nlo-profile,
+.nlo-weather {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--paper);
+  padding: 22px;
+  border-radius: 15px;
+  color: var(--green);
+}
+
+.nlo-current {
+  flex-wrap: wrap;
+}
+
+.nlo-current .nlo-photo {
+  width: 85px;
+  border-radius: 10px;
+}
+
+.nlo-current .nlo-placeholder small {
+  display: none;
+}
+
+.nlo-current h3 {
+  margin: 7px 0;
+}
+
+.nlo-current label {
+  margin-left: auto;
+  min-width: 240px;
+}
+
+.nlo-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 30px 0;
+}
+
+.nlo-fields label,
+.nlo-current label {
+  display: grid;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.nlo-fields input,
+.nlo-fields select,
+.nlo-current select {
+  width: 100%;
+  min-width: 0;
+  background: white;
+  border: 1px solid #dcded7;
+  border-radius: 10px;
+  padding: 0 14px;
+  height: 50px;
+  color: #173e34;
+  font-size: 14px;
+}
+
+.nlo-budget {
+  margin: 28px 0;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.nlo-budget input {
+  width: 100%;
+  accent-color: #153e34;
+  margin: 20px 0;
+}
+
+.nlo-profile {
+  background: #edf3ef;
+  cursor: pointer;
+}
+
+.nlo-profile > svg {
+  font-size: 25px;
+  flex-shrink: 0;
+}
+
+.nlo-profile span {
+  display: grid;
+  gap: 6px;
+}
+
+.nlo-profile small {
+  color: #57685c;
+  line-height: 1.6;
+}
+
+.nlo-profile input {
+  margin-left: auto;
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  accent-color: var(--green);
+}
+
+.nlo-profile-link {
+  display: inline-block;
+  margin: 16px 0;
+  color: #285b45;
+  font-size: 14px;
+}
+
+.nlo-generate {
+  width: 100%;
+  min-height: 62px;
+  font-size: 17px;
+  margin-top: 15px;
+}
+
+.nlo-message {
+  text-align: center;
+  padding: 55px 20px;
+  font-size: 16px;
+}
+
+.nlo-message h3 {
+  font-size: 29px;
+  margin: 20px 0;
+}
+
+.nlo-message p {
+  margin: 20px 0;
+}
+
+.nlo-error {
+  padding: 16px;
+  color: #a12e2e;
+  background: #fff0f0;
+  border-radius: 10px;
+}
+
+.nlo-result-anchor {
+  scroll-margin-top: 175px;
+}
+
+.nlo-weather {
+  background: #eaf1eb;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.nlo-weather a {
+  color: var(--green);
+  text-decoration: underline;
+  font-size: 13px;
+}
+
+.nlo-result {
+  margin-top: 24px;
+  padding: clamp(20px, 3vw, 40px);
+  background: #143a31;
+  border-radius: 24px;
+  color: #fff;
+}
+
+.nlo-result-head {
+  margin-bottom: 30px;
+}
+
+.nlo-result-head span {
+  letter-spacing: 2px;
+  font-size: 11px;
+  color: #e7cd9d;
+}
+
+.nlo-result-head h2 {
+  margin-bottom: 0;
+  color: white;
+}
+
+.nlo-score {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  width: 114px;
+  height: 114px;
+  border-radius: 50%;
+  border: 4px solid #e7cd9d;
+  gap: 4px;
+}
+
+.nlo-score strong {
+  font-size: 30px;
+  color: #e7cd9d;
+  font-family: Georgia, serif;
+}
+
+.nlo-outfit {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit, minmax(min(100%, 235px), 1fr)
+  );
+  gap: 20px;
+}
+
+.nlo-piece-body {
+  padding: 22px;
+}
+
+.nlo-piece-body h3 {
+  font-size: 23px;
+  margin: 10px 0;
+}
+
+.nlo-piece-body p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.nlo-piece-body > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+  font-weight: 600;
+  color: #225b44;
+}
+
+.nlo-reasons > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 9px 0;
+}
+
+.nlo-reasons svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.nlo-total {
+  border-top: 1px solid #ffffff33;
+  margin-top: 30px;
+  padding-top: 28px;
+}
+
+.nlo-total div {
+  display: grid;
+  gap: 8px;
+}
+
+.nlo-total small {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #e7cd9d;
+}
+
+.nlo-total strong {
+  font: 28px Georgia, serif;
+}
+
+.nlo-spin {
+  animation: nlo-rotate 1s linear infinite;
+}
+
+@keyframes nlo-rotate {
+  to { transform: rotate(360deg); }
+}
+
+@media(max-width: 1100px) {
+  .nlo-catalog {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media(max-width: 850px) {
+  .nlo-catalog {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .nlo-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .nlo-current label {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media(max-width: 600px) {
+  .nlo-hero {
+    min-height: 430px;
+  }
+
+  .nlo-hero-content {
+    padding: 50px 6%;
+  }
+
+  .nlo-hero h1 {
+    font-size: 57px;
+  }
+
+  .nlo-steps {
+    font-size: 10px;
+    gap: 8px;
+    letter-spacing: 0;
+  }
+
+  .nlo-catalog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-height: 560px;
+  }
+
+  .nlo-tabs button,
+  .nlo-occasions button {
+    font-size: 12px;
+    padding: 10px 14px;
+  }
+
+  .nlo-card-info {
+    padding: 12px;
+  }
+
+  .nlo-card-info strong {
+    font-size: 13px;
+  }
+
+  .nlo-profile,
+  .nlo-current {
+    padding: 15px;
+    gap: 12px;
+  }
+
+  .nlo-score {
+    width: 90px;
+    height: 90px;
+  }
+
+  .nlo-score strong {
+    font-size: 24px;
+  }
+
+  .nlo-total {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .nlo-page * {
+    transition: none;
+    animation: none;
+  }
+}

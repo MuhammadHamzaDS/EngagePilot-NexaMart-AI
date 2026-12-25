@@ -50,6 +50,8 @@ const tools = [
     description:
       "Explore coordinated outfits, matching footwear and accessories.",
     icon: FiLayers,
+    link: "/complete-my-look",
+    available: true,
     label: "OUTFIT STYLING",
   },
   {

@@ -1,3 +1,4 @@
+import CompleteMyLookPage from "../pages/CompleteMyLookPage";
 import ProductComparisonPage from "../pages/ProductComparisonPage";
 import FabricIntelligencePage from "../pages/FabricIntelligencePage";
 import SizeFinderPage from "../pages/SizeFinderPage";
@@ -383,6 +384,16 @@ function AppRoutes() {
       </Route>
 
       <Route element={<MainLayout />}>
+
+        <Route
+          path="/complete-my-look"
+          element={
+            <ProtectedRoute>
+              <CompleteMyLookPage />
+            </ProtectedRoute>
+          }
+        />
+
 
         <Route
           path="/product-comparison"
