@@ -456,3 +456,24 @@ INSTALLED_APPS = [
     *INSTALLED_APPS,
     "apps.product_comparison.apps.ProductComparisonConfig",
 ]
+
+
+# NexaMart Digital Wardrobe
+INSTALLED_APPS = [
+    *INSTALLED_APPS,
+    "apps.digital_wardrobe.apps.DigitalWardrobeConfig",
+]
+
+import os as _wardrobe_os
+from pathlib import Path as _WardrobePath
+
+WARDROBE_PRIVATE_ROOT = _WardrobePath(
+    _wardrobe_os.environ.get(
+        "NEXAMART_WARDROBE_ROOT",
+        str(
+            _WardrobePath.home()
+            / ".nexamart_private"
+            / "wardrobe"
+        ),
+    )
+)
