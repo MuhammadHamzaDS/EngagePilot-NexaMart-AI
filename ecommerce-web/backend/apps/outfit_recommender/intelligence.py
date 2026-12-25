@@ -1,3 +1,10 @@
+from .personalization import (
+    load_preferences,
+    resolve_budget,
+    resolve_occasion,
+    personalize_groups,
+)
+
 
 from decimal import Decimal, InvalidOperation
 from itertools import product as combinations
@@ -608,7 +615,26 @@ def generate_smart_outfits(
     city=None,
     temperature=None,
     limit=3,
+    user=None,
+    use_profile=False,
 ):
+
+    preferences = load_preferences(
+        user,
+        use_profile=use_profile,
+    )
+
+    minimum_budget, maximum_budget = resolve_budget(
+        preferences,
+        minimum_budget=minimum_budget,
+        maximum_budget=maximum_budget,
+    )
+
+    occasion = resolve_occasion(
+        preferences,
+        occasion,
+        OCCASIONS,
+    )
 
     if occasion:
 
@@ -659,6 +685,11 @@ def generate_smart_outfits(
         weather["temperature"],
     )
 
+    groups = personalize_groups(
+        groups,
+        preferences,
+    )
+
     looks = build_looks(
         base,
         base_option,
@@ -672,6 +703,9 @@ def generate_smart_outfits(
         "success": True,
         "base_product": base,
         "base_variant_id": variant_id,
+        "profile_used": bool(preferences),
+        "profile_requested": bool(use_profile),
+        "personalization_available": bool(preferences),
         "base_color": base_option.get("color"),
         "base_price": str(
             parse_money(base_option["price"])
