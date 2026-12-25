@@ -1,3 +1,4 @@
+import { SaveLook } from "./WardrobeLookbook";
 
 import React, { useEffect, useRef, useState } from "react";
 
@@ -53,6 +54,7 @@ function description(value) {
 }
 
 export default function WardrobeStylist({
+  onLookSaved,
   PrivateImage,
   refresh,
   message
@@ -205,7 +207,10 @@ export default function WardrobeStylist({
         throw new Error("Unexpected recommendation response.");
       }
 
-      setResult(data);
+      setResult({
+        ...data,
+        generatedOccasion: payload.occasion || ""
+      });
 
       requestAnimationFrame(() => {
         resultRef.current?.scrollIntoView({
@@ -613,7 +618,13 @@ export default function WardrobeStylist({
                     </p>
                   ))}
 
-                  {/* WARDROBE_SAVE_LOOK */}
+                  <SaveLook
+                    key={`${selected}-${look.items.map(i => i.id).join("-")}`}
+                    look={look}
+                    occasion={result.generatedOccasion}
+                    onSaved={onLookSaved}
+                    message={message}
+                  />
 
                 </div>
               )}

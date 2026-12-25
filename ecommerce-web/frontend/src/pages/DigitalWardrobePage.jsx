@@ -1,3 +1,5 @@
+import WardrobePlanner from "./WardrobePlanner";
+import WardrobeLookbook from "./WardrobeLookbook";
 import WardrobeStylist from "./WardrobeStylist";
 
 import React, { useEffect, useState } from "react";
@@ -100,6 +102,11 @@ function PrivateImage({ item }) {
 
 export default function DigitalWardrobePage() {
   const [items, setItems] = useState([]);
+  const [lookRevision, setLookRevision] = useState(0);
+
+  const refreshLooks = () => {
+    setLookRevision(value => value + 1);
+  };
   const [stats, setStats] = useState({});
   const [config, setConfig] = useState(null);
   const [query, setQuery] = useState("");
@@ -134,7 +141,7 @@ export default function DigitalWardrobePage() {
     });
 
     return () => controller.abort();
-  }, [refresh]);
+  }, [refresh, lookRevision]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -372,12 +379,29 @@ export default function DigitalWardrobePage() {
       </section>
 
       <WardrobeStylist
+        onLookSaved={refreshLooks}
         PrivateImage={PrivateImage}
         refresh={refresh}
         message={message}
       />
 
-      {/* WARDROBE_PLANNER */}
+      <WardrobeLookbook
+        PrivateImage={PrivateImage}
+        refresh={refresh}
+        revision={lookRevision}
+        onChange={refreshLooks}
+        message={message}
+      />
+
+      <WardrobePlanner
+        PrivateImage={PrivateImage}
+        refresh={refresh}
+        revision={lookRevision}
+        onChange={refreshLooks}
+        message={message}
+      />
+
+      {/* WARDROBE_ANALYTICS */}
 
       <section className="dw-collection">
         <div className="dw-heading">
