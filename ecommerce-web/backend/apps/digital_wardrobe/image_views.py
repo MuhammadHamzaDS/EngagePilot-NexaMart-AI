@@ -1,3 +1,4 @@
+from .color_detection import detect_colors
 
 from django.db import transaction
 from django.http import FileResponse, Http404
@@ -160,6 +161,25 @@ class WardrobeImageView(APIView):
                 status=400,
             )
 
+        try:
+
+            analysis = detect_colors(
+                processed["file"]
+            )
+
+        except (ValueError, OSError):
+
+            analysis = {
+                "dominant_color": None,
+                "colors": [],
+                "matching_colors": [],
+                "method": "unavailable",
+                "warnings": [
+                    "Automatic color detection unavailable. "
+                    "Please enter the color manually."
+                ],
+            }
+
         new_name = None
 
         try:
@@ -185,19 +205,32 @@ class WardrobeImageView(APIView):
 
                 new_name = item.image.name
 
-                item.detected_colors = []
+                item.detected_colors = analysis["colors"]
 
                 if (
                     item.color_source
-                    == WardrobeItem.ColorSource.AUTOMATIC
+                    != WardrobeItem.ColorSource.MANUAL
                 ):
 
-                    item.color_name = ""
-                    item.color_hex = ""
+                    dominant = analysis.get("dominant_color")
 
-                    item.color_source = (
-                        WardrobeItem.ColorSource.UNKNOWN
-                    )
+                    if dominant:
+
+                        item.color_name = dominant["name"]
+                        item.color_hex = dominant["hex"]
+
+                        item.color_source = (
+                            WardrobeItem.ColorSource.AUTOMATIC
+                        )
+
+                    else:
+
+                        item.color_name = ""
+                        item.color_hex = ""
+
+                        item.color_source = (
+                            WardrobeItem.ColorSource.UNKNOWN
+                        )
 
                 item.save(
                     update_fields=[
@@ -228,6 +261,10 @@ class WardrobeImageView(APIView):
             "message": "Wardrobe photo saved.",
             "item_id": item.pk,
             "has_image": True,
+            "color_analysis": analysis,
+            "color_name": item.color_name,
+            "color_hex": item.color_hex,
+            "color_source": item.color_source,
             "format": processed["format"],
             "width": processed["width"],
             "height": processed["height"],
