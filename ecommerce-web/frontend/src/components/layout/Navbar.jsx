@@ -183,6 +183,17 @@ function NexaFashionMenu() {
           </div>
 
           <div className="nfs-navigation-body">
+            <Link
+              to="/digital-wardrobe"
+              onClick={() => setOpen(false)}
+            >
+              <FiGrid />
+              <div>
+                <strong>Digital Wardrobe</strong>
+                <small>Manage your personal collection</small>
+              </div>
+            </Link>
+
 
             <Link
               to="/complete-my-look"
@@ -867,6 +878,14 @@ function Navbar() {
 
             
             <nav className="ec-drawer__nav">
+              <Link
+                to="/digital-wardrobe"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <FiGrid />
+                Digital Wardrobe
+              </Link>
+
 
               <Link
                 to="/complete-my-look"

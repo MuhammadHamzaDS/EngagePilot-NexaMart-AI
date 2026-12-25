@@ -1,3 +1,4 @@
+import { lazy as wardrobeLazy, Suspense as WardrobeSuspense } from "react";
 import CompleteMyLookPage from "../pages/CompleteMyLookPage";
 import ProductComparisonPage from "../pages/ProductComparisonPage";
 import FabricIntelligencePage from "../pages/FabricIntelligencePage";
@@ -384,6 +385,17 @@ function AppRoutes() {
       </Route>
 
       <Route element={<MainLayout />}>
+        <Route
+          path="/digital-wardrobe"
+          element={
+            <ProtectedRoute>
+              <WardrobeSuspense fallback={<p>Loading wardrobe...</p>}>
+                <DigitalWardrobePage />
+              </WardrobeSuspense>
+            </ProtectedRoute>
+          }
+        />
+
 
         <Route
           path="/complete-my-look"
@@ -722,3 +734,6 @@ function AppRoutes() {
 
 
 export default AppRoutes;
+const DigitalWardrobePage = wardrobeLazy(
+  () => import("../pages/DigitalWardrobePage")
+);

@@ -75,6 +75,8 @@ const tools = [
     description:
       "Organize your personal clothing collection and explore new combinations.",
     icon: FiHeart,
+    link: "/digital-wardrobe",
+    available: true,
     label: "YOUR COLLECTION",
   },
   {
