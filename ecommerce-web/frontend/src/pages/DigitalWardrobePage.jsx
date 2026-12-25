@@ -1,3 +1,4 @@
+import WardrobeShopping from "./WardrobeShopping";
 import WardrobeAnalytics from "./WardrobeAnalytics";
 import WardrobePlanner from "./WardrobePlanner";
 import WardrobeLookbook from "./WardrobeLookbook";
@@ -426,7 +427,13 @@ export default function DigitalWardrobePage() {
         message={message}
       />
 
-      {/* WARDROBE_SHOPPING */}
+      <WardrobeShopping
+        refresh={refresh}
+        revision={lookRevision}
+        message={message}
+      />
+
+      {/* WARDROBE_SHOPPING_COMPLETE */}
 
       <section className="dw-collection">
         <div className="dw-heading">

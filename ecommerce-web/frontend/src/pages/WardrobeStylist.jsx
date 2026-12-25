@@ -468,6 +468,14 @@ export default function WardrobeStylist({
 
               <h3>Let's complete your wardrobe</h3>
 
+              <a
+                href="#wardrobe-shopping"
+                className="wsc-gap-link">
+                <FiShoppingBag />
+                Shop missing pieces
+                <FiArrowRight />
+              </a>
+
               <p>
                 No complete look is available with these preferences.
                 Try another occasion or add more clean clothing.
