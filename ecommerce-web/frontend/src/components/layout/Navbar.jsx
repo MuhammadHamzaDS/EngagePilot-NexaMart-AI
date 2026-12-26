@@ -928,13 +928,20 @@ function Navbar() {
                 My Fashion Profile
               </Link>
 
-              <Link
+              <><Link
                 to="/fashion-studio"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 <FiGrid />
                 AI Fashion Studio
               </Link>
+<Link
+                to="/virtual-try-on"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <FiGrid />
+                AI Virtual Try-On
+              </Link></>
 
               <Link
                 to="/color-advisor"

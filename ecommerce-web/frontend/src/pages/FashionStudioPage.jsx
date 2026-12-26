@@ -1,3 +1,5 @@
+import { Link as StudioTryOnLink } from "react-router-dom";
+import { FiCamera as StudioCamera } from "react-icons/fi";
 import React from "react";
 import { Link } from "react-router-dom";
 
@@ -119,6 +121,39 @@ export default function FashionStudioPage() {
             <br />
             curated.
           </h1>
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "12px",
+                margin: "22px 0"
+              }}
+            >
+              <StudioTryOnLink
+                to="/virtual-try-on"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "12px",
+                  padding: "16px 25px",
+                  background: "#e8d3a8",
+                  color: "#211b13",
+                  border: "1px solid #c7a968",
+                  borderRadius: "9px",
+                  textDecoration: "none",
+                  fontWeight: 600,
+                  fontSize: "14px",
+                  boxShadow:
+                    "0 8px 24px rgba(0,0,0,.12)"
+                }}
+              >
+                <StudioCamera size={20} />
+                Open Virtual Try-On Studio
+                <span>&rarr;</span>
+              </StudioTryOnLink>
+            </div>
+
 
           <p>
             Discover the colors that complement you
