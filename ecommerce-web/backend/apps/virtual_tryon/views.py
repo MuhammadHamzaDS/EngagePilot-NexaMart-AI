@@ -21,6 +21,8 @@ from .generation_guard import (
 from .history import ticket
 
 
+from .quota import usage, limited_generate
+
 class TryOnStatusView(APIView):
     permission_classes = [IsAuthenticated]
 
@@ -28,6 +30,7 @@ class TryOnStatusView(APIView):
         return Response({
             "enabled": bool(os.environ.get("FASHN_API_KEY", "").strip()),
             "provider": "FASHN AI",
+            "daily_usage": usage(request.user.pk),
             "retry_after": remaining(request.user.pk),
         })
 
@@ -98,7 +101,8 @@ class VirtualTryOnView(APIView):
             return response
 
         try:
-            output = generate_tryon(
+            output = limited_generate(
+                request.user.pk, generate_tryon,
                 person_image,
                 garment_image,
             )

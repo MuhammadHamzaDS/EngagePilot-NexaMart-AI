@@ -38,3 +38,23 @@ def cleanup(sender, instance, using, **kwargs):
     if instance.image:
         name = instance.image.name
         transaction.on_commit(lambda: instance.image.storage.delete(name), using=using, robust=True)
+
+
+class TryOnDailyUsage(models.Model):
+    day = models.DateField()
+
+    scope = models.CharField(
+        max_length=100
+    )
+
+    used = models.PositiveIntegerField(
+        default=0
+    )
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["day", "scope"],
+                name="tryon_daily_scope_unique",
+            )
+        ]

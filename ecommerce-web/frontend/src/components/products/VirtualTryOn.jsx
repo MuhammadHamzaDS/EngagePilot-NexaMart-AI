@@ -39,23 +39,80 @@ export default function VirtualTryOn({ product, productImage, isAuthenticated })
     return () => window.clearInterval(timer);
   }, []);
 
+
+  const [quota, setQuota] = useState(null);
+  const [quotaRefresh, setQuotaRefresh] = useState(0);
+
+  const refreshQuota = () => {
+    setQuota(null);
+    setQuotaRefresh(n => n + 1);
+  };
+
   useEffect(() => {
-    if (!open || !isAuthenticated) return;
+    if (!open || !isAuthenticated || loading) {
+      setQuota(null);
+      return;
+    }
 
-    let active = true;
+    const controller = new AbortController();
 
-    apiClient.get("/virtual-tryon/status/")
+    const now = new Date();
+    const reset = new Date(now);
+
+    reset.setUTCHours(19, 0, 0, 0);
+
+    if (reset <= now) {
+      reset.setUTCDate(reset.getUTCDate() + 1);
+    }
+
+    const timer = window.setTimeout(
+      refreshQuota,
+      reset.getTime() - now.getTime() + 1000
+    );
+
+    apiClient.get("/virtual-tryon/status/", {
+      signal: controller.signal,
+      timeout: 12000,
+    })
       .then(({ data }) => {
-        if (active && !busyRef.current && data?.retry_after > 0) {
-          startCooldown(data.retry_after);
+        if (controller.signal.aborted) return;
+
+        const body = data?.data ?? data;
+        const q = body?.daily_usage;
+
+        if (
+          ![q?.limit, q?.used, q?.remaining].every(
+            value => Number.isInteger(value) && value >= 0
+          )
+        ) {
+          throw new Error("Invalid quota response.");
         }
+
+        if (body.retry_after > 0) {
+          startCooldown(body.retry_after);
+        }
+
+        setQuota({
+          ...q,
+          enabled: body.enabled === true,
+        });
       })
-      .catch(() => {});
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setQuota({ failed: true });
+        }
+      });
 
     return () => {
-      active = false;
+      window.clearTimeout(timer);
+      controller.abort();
     };
-  }, [open, isAuthenticated]);
+  }, [open, isAuthenticated, loading, quotaRefresh]);
+
+  const quotaReady =
+    quota?.enabled === true &&
+    quota.remaining > 0;
+
 
   useEffect(() => {
     if (!photo) {
@@ -101,7 +158,7 @@ export default function VirtualTryOn({ product, productImage, isAuthenticated })
   async function generate() {
     if (
       !photo || !consent || loading ||
-      busyRef.current ||
+      !quotaReady || busyRef.current ||
       deadlineRef.current > Date.now()
     ) return;
 
@@ -215,6 +272,84 @@ export default function VirtualTryOn({ product, productImage, isAuthenticated })
               <p>Please sign in to use Virtual Try-On.</p>
             ) : (
               <>
+                
+                <aside
+                  className="nx-quota"
+                  aria-live="polite"
+                >
+                  {loading ? (
+                    <p>Processing your virtual try-on...</p>
+                  ) : !quota ? (
+                    <p>Checking your daily availability...</p>
+                  ) : quota.failed ? (
+                    <p>Unable to check daily availability.</p>
+                  ) : !quota.enabled ? (
+                    <p>Virtual Try-On is currently unavailable.</p>
+                  ) : (
+                    <>
+                      <div className="nx-quota-top">
+
+                        <div>
+                          <span className="nx-quota-label">
+                            YOUR DAILY ACCESS
+                          </span>
+
+                          <h4>Daily Try-Ons</h4>
+                        </div>
+
+                        <div
+                          className={
+                            quota.remaining > 0
+                              ? "nx-quota-count"
+                              : "nx-quota-count nx-quota-empty"
+                          }
+                        >
+                          {quota.remaining} / {quota.limit}
+                        </div>
+
+                      </div>
+
+                      <progress
+                        className="nx-quota-progress"
+                        max={Math.max(1, quota.limit)}
+                        value={quota.remaining}
+                        aria-label="Available virtual try-ons"
+                      />
+
+                      <div className="nx-quota-bottom">
+
+                        <span>
+                          {quota.used >= quota.limit
+                            ? "Daily limit reached"
+                            : quota.remaining === 0
+                            ? "Store limit reached"
+                            : `${quota.remaining} try-on${quota.remaining === 1 ? "" : "s"} available`}
+                        </span>
+
+                        <span>Resets at 12:00 AM PKT</span>
+
+                      </div>
+
+                      {quota.remaining < quota.limit - quota.used && (
+                        <small>
+                          Store-wide availability is limited.
+                        </small>
+                      )}
+                    </>
+                  )}
+
+                  {!loading && quota && !quotaReady && (
+                    <button
+                      type="button"
+                      className="nx-quota-refresh"
+                      onClick={refreshQuota}
+                    >
+                      Refresh availability
+                    </button>
+                  )}
+
+                </aside>
+
                 <div className="nx-vto-grid">
                   <div>
                     <h4>Your Photo</h4>
@@ -265,13 +400,21 @@ export default function VirtualTryOn({ product, productImage, isAuthenticated })
                 <button
                   type="button"
                   className="nx-vto-generate"
-                  disabled={!photo || !consent || loading || seconds > 0}
+                  disabled={!photo || !consent || loading || seconds > 0 || !quotaReady}
                   onClick={generate}
                 >
                   {loading
                     ? "AI is creating your look..."
                     : seconds > 0
                       ? `Please wait ${seconds}s`
+                      : !quota
+                      ? "Checking availability..."
+                      : quota.failed
+                      ? "Availability unavailable"
+                      : !quota.enabled
+                      ? "Try-On unavailable"
+                      : quota.remaining === 0
+                      ? "Daily limit reached"
                       : "Generate My Look"}
                 </button>
 
