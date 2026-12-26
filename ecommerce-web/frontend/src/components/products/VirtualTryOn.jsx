@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import apiClient from "../../api/client";
 import "./VirtualTryOn.css";
 
@@ -10,6 +10,49 @@ export default function VirtualTryOn({ product, productImage, isAuthenticated })
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState("");
   const [error, setError] = useState("");
+  const [seconds, setSeconds] = useState(0);
+  const busyRef = useRef(false);
+  const deadlineRef = useRef(0);
+
+  function startCooldown(value) {
+    const duration = Number(value);
+
+    if (!Number.isFinite(duration) || duration <= 0) return;
+
+    deadlineRef.current = Date.now() + duration * 1000;
+    setSeconds(Math.ceil(duration));
+  }
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      const left = Math.max(
+        0,
+        Math.ceil((deadlineRef.current - Date.now()) / 1000)
+      );
+
+      setSeconds(left);
+    }, 1000);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!open || !isAuthenticated) return;
+
+    let active = true;
+
+    apiClient.get("/virtual-tryon/status/")
+      .then(({ data }) => {
+        if (active && !busyRef.current && data?.retry_after > 0) {
+          startCooldown(data.retry_after);
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+    };
+  }, [open, isAuthenticated]);
 
   useEffect(() => {
     if (!photo) {
@@ -53,7 +96,13 @@ export default function VirtualTryOn({ product, productImage, isAuthenticated })
   }
 
   async function generate() {
-    if (!photo || !consent || loading) return;
+    if (
+      !photo || !consent || loading ||
+      busyRef.current ||
+      deadlineRef.current > Date.now()
+    ) return;
+
+    busyRef.current = true;
 
     setLoading(true);
     setError("");
@@ -72,17 +121,45 @@ export default function VirtualTryOn({ product, productImage, isAuthenticated })
 
       const image = response.data?.result_image;
 
-      if (!image || !image.startsWith("data:image/jpeg;base64,")) {
+      if (
+        typeof image !== "string" ||
+        !/^data:image\/(jpeg|png);base64,/.test(image)
+      ) {
         throw new Error("Invalid AI result.");
       }
 
       setResult(image);
+      startCooldown(response.data?.retry_after || 30);
+
     } catch (err) {
-      setError(
-        err.response?.data?.error ||
-        "Unable to generate your try-on. Please try again."
+      const data = err.response?.data;
+      const detail = data?.error;
+
+      const message =
+        typeof detail === "string"
+          ? detail
+          : detail?.message || data?.detail;
+
+      const retry = Number(
+        data?.retry_after ||
+        err.response?.headers?.["retry-after"] ||
+        0
       );
+
+      if (retry > 0) {
+        startCooldown(retry);
+      } else if (!err.response) {
+        startCooldown(120);
+      }
+
+      setError(
+        typeof message === "string"
+          ? message
+          : "Unable to verify your result. Check generation history before retrying."
+      );
+
     } finally {
+      busyRef.current = false;
       setLoading(false);
     }
   }
@@ -163,7 +240,7 @@ export default function VirtualTryOn({ product, productImage, isAuthenticated })
                 </div>
 
                 <p className="nx-vto-tip">
-                  Use a clear, front-facing photo with good lighting.
+                  Use a clear, front-facing full-body photo with good lighting.
                   Only upload a photo you have permission to use.
                 </p>
 
@@ -181,10 +258,14 @@ export default function VirtualTryOn({ product, productImage, isAuthenticated })
                 <button
                   type="button"
                   className="nx-vto-generate"
-                  disabled={!photo || !consent || loading}
+                  disabled={!photo || !consent || loading || seconds > 0}
                   onClick={generate}
                 >
-                  {loading ? "AI is creating your look..." : "Generate My Look"}
+                  {loading
+                    ? "AI is creating your look..."
+                    : seconds > 0
+                      ? `Please wait ${seconds}s`
+                      : "Generate My Look"}
                 </button>
 
                 {loading && (
@@ -204,7 +285,11 @@ export default function VirtualTryOn({ product, productImage, isAuthenticated })
                     <img src={result} alt="AI generated outfit preview" />
 
                     <div className="nx-vto-actions">
-                      <a href={result} download="nexamart-tryon.jpg">
+                      <a href={result} download={
+                          result.startsWith("data:image/png")
+                            ? "nexamart-tryon.png"
+                            : "nexamart-tryon.jpg"
+                        }>
                         Download Result
                       </a>
 

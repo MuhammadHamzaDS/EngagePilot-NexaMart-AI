@@ -8,7 +8,14 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.parsers import MultiPartParser, FormParser
 
 from apps.products.models import Product
-from .services import encode_image, generate_tryon
+from .services import encode_image, generate_tryon, TryOnError
+from .generation_guard import (
+    acquire,
+    finish,
+    remaining,
+    SUCCESS_SECONDS,
+    UNKNOWN_SECONDS,
+)
 
 
 class TryOnStatusView(APIView):
@@ -18,6 +25,7 @@ class TryOnStatusView(APIView):
         return Response({
             "enabled": bool(os.environ.get("FASHN_API_KEY", "").strip()),
             "provider": "FASHN AI",
+            "retry_after": remaining(request.user.pk),
         })
 
 
@@ -71,26 +79,67 @@ class VirtualTryOnView(APIView):
                 "error": "Invalid or unsupported image."
             }, status=400)
 
-        limit_key = f"virtual-tryon:{request.user.pk}"
+        user_id = request.user.pk
+        token = acquire(user_id)
 
-        if not cache.add(limit_key, True, timeout=120):
-            return Response({
-                "error": "Please wait before generating another image."
+        if not token:
+            wait = max(1, remaining(user_id))
+
+            response = Response({
+                "error": "A previous try-on is processing or cooling down.",
+                "retry_after": wait,
             }, status=429)
 
-        try:
-            output = generate_tryon(person_image, garment_image)
+            response["Retry-After"] = str(wait)
+            response["Cache-Control"] = "no-store"
+            return response
 
-        except Exception:
+        try:
+            output = generate_tryon(
+                person_image,
+                garment_image,
+            )
+
+        except TryOnError as exc:
+            finish(user_id, token, exc.wait)
+
+            response = Response({
+                "error": str(exc),
+                "retry_after": exc.wait,
+            }, status=exc.status)
+
+            if exc.wait:
+                response["Retry-After"] = str(exc.wait)
+
+            response["Cache-Control"] = "no-store"
+            return response
+
+        except Exception as exc:
+            import logging
+
+            logging.getLogger(__name__).error(
+                "Try-on unexpected failure type=%s",
+                type(exc).__name__,
+            )
+
+            finish(user_id, token, UNKNOWN_SECONDS)
+
             return Response({
-                "error": "AI generation unavailable. Please try again later."
+                "error": (
+                    "Unable to verify the generation result. "
+                    "Please check generation history."
+                ),
+                "retry_after": UNKNOWN_SECONDS,
             }, status=502)
+
+        finish(user_id, token, SUCCESS_SECONDS)
 
         response = Response({
             "success": True,
             "product_id": product.pk,
             "product_name": product.name,
             "result_image": output,
+            "retry_after": SUCCESS_SECONDS,
         })
 
         response["Cache-Control"] = "no-store"
