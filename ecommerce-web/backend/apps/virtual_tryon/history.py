@@ -35,7 +35,7 @@ def ticket(user, product, data_uri):
 def describe(row):
     return {"id": str(row.pk), "product_id": row.product_id,
             "name": row.product_name, "slug": row.product_slug,
-            "created_at": row.created_at, "format": row.format}
+            "created_at": row.created_at, "format": row.format, "in_wardrobe": row.in_wardrobe}
 
 
 class SaveThrottle(UserRateThrottle):
@@ -125,6 +125,21 @@ class HistoryImage(PrivateView):
             raise Http404
         return FileResponse(stream, content_type="image/" + row.format,
                             filename=f"look-{pk}.{row.format}")
+
+
+class WardrobeLink(PrivateView):
+
+    def change(self, pk, value):
+        row = self.owned(pk)
+        row.in_wardrobe = value
+        row.save(update_fields=["in_wardrobe"])
+        return Response(describe(row))
+
+    def put(self, request, pk):
+        return self.change(pk, True)
+
+    def delete(self, request, pk):
+        return self.change(pk, False)
 
 
 class HistoryDelete(PrivateView):

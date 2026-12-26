@@ -86,6 +86,63 @@ class HistoryTests(TestCase):
             self.assertEqual(self.call(HistoryDelete, self.a, "delete", pk=pk).status_code, 204)
         self.assertFalse(self.storage.exists(name))
 
+    def test_wardrobe_link(self):
+        from .history import WardrobeLink
+
+        pk = self.save().data["id"]
+
+        for method in ("put", "delete"):
+            self.assertEqual(
+                self.call(
+                    WardrobeLink,
+                    self.b,
+                    method,
+                    pk=pk,
+                ).status_code,
+                404,
+            )
+
+            self.assertIn(
+                self.call(
+                    WardrobeLink,
+                    None,
+                    method,
+                    pk=pk,
+                ).status_code,
+                (401, 403),
+            )
+
+        for method in ("put", "put", "delete", "delete"):
+            result = self.call(
+                WardrobeLink,
+                self.a,
+                method,
+                pk=pk,
+            )
+
+            self.assertEqual(result.status_code, 200)
+
+            item = self.call(
+                History,
+                self.a
+            ).data["items"][0]
+
+            self.assertEqual(
+                item["in_wardrobe"],
+                method == "put",
+            )
+
+        self.assertEqual(
+            SavedTryOn.objects.count(),
+            1,
+        )
+
+        self.assertTrue(
+            self.storage.exists(
+                SavedTryOn.objects.get(pk=pk).image.name
+            )
+        )
+
     def test_limit(self):
         with patch("apps.virtual_tryon.history.MAX_LOOKS", 0):
             self.assertEqual(self.save().status_code, 409)

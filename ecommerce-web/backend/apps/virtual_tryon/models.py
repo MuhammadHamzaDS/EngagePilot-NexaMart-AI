@@ -19,6 +19,7 @@ class SavedTryOn(models.Model):
     product_id = models.PositiveBigIntegerField()
     product_name = models.CharField(max_length=512)
     product_slug = models.CharField(max_length=512)
+    in_wardrobe = models.BooleanField(default=False)
     digest = models.CharField(max_length=64)
     format = models.CharField(max_length=4)
     image = models.ImageField(storage=private_storage, upload_to=look_path, max_length=255)

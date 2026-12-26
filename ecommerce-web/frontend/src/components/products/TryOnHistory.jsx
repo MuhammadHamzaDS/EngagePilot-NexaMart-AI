@@ -46,7 +46,35 @@ export function SaveLook({ result, ticket }) {
   </div>;
 }
 
-function Look({ item, remove }) {
+function Look({ item, remove, wardrobe, update }) {
+  const [busy, setBusy] = useState(false);
+
+  async function toggle() {
+    if (busy || deleting) return;
+
+    setBusy(true);
+    warn("");
+
+    try {
+      await apiClient.request({
+        url: base + item.id + "/wardrobe/",
+        method: item.in_wardrobe ? "delete" : "put",
+        timeout: 15000
+      });
+
+      update(item.id, !item.in_wardrobe);
+
+    } catch (e) {
+      warn(
+        message(
+          e,
+          "Could not confirm the update. Refresh to check."
+        )
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
   const [src, setSrc] = useState("");
   const [failed, fail] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -64,7 +92,7 @@ function Look({ item, remove }) {
   }, [item.id]);
 
   async function erase() {
-    if (deleting || !window.confirm("Permanently delete this saved look?")) return;
+    if (deleting || !window.confirm("Delete permanently from history and virtual looks?")) return;
     setDeleting(true);
     try {
       await apiClient.delete(base + item.id + "/", {timeout:20000});
@@ -83,13 +111,44 @@ function Look({ item, remove }) {
     <h2><Link to={"/products/" + encodeURIComponent(item.slug)}>{item.name}</Link></h2>
     <div className="nth-row">
       {src && !failed && <a href={src} download={"NexaMart-" + item.id + "." + item.format}>Download</a>}
-      <button type="button" onClick={erase} disabled={deleting}>{deleting ? "Deleting..." : "Delete"}</button>
+      {!wardrobe && (
+        <button
+          type="button"
+          onClick={erase}
+          disabled={busy || deleting}
+        >
+          {deleting ? "Deleting..." : "Delete"}
+        </button>
+      )}
     </div>
+    <button
+      type="button"
+      disabled={busy || deleting}
+      onClick={toggle}
+    >
+      {busy
+        ? "Updating..."
+        : item.in_wardrobe
+          ? "Remove from Wardrobe"
+          : "Add to Wardrobe"}
+    </button>
+
     {error && <p role="alert">{error}</p>}
   </article>;
 }
 
-export default function TryOnHistory() {
+export default function TryOnHistory({ wardrobe = false }) {
+  const Container = wardrobe ? "section" : "main";
+
+  function update(id, value) {
+    setItems(old =>
+      old.map(x =>
+        x.id === id
+          ? {...x, in_wardrobe: value}
+          : x
+      ).filter(x => !wardrobe || x.in_wardrobe)
+    );
+  }
   const [items, setItems] = useState(null);
   const [error, warn] = useState("");
   const [page, setPage] = useState(0);
@@ -98,27 +157,36 @@ export default function TryOnHistory() {
     apiClient.get(base, {signal:c.signal, timeout:20000}).then(({data}) => {
       const list = data?.items ?? data?.data?.items;
       if (!Array.isArray(list)) throw new Error();
-      if (!c.signal.aborted) setItems(list);
+      if (!c.signal.aborted) setItems(wardrobe ? list.filter(x => x.in_wardrobe) : list);
     }).catch(e => { if (!c.signal.aborted) warn(message(e, "Unable to load your looks. Refresh to retry.")); });
     return () => c.abort();
-  }, []);
+  }, [wardrobe]);
   const last = Math.max(0, Math.ceil((items?.length || 0)/6)-1);
   const current = Math.min(last,page);
-  return <main className="nth-page">
-    <Link to="/fashion-studio">Back to Fashion Studio</Link>
+  return <Container className="nth-page">
+    {wardrobe
+      ? <Link to="/try-on-history">Manage Try-On History</Link>
+      : <Link to="/digital-wardrobe#virtual-looks">Open Digital Wardrobe</Link>
+    }
     <header><small>NEXAMART / PRIVATE COLLECTION</small>
-      <h1>My Try-On History</h1>
+      {wardrobe
+        ? <h2>My Virtual Looks</h2>
+        : <h1>My Try-On History</h1>
+      }
       <p>Revisit your saved looks without generating a new image.</p>
     </header>
     {error ? <p role="alert">{error}</p> : !items ? <p>Loading looks...</p> :
-      !items.length ? <p>Nothing saved yet. Choose Save to My History after your next try-on.</p> :
+      !items.length ? <p>{wardrobe
+        ? "Select Add to Wardrobe in your Try-On History."
+        : "Choose Save to My History after your next try-on."
+      }</p> :
       <div className="nth-grid">{items.slice(current*6,current*6+6).map(item =>
-        <Look key={item.id} item={item} remove={id => setItems(old => old.filter(x => x.id !== id))} />
+        <Look wardrobe={wardrobe} update={update} key={item.id} item={item} remove={id => setItems(old => old.filter(x => x.id !== id))} />
       )}</div>}
     {last > 0 && <nav aria-label="Saved looks">
       <button disabled={!current} onClick={() => setPage(current-1)}>Previous</button>
       <span>{current+1} / {last+1}</span>
       <button disabled={current === last} onClick={() => setPage(current+1)}>Next</button>
     </nav>}
-  </main>;
+  </Container>;
 }

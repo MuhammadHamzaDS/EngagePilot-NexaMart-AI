@@ -1,3 +1,4 @@
+import VirtualLooks from "../components/products/TryOnHistory";
 import WardrobeShopping from "./WardrobeShopping";
 import WardrobeAnalytics from "./WardrobeAnalytics";
 import WardrobePlanner from "./WardrobePlanner";
@@ -404,6 +405,10 @@ export default function DigitalWardrobePage() {
         refresh={refresh}
         message={message}
       />
+
+      <div id="virtual-looks" style={{scrollMarginTop:100}}>
+        <VirtualLooks wardrobe />
+      </div>
 
       <WardrobeLookbook
         PrivateImage={PrivateImage}
