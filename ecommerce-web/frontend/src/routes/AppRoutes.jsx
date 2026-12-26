@@ -1,3 +1,5 @@
+import { lazy as studioLazy, Suspense as StudioSuspense } from "react";
+const TryOnStudio = studioLazy(() => import("../pages/TryOnStudio"));
 import TryOnMonitor, { MonitorLink } from "../pages/admin/TryOnMonitor";
 import { lazy as lazyTryOn, Suspense as HistorySuspense } from "react";
 const SavedLooksPage = lazyTryOn(() => import("../components/products/TryOnHistory"));
@@ -400,6 +402,19 @@ function AppRoutes() {
       </Route>
 
       <Route element={<MainLayout />}>
+
+        <Route
+          path="/virtual-try-on"
+          element={
+            <ProtectedRoute>
+              <StudioSuspense
+                fallback={<p>Loading Try-On Studio...</p>}
+              >
+                <TryOnStudio />
+              </StudioSuspense>
+            </ProtectedRoute>
+          }
+        />
         <Route path="/try-on-history" element={
           <ProtectedRoute>
             <HistorySuspense fallback={<p>Loading saved looks...</p>}>

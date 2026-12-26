@@ -4,8 +4,8 @@ import React, { useEffect, useState, useRef } from "react";
 import apiClient from "../../api/client";
 import "./VirtualTryOn.css";
 
-export default function VirtualTryOn({ product, productImage, isAuthenticated }) {
-  const [open, setOpen] = useState(false);
+export default function VirtualTryOn({ product, productImage, isAuthenticated, onStudioClose }) {
+  const [open, setOpen] = useState(Boolean(onStudioClose));
   const [photo, setPhoto] = useState(null);
   const [preview, setPreview] = useState("");
   const [consent, setConsent] = useState(false);
@@ -255,6 +255,7 @@ export default function VirtualTryOn({ product, productImage, isAuthenticated })
               onClick={() => {
                 reset();
                 setOpen(false);
+                onStudioClose?.();
               }}
               aria-label="Close"
             >
@@ -354,12 +355,30 @@ export default function VirtualTryOn({ product, productImage, isAuthenticated })
                   <div>
                     <h4>Your Photo</h4>
 
-                    <label className="nx-vto-upload">
+                    <label
+                      className="nx-vto-upload"
+                      onDragOver={event => {
+                        event.preventDefault();
+                      }}
+                      onDrop={event => {
+                        event.preventDefault();
+
+                        if (loading) return;
+
+                        const files = event.dataTransfer.files;
+
+                        if (files?.length) {
+                          selectPhoto({
+                            target: { files }
+                          });
+                        }
+                      }}
+                    >
                       {preview ? (
                         <img src={preview} alt="Your uploaded photo" />
                       ) : (
                         <span>
-                          Upload your photo
+                          Upload or drop your photo
                           <small>JPG, PNG, WEBP - Max 10 MB</small>
                         </span>
                       )}
