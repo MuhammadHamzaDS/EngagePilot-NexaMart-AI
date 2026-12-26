@@ -1,3 +1,4 @@
+import { FiCamera as NxCamera } from "react-icons/fi";
 import "../../styles/fashion-studio.css";
 import {
   useEffect,
@@ -102,6 +103,38 @@ const accountLinks = [
 
 
 
+function NxTryLink({ close }) {
+  return (
+    <NavLink
+      to="/virtual-try-on"
+      onClick={close}
+      aria-label="Virtual Try-On"
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 6,
+        padding: "9px 12px",
+        borderRadius: 8,
+        background: "linear-gradient(115deg,#f7e6be,#dcb572)",
+        color: "#241b0e",
+        whiteSpace: "nowrap",
+        fontSize: 13,
+        fontWeight: 700,
+        textDecoration: "none",
+        border: "1px solid #cbae72",
+        boxShadow: "0 3px 10px rgba(174,137,65,.16)",
+        flexShrink: 0,
+        cursor: "pointer"
+      }}
+    >
+      <NxCamera size={17} aria-hidden="true" />
+      <span>Virtual Try-On</span>
+    </NavLink>
+  );
+}
+
+
 function NexaFashionMenu() {
 
   const [open, setOpen] = useState(false);
@@ -183,6 +216,7 @@ function NexaFashionMenu() {
           </div>
 
           <div className="nfs-navigation-body">
+              <NxTryLink close={() => setOpen(false)} />
             <Link
               to="/digital-wardrobe"
               onClick={() => setOpen(false)}
@@ -545,6 +579,7 @@ function Navbar() {
             <FiGrid />
             Categories
           </Link>
+          <NxTryLink />
         </nav>
 
         <form
@@ -878,6 +913,7 @@ function Navbar() {
 
             
             <nav className="ec-drawer__nav">
+              <NxTryLink close={() => setIsMobileMenuOpen(false)} />
               <Link
                 to="/digital-wardrobe"
                 onClick={() => setIsMobileMenuOpen(false)}
@@ -935,13 +971,7 @@ function Navbar() {
                 <FiGrid />
                 AI Fashion Studio
               </Link>
-<Link
-                to="/virtual-try-on"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                <FiGrid />
-                AI Virtual Try-On
-              </Link></>
+</>
 
               <Link
                 to="/color-advisor"
