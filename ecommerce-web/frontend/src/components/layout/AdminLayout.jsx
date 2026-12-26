@@ -24,6 +24,10 @@ import useStoreSettings from
 
 
 const exactPageMetadata = {
+  "/admin/ai-monitor": {
+    title: "AI Try-On Monitor",
+    subtitle: "Track credits, review activity and manage daily limits.",
+  },
   "/admin/dashboard": {
     title: "Dashboard",
     subtitle: "Monitor store performance and operational activity.",

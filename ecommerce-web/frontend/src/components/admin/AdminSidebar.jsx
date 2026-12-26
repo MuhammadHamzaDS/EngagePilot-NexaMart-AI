@@ -1,5 +1,6 @@
 import {
   FiBarChart2,
+  FiCpu,
   FiBox,
   FiChevronRight,
   FiClock,
@@ -36,6 +37,13 @@ const navigationSections = [
         to: "/admin/dashboard",
         icon: FiBarChart2,
         end: true,
+      },
+      {
+        label: "AI Try-On Monitor",
+        to: "/admin/ai-monitor",
+        icon: FiCpu,
+        end: true,
+        adminOnly: true,
       },
     ],
   },
@@ -254,6 +262,13 @@ function AdminSidebar({
 
                 {section.items.map(
                   (item) => {
+                    if (
+                      item.adminOnly &&
+                      user?.role !== "ADMIN"
+                    ) {
+                      return null;
+                    }
+
                     const Icon = item.icon;
 
                     return (
