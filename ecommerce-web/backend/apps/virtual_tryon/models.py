@@ -58,3 +58,41 @@ class TryOnDailyUsage(models.Model):
                 name="tryon_daily_scope_unique",
             )
         ]
+
+
+class TryOnPolicy(models.Model):
+
+    enabled = models.BooleanField(
+        default=True
+    )
+
+    site_limit = models.PositiveIntegerField(
+        default=10
+    )
+
+    user_limit = models.PositiveIntegerField(
+        default=2
+    )
+
+    low_balance = models.PositiveIntegerField(
+        default=15
+    )
+
+
+class TryOnEvent(models.Model):
+
+    day = models.DateField(
+        db_index=True
+    )
+
+    customer = models.CharField(
+        max_length=100
+    )
+
+    outcome = models.CharField(
+        max_length=16
+    )
+
+    created = models.DateTimeField(
+        auto_now_add=True
+    )

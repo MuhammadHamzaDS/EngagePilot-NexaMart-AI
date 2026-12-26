@@ -5,7 +5,14 @@ from .history import History, HistoryImage, HistoryDelete
 
 from .history import WardrobeLink
 
+from .monitor import Monitor
+
 urlpatterns = [
+    path(
+        "admin/monitor/",
+        Monitor.as_view(),
+        name="tryon-monitor",
+    ),
     path(
         "history/<uuid:pk>/wardrobe/",
         WardrobeLink.as_view(),

@@ -17,15 +17,34 @@ def today():
     ).date()
 
 
+from .models import TryOnPolicy, TryOnEvent
+
+
+def policy():
+    return TryOnPolicy.objects.filter(
+        pk=1
+    ).first() or TryOnPolicy(
+        pk=1,
+        site_limit=int(
+            os.getenv("TRYON_SITE_DAILY", "10")
+        ),
+        user_limit=int(
+            os.getenv("TRYON_USER_DAILY", "2")
+        ),
+    )
+
+
 def limits(uid):
+    p = policy()
+
     return [
         (
             "site",
-            int(os.getenv("TRYON_SITE_DAILY", "10")),
+            p.site_limit if p.enabled else 0,
         ),
         (
             f"user:{uid}",
-            int(os.getenv("TRYON_USER_DAILY", "2")),
+            p.user_limit,
         ),
     ]
 
@@ -88,25 +107,65 @@ def reserve(uid):
 
         ids.append(row.pk)
 
-    return ids
+    return ids, day
 
 
 def limited_generate(uid, provider, *images):
 
-    ids = reserve(uid)
+    if not policy().enabled:
+        raise TryOnError(
+            "Try-On temporarily paused.",
+            503,
+            0,
+        )
+
+    with transaction.atomic():
+
+        ids, day = reserve(uid)
+
+        event = TryOnEvent.objects.create(
+            day=day,
+            customer=str(uid),
+            outcome="pending",
+        )
 
     try:
-        return provider(*images)
+        output = provider(*images)
 
-    except TryOnError as exc:
+    except Exception as exc:
 
-        if exc.wait == 0 or exc.status == 429:
+        refund = (
+            isinstance(exc, TryOnError)
+            and (
+                exc.wait == 0
+                or exc.status == 429
+            )
+        )
 
-            TryOnDailyUsage.objects.filter(
-                pk__in=ids,
-                used__gt=0,
-            ).update(
-                used=F("used") - 1
+        with transaction.atomic():
+
+            if refund:
+                TryOnDailyUsage.objects.filter(
+                    pk__in=ids,
+                    used__gt=0,
+                ).update(
+                    used=F("used") - 1
+                )
+
+            event.outcome = (
+                "failed" if refund else "unknown"
+            )
+
+            event.save(
+                update_fields=["outcome"]
             )
 
         raise
+
+    event.outcome = "completed"
+
+    event.save(
+        update_fields=["outcome"]
+    )
+
+    return output
