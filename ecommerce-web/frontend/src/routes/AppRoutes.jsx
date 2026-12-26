@@ -1,3 +1,4 @@
+import TryOnMonitor, { MonitorLink } from "../pages/admin/TryOnMonitor";
 import { lazy as lazyTryOn, Suspense as HistorySuspense } from "react";
 const SavedLooksPage = lazyTryOn(() => import("../components/products/TryOnHistory"));
 import { lazy as wardrobeLazy, Suspense as WardrobeSuspense } from "react";
@@ -222,10 +223,22 @@ function AppRoutes() {
           }
         />
 
+        
         <Route
           path="dashboard"
-          element={<AdminDashboardPage />}
+          element={
+            <>
+              <MonitorLink />
+              <AdminDashboardPage />
+            </>
+          }
         />
+
+        <Route
+          path="ai-monitor"
+          element={<TryOnMonitor />}
+        />
+
 
         
         
