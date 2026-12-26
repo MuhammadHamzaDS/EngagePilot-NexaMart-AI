@@ -1,3 +1,4 @@
+import TryOnComparison from "./TryOnComparison";
 import React, { useEffect, useState, useRef } from "react";
 import apiClient from "../../api/client";
 import "./VirtualTryOn.css";
@@ -281,8 +282,12 @@ export default function VirtualTryOn({ product, productImage, isAuthenticated })
 
                 {result && (
                   <div className="nx-vto-result">
-                    <h3>Your AI Look</h3>
-                    <img src={result} alt="AI generated outfit preview" />
+                    
+                    <TryOnComparison
+                      key={result.slice(-80)}
+                      original={preview}
+                      generated={result}
+                    />
 
                     <div className="nx-vto-actions">
                       <a href={result} download={
