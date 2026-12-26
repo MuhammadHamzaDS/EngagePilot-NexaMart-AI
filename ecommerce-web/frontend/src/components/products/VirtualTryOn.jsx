@@ -1,3 +1,4 @@
+import { SaveLook } from "./TryOnHistory";
 import TryOnComparison from "./TryOnComparison";
 import React, { useEffect, useState, useRef } from "react";
 import apiClient from "../../api/client";
@@ -10,6 +11,7 @@ export default function VirtualTryOn({ product, productImage, isAuthenticated })
   const [consent, setConsent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState("");
+  const [saveTicket, setSaveTicket] = useState("");
   const [error, setError] = useState("");
   const [seconds, setSeconds] = useState(0);
   const busyRef = useRef(false);
@@ -129,6 +131,7 @@ export default function VirtualTryOn({ product, productImage, isAuthenticated })
         throw new Error("Invalid AI result.");
       }
 
+      setSaveTicket(response.data?.save_ticket || "");
       setResult(image);
       startCooldown(response.data?.retry_after || 30);
 
@@ -202,6 +205,9 @@ export default function VirtualTryOn({ product, productImage, isAuthenticated })
             </button>
 
             <span className="nx-vto-label">NEXAMART AI STUDIO</span>
+            {isAuthenticated && !loading && !result && (
+              <div className="nth-save"><a href="/try-on-history">My Try-On History</a></div>
+            )}
             <h2>Try It On. Virtually.</h2>
             <p>Preview how {product.name} could look on you.</p>
 
@@ -289,6 +295,7 @@ export default function VirtualTryOn({ product, productImage, isAuthenticated })
                       generated={result}
                     />
 
+                    <SaveLook result={result} ticket={saveTicket} />
                     <div className="nx-vto-actions">
                       <a href={result} download={
                           result.startsWith("data:image/png")

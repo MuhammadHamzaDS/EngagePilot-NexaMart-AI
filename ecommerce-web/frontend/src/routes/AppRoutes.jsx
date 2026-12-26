@@ -1,3 +1,5 @@
+import { lazy as lazyTryOn, Suspense as HistorySuspense } from "react";
+const SavedLooksPage = lazyTryOn(() => import("../components/products/TryOnHistory"));
 import { lazy as wardrobeLazy, Suspense as WardrobeSuspense } from "react";
 import CompleteMyLookPage from "../pages/CompleteMyLookPage";
 import ProductComparisonPage from "../pages/ProductComparisonPage";
@@ -385,6 +387,13 @@ function AppRoutes() {
       </Route>
 
       <Route element={<MainLayout />}>
+        <Route path="/try-on-history" element={
+          <ProtectedRoute>
+            <HistorySuspense fallback={<p>Loading saved looks...</p>}>
+              <SavedLooksPage />
+            </HistorySuspense>
+          </ProtectedRoute>
+        } />
         <Route
           path="/digital-wardrobe"
           element={

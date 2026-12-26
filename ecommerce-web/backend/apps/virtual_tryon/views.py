@@ -18,6 +18,9 @@ from .generation_guard import (
 )
 
 
+from .history import ticket
+
+
 class TryOnStatusView(APIView):
     permission_classes = [IsAuthenticated]
 
@@ -139,6 +142,7 @@ class VirtualTryOnView(APIView):
             "product_id": product.pk,
             "product_name": product.name,
             "result_image": output,
+            "save_ticket": ticket(request.user, product, output),
             "retry_after": SUCCESS_SECONDS,
         })
 
