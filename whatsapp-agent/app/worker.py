@@ -70,7 +70,11 @@ def tick(inbox,engine,wa):
     if not event:return False
     state=inbox.state(event['sender'])
     try:
-        if event['body']=='[UNSUPPORTED_MESSAGE]':reply='Please send a text message. Voice notes and attachments are not supported in this version.'
+        if event['body'].startswith('[ZP_AUDIO:'):
+            from .voice_notes import voice_reply
+            reply=voice_reply(wa,engine,event,state)
+        elif event['body']=='[UNSUPPORTED_MESSAGE]':
+            reply='Please send a text message or short voice note.'
         else:reply=engine.reply(event['sender'],event['body'],state)
     except StoreError as e:
         # Retain pre-existing persisted confirmation and reset other incomplete flows; never replay a write automatically.

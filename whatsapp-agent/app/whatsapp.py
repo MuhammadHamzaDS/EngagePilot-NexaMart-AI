@@ -20,6 +20,13 @@ def events(payload,phone_id):
                 elif m.get('type')=='interactive':
                     a=m.get('interactive',{});body=a.get('button_reply',{}).get('id') or a.get('list_reply',{}).get('id')
                 if not isinstance(body,str):body='[UNSUPPORTED_MESSAGE]'
+                if body.startswith('[ZP_AUDIO:'):
+                    body='[UNSUPPORTED_MESSAGE]'
+                if m.get('type')=='audio':
+                    audio=m.get('audio')
+                    mid=audio.get('id') if isinstance(audio,dict) else None
+                    if isinstance(mid,str) and re.fullmatch('[0-9]{1,40}',mid):
+                        body='[ZP_AUDIO:'+mid+']'
                 result.append((i,sender,body[:4000]))
     return result
 
