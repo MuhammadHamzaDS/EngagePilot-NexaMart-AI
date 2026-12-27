@@ -444,39 +444,7 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="benefits-section">
-        <div className="container benefits-grid">
-          {benefits.map(
-            (benefit) => {
-              const Icon =
-                benefit.icon;
-
-              return (
-                <article
-                  key={benefit.id}
-                  className="benefit-card"
-                >
-                  <div className="benefit-icon">
-                    <Icon />
-                  </div>
-
-                  <div>
-                    <h3>
-                      {benefit.title}
-                    </h3>
-
-                    <p>
-                      {
-                        benefit.description
-                      }
-                    </p>
-                  </div>
-                </article>
-              );
-            },
-          )}
-        </div>
-      </section>
+      
 
       {noticeMessage && (
         <div className="container store-message success">
@@ -671,6 +639,41 @@ function HomePage() {
           + "you recently opened."
         }
       />
+
+      <section className="benefits-section">
+        <div className="container benefits-grid">
+          {benefits.map(
+            (benefit) => {
+              const Icon =
+                benefit.icon;
+
+              return (
+                <article
+                  key={benefit.id}
+                  className="benefit-card"
+                >
+                  <div className="benefit-icon">
+                    <Icon />
+                  </div>
+
+                  <div>
+                    <h3>
+                      {benefit.title}
+                    </h3>
+
+                    <p>
+                      {
+                        benefit.description
+                      }
+                    </p>
+                  </div>
+                </article>
+              );
+            },
+          )}
+        </div>
+      </section>
+
     </>
   );
 }
