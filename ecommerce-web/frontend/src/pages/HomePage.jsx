@@ -466,7 +466,7 @@ function HomePage() {
 
             <div>
               <span className="nx-fc-eyebrow">
-                NEXAMART / THE COLLECTIONS
+                ZARPOSH / THE COLLECTIONS
               </span>
 
               <h2>Shop by Category</h2>

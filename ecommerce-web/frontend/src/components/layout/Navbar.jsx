@@ -516,7 +516,7 @@ function Navbar() {
           className="ec-navbar__brand"
           aria-label={`${storeName} home`}
         >
-          <img src="/zarposh.svg" alt="ZARPOSH" width="614" height="108" style={{display:"block",width:"clamp(126px, 17vw, 212px)",maxWidth:"100%",height:"auto",objectFit:"contain",borderRadius:0}} />
+          <img className="zp-royal" src="/zarposh.svg?v=royal" alt="ZARPOSH" width="1016" height="220" />
         </Link>
 
         <nav
@@ -860,7 +860,7 @@ function Navbar() {
                 to="/"
                 className="ec-drawer__brand"
               >
-          <img src="/zarposh.svg" alt="ZARPOSH" width="614" height="108" style={{display:"block",width:"clamp(126px, 17vw, 212px)",maxWidth:"100%",height:"auto",objectFit:"contain",borderRadius:0}} />
+          <img className="zp-royal" src="/zarposh.svg?v=royal" alt="ZARPOSH" width="1016" height="220" />
         </Link>
 
               <button

@@ -1,0 +1,19 @@
+/* ZARPOSH Royal */
+:root body a:has(> img.zp-royal) {
+  width:fit-content!important; height:auto!important; min-width:0!important;
+  max-width:100%!important; max-height:none!important; aspect-ratio:auto!important;
+  background:transparent!important; border:0!important; box-shadow:none!important;
+  padding:0!important; border-radius:0!important; overflow:visible!important;
+}
+:root body a > img.zp-royal, :root body img.zp-royal {
+  display:block!important; width:clamp(140px,15vw,210px)!important;
+  height:auto!important; min-width:0!important; max-width:100%!important;
+  min-height:0!important; max-height:none!important; aspect-ratio:1016/220!important;
+  object-fit:contain!important; background:transparent!important;
+  filter:none!important; opacity:1!important; padding:0!important;
+  border:0!important; border-radius:0!important; box-shadow:none!important;
+}
+:root body img.zp-royal.zp-foot {width:211px!important}
+@media(max-width:760px){
+  :root body img.zp-royal:not(.zp-foot){width:clamp(105px,31vw,155px)!important}
+}

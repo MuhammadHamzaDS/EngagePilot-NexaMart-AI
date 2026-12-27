@@ -58,3 +58,5 @@ createRoot(
     </BrowserRouter>
   </StrictMode>,
 );
+
+import "./zarposh-royal.css";

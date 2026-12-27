@@ -82,7 +82,7 @@ function Footer() {
             to="/"
             className="ec-footer__brand"
           >
-          <img src="/zarposh-light.svg" alt="ZARPOSH" width="614" height="108" style={{display:"block",width:"clamp(126px, 17vw, 212px)",maxWidth:"100%",height:"auto",objectFit:"contain",borderRadius:0}} />
+          <img className="zp-royal zp-foot" src="/zarposh-light.svg?v=royal" alt="ZARPOSH" width="1016" height="220" />
         </Link>
 
           <p>
@@ -213,7 +213,7 @@ function Footer() {
 
       <div className="container ec-footer__bottom">
         <span>
-          © {currentYear} {storeName}.
+          © {currentYear} ZARPOSH.
           All rights reserved.
         </span>
 
