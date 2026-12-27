@@ -82,21 +82,8 @@ function Footer() {
             to="/"
             className="ec-footer__brand"
           >
-            {storeSettings?.logo_url ? (
-              <img
-                src={storeSettings.logo_url}
-                alt={storeName}
-              />
-            ) : (
-              <span className="ec-footer__brand-mark">
-                {storeName
-                  .charAt(0)
-                  .toUpperCase()}
-              </span>
-            )}
-
-            <strong>{storeName}</strong>
-          </Link>
+          <img src="/zarposh-light.svg" alt="ZARPOSH" width="614" height="108" style={{display:"block",width:"clamp(126px, 17vw, 212px)",maxWidth:"100%",height:"auto",objectFit:"contain",borderRadius:0}} />
+        </Link>
 
           <p>
             {storeSettings?.description

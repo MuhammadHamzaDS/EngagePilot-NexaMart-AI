@@ -210,7 +210,7 @@ function NexaFashionMenu() {
         >
 
           <div className="nfs-navigation-header">
-            <span>NEXAMART</span>
+            <span>ZARPOSH</span>
             <strong>AI Fashion Studio</strong>
             <p>Discover your personal style.</p>
           </div>
@@ -516,20 +516,7 @@ function Navbar() {
           className="ec-navbar__brand"
           aria-label={`${storeName} home`}
         >
-          {storeSettings?.logo_url ? (
-            <img
-              src={storeSettings.logo_url}
-              alt={storeName}
-            />
-          ) : (
-            <span className="ec-navbar__brand-mark">
-              {brandInitial}
-            </span>
-          )}
-
-          <span className="ec-navbar__brand-name">
-            {storeName}
-          </span>
+          <img src="/zarposh.svg" alt="ZARPOSH" width="614" height="108" style={{display:"block",width:"clamp(126px, 17vw, 212px)",maxWidth:"100%",height:"auto",objectFit:"contain",borderRadius:0}} />
         </Link>
 
         <nav
@@ -873,19 +860,8 @@ function Navbar() {
                 to="/"
                 className="ec-drawer__brand"
               >
-                {storeSettings?.logo_url ? (
-                  <img
-                    src={storeSettings.logo_url}
-                    alt={storeName}
-                  />
-                ) : (
-                  <span>
-                    {brandInitial}
-                  </span>
-                )}
-
-                <strong>{storeName}</strong>
-              </Link>
+          <img src="/zarposh.svg" alt="ZARPOSH" width="614" height="108" style={{display:"block",width:"clamp(126px, 17vw, 212px)",maxWidth:"100%",height:"auto",objectFit:"contain",borderRadius:0}} />
+        </Link>
 
               <button
                 type="button"
