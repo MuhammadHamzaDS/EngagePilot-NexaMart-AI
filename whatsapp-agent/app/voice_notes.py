@@ -14,7 +14,7 @@ ASK = 'Voice par search, prices aur order status pooch sakte hain. Cart, account
 RETRY = 'Voice note samajh nahi aaya. 60 seconds se chhoti clear recording ya text bhejein.'
 ALLOWED = {'help','greeting','smalltalk','search','stock','price','details','catalog','catalog_next','catalog_prev','catalog_page','cart','orders','status','track','policy','cod_only'}
 
-def fetch(wa, media_id):
+def _fetch(wa, media_id):
     if not re.fullmatch('[0-9]{1,40}', media_id):
         raise ValueError()
     r=wa.client.get(media_id, params={'phone_number_id':wa.phone_id},follow_redirects=False)
@@ -43,7 +43,7 @@ def model():
     folder=Path(os.environ['LOCALAPPDATA'])/'Zarposh'/'AI-Models'/'Whisper'
     return WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=4,num_workers=1,download_root=str(folder),local_files_only=True)
 
-def transcribe(data):
+def transcribe(data,language=None):
     import av, numpy as np
     # Restrict input to self-contained audio containers, no network playlists.
     if data.startswith(b'OggS'): fmt='ogg'
@@ -62,10 +62,10 @@ def transcribe(data):
                 if n>SECONDS*16000: raise ValueError()
                 parts.append(f.to_ndarray().reshape(-1))
     if n<4800: return ''
-    segments,_=model().transcribe(np.concatenate(parts),beam_size=3,vad_filter=True,condition_on_previous_text=False)
+    segments,_=model().transcribe(np.concatenate(parts),beam_size=4,language=language,vad_filter=True,condition_on_previous_text=False)
     return ' '.join(s.text.strip() for s in segments if s.no_speech_prob<0.75).strip()
 
-def clean(text):
+def _old_clean(text):
     t=text.strip(' .،!؟?۔').casefold()
     for a,b in [('بلیک','black'),('کالا','black'),('سفید','white'),('کرتے','kurta'),('کرتا','kurta'),('کُرتا','kurta'),('شلوار','shalwar'),('قمیض','kameez'),('دکھائیں','dikhao'),('دکھا دیں','dikhao'),('کا','ka')]:
         t=re.sub(r'(?<!\w)'+a+r'(?!\w)',b,t)
@@ -76,27 +76,112 @@ def clean(text):
         return 'search '+('black ' if 'black' in t else 'white ' if 'white' in t else '')+'kurta'
     return t
 
+from copy import deepcopy
+import unicodedata
+
+def code(exc):
+    return getattr(getattr(exc,'response',None),'status_code',None) or getattr(exc,'status',None) or '-'
+
+def fetch(wa,mid):
+    try:
+        return _fetch(wa,mid)
+    except (httpx.TimeoutException,httpx.NetworkError,httpx.HTTPStatusError) as e:
+        if isinstance(e,httpx.HTTPStatusError) and code(e) not in (404,408,500,502,503,504):raise
+        logging.warning('VOICE retry media HTTP=%s',code(e))
+        time.sleep(.6)
+        return _fetch(wa,mid)
+
+GROUPS={
+'black':'black blaik blak blek blick kala kaala kali kaali بلیک کالا کالی ब्लैक ब्लेक काला काली',
+'white':'white safed safaid سفید وائٹ सफेद वाइट व्हाइट',
+'kurta':'kurta kurtaa kurte kurtay kurtas kurtha qurta کرتا کرتہ کُرتا کرتے کرتوں کڑتا कुर्ता कुरता कुर्ते करते करता',
+'shalwar':'shalwar salwar شلوار सलवार',
+'kameez':'kameez kamiz قمیض کمیز कमीज कमीज़',
+'shirt':'shirt shirts شرٹ शर्ट',
+'jeans':'jeans جینز जीन्स जींस',
+'shoes':'shoes جوتے شوز जूते',
+'waistcoat':'waistcoat واسکٹ',
+'suit':'suit سوٹ सूट',
+'price':'price rate قیمت پرائس कीमत प्राइस',
+'stock':'stock سٹاک اسٹاک स्टॉक',
+}
+VOCAB={word:k for k,words in GROUPS.items() for word in words.split()}
+FILL=set('मुझे mujhe mujhay muje mujhy mujh ko me please plz bhai jan ji mujhy show find search a the for i want see need to color colour ka wala walay ke ki dikhao dekhao dikha dekha do dein den dikhaen dikhayen dikhaao dikhana dikhaye dikhaie dikhaein chahiye chahie batao kya hai mujhay mujhe ek aik mujhy mjhe مجھے مجھ کو مہربانی دکھائیں دکھائے دکھائیے دکھایں دکھاو دکھاؤ دکھا دیکھاؤ دیکھاو دیکھنا دو دیں دینا دیجیے دکھانا بتائیں بتاؤ کیا ہے چاہیے ایک کلر کا کی کے والا بھائی پلیز مجھے दिखाओ दिखाना दिखा दिखायें दिखाएं दो दीजिए चाहिए एक कलर का की वाला प्लीज भाई क्या है बताओ'.split())
+
+def clean(text):
+    t=unicodedata.normalize('NFKC',text).casefold()
+    t=re.sub(r'[\u064b-\u065f\u0640\u200b-\u200f]','',t)
+    t=re.sub(r'[؟،۔।!?.,:;،]',' ',t)
+    t=re.sub(r'\s+',' ',t).strip()
+    t=re.sub(r'^(?:السلام علیکم|assalamualaikum|assalam o alaikum|salam|hello|hi) ','',t)
+    words=[VOCAB.get(x,x) for x in t.split() if x not in FILL]
+    modes=[x for x in words if x in ('price','stock')]
+    terms=[x for x in words if x not in modes]
+    if (len(modes)<=1 and 1<=len(terms)<=4 and
+        all(x in GROUPS for x in terms) and any(x not in ('black','white') for x in terms)):
+        return (modes or ['search'])[0]+' '+' '.join(terms)
+    return _old_clean(text)
+
+def classify(text,cfg):
+    query=clean(text)
+    return query,route(normalize(query),cfg)[0]
+
+def public_lookup(store,q):
+    # Only public catalog data for simple, allowlisted product searches.
+    if not q.startswith('search '):return None
+    words=q.split()[1:]
+    if not words or not all(w in GROUPS for w in words):return None
+    lines=[]
+    for p in store.catalog():
+        name=str(p.get('name','')).strip()
+        if all(w in name.casefold().split() for w in words):
+            price=p.get('final_price') or p.get('discount_price') or p.get('price')
+            lines.append(name+(' — Rs. '+str(price) if price else ''))
+            if len(lines)==4:break
+    return '\n'.join(lines) or None
+
 def voice_reply(wa,engine,event,state):
     if state.get('flow'):
         return 'Pehle current step text mein complete karein. Password ya OTP voice mein na bhejein.'
-    started=time.monotonic()
     stage='media'
+    started=time.monotonic()
     try:
         data=fetch(wa,event['body'][len(MARK):-1])
         stage='speech'
         text=transcribe(data)
-        if not text or len(text)>500: return RETRY
+        if not text or len(text)>500:return RETRY
         stage='routing'
-        q=clean(text)
         cfg=replace(engine.config,groq_key='',groq_model='')
-        intent,_=route(normalize(q),cfg)
-        if intent=='unknown': return 'Thora short bol kar try karein, jaise "Mujhe black kurta dikhao" ya "Show products".'
-        if intent not in ALLOWED or q.startswith('link '): return ASK
+        q,intent=classify(text,cfg)
+        logging.info('VOICE first intent=%s',intent)
+        if intent=='unknown':
+            stage='speech'
+            second=transcribe(data,language='ur')
+            if second and len(second)<=500:
+                stage='routing'
+                q,intent=classify(second,cfg)
+                logging.info('VOICE Urdu retry intent=%s',intent)
+        if intent=='unknown':
+            return 'Product samajh nahi aaya. Naam text mein bhej dein, jaise Black Kurta.'
+        if intent not in ALLOWED or q.startswith('link '):return ASK
         stage='reply'
         from .engine import Engine
-        answer=Engine(engine.store,cfg).reply(event['sender'],q,state)
-        logging.info('Voice processed in %.1f seconds',time.monotonic()-started)
+        trial=deepcopy(state)
+        try:
+            answer=Engine(engine.store,cfg).reply(event['sender'],q,trial)
+        except Exception as exc:
+            logging.warning('VOICE agent error=%s HTTP=%s',type(exc).__name__,code(exc))
+            if intent=='search':
+                stage='catalog'
+                fallback=public_lookup(engine.store,q)
+                if fallback:return fallback+'\nFull details ke liye product ka naam text mein bhejein.'
+            raise
+        state.clear()
+        state.update(trial)
+        logging.info('VOICE reply ready in %.1fs',time.monotonic()-started)
         return answer
-    except Exception as e:
-        logging.warning('Voice error at %s (%s, HTTP %s)',stage,type(e).__name__,getattr(getattr(e,'response',None),'status_code','-'))
-        return RETRY if stage=='speech' else 'Voice request process nahi ho saki. Text message bhejein.'
+    except Exception as exc:
+        logging.warning('VOICE stage=%s error=%s HTTP=%s',stage,type(exc).__name__,code(exc))
+        if stage=='media': return 'Voice note download nahi hua. Dobara bhejein ya text karein.'
+        if stage=='speech':return RETRY
+        return 'Agent se jawab nahi mila. Product ka naam text mein bhej dein.'
