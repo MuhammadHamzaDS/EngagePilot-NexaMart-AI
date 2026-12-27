@@ -108,7 +108,29 @@ GROUPS={
 VOCAB={word:k for k,words in GROUPS.items() for word in words.split()}
 FILL=set('मुझे mujhe mujhay muje mujhy mujh ko me please plz bhai jan ji mujhy show find search a the for i want see need to color colour ka wala walay ke ki dikhao dekhao dikha dekha do dein den dikhaen dikhayen dikhaao dikhana dikhaye dikhaie dikhaein chahiye chahie batao kya hai mujhay mujhe ek aik mujhy mjhe مجھے مجھ کو مہربانی دکھائیں دکھائے دکھائیے دکھایں دکھاو دکھاؤ دکھا دیکھاؤ دیکھاو دیکھنا دو دیں دینا دیجیے دکھانا بتائیں بتاؤ کیا ہے چاہیے ایک کلر کا کی کے والا بھائی پلیز مجھے दिखाओ दिखाना दिखा दिखायें दिखाएं दो दीजिए चाहिए एक कलर का की वाला प्लीज भाई क्या है बताओ'.split())
 
+def catalog_request(text):
+    s=unicodedata.normalize('NFKC',text).casefold()
+    s=re.sub(r'[\u064b-\u065f\u0640\u200b-\u200f]','',s)
+    s=re.sub(r'[,،.!?؟۔।:;\s]+',' ',s).strip()
+    tokens=s.split()
+    for width in range(1,len(tokens)//2+1):
+        if tokens==tokens[:width]* (len(tokens)//width):
+            s=' '.join(tokens[:width])
+            break
+    s=normalize(s)
+    s=re.sub(r'^(?:hey|hi|hello|bhai|assalamualaikum) ','',s)
+    s=re.sub(r'^(?:please |kindly )?(?:(?:can|could|would) you )?(?:please )?','',s)
+    s=re.sub(r' (?:please|now|thanks|thank you|bhai)$','',s)
+    return bool(re.fullmatch(
+        r'(?:(?:show|list|display|send|شو)(?: (?:me|می))? |(?:mujhe|muje|mujhay|مجھے) )?'
+        r'(?:(?:all|sab|sare|saare|sary|tamam|سارے|تمام|آل) )?'
+        r'(?:(?:the|your|available|apne|اپنے) )?'
+        r'(?:products?|items?|catalogue|catalog|پروڈکٹ|پراڈکٹس|پراڈکٹ)'
+        r'(?: (?:list|dikhao|dekhao|dikha do|dikha dein|show karo|دکھائیں|دکھا دیں))?',s
+    )) or bool(re.fullmatch(r'(?:मुझे )?(?:सारे |सभी |सब )?(?:प्रोडक्ट्स|प्रोडक्ट|आइटम)(?: दिखाओ| दिखा दो)?',s))
+
 def clean(text):
+    if catalog_request(text):return "show products"
     t=unicodedata.normalize('NFKC',text).casefold()
     t=re.sub(r'[\u064b-\u065f\u0640\u200b-\u200f]','',t)
     t=re.sub(r'[؟،۔।!?.,:;،]',' ',t)
@@ -143,6 +165,7 @@ def public_lookup(store,q):
 def voice_reply(wa,engine,event,state):
     if state.get('flow'):
         return 'Pehle current step text mein complete karein. Password ya OTP voice mein na bhejein.'
+    logging.info('VOICE note received')
     stage='media'
     started=time.monotonic()
     try:
@@ -178,7 +201,7 @@ def voice_reply(wa,engine,event,state):
             raise
         state.clear()
         state.update(trial)
-        logging.info('VOICE reply ready in %.1fs',time.monotonic()-started)
+        logging.info('VOICE reply ready intent=%s in %.1fs',intent,time.monotonic()-started)
         return answer
     except Exception as exc:
         logging.warning('VOICE stage=%s error=%s HTTP=%s',stage,type(exc).__name__,code(exc))
