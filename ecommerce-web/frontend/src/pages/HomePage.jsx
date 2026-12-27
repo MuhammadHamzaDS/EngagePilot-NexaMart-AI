@@ -1,3 +1,4 @@
+import "../styles/home-fashion-categories.css";
 import "../styles/nexamart-fashion.css";
 import {
   useEffect,
@@ -489,103 +490,108 @@ function HomePage() {
         </div>
       )}
 
-      <section className="section categories-section">
+      
+      <section className="nx-fashion-categories">
         <div className="container">
-          <div className="section-heading">
+
+          <div className="nx-fc-heading">
+
             <div>
-              <span className="section-label">
-                Shop by category
+              <span className="nx-fc-eyebrow">
+                NEXAMART / THE COLLECTIONS
               </span>
 
-              <h2>
-                Find what fits your style
-              </h2>
+              <h2>Shop by Category</h2>
+
+              <p>
+                Discover the collection that defines your style.
+              </p>
             </div>
 
-            <Link
-              to="/products"
-              className="text-link"
-            >
-              View all categories
-              <FiArrowRight />
-            </Link>
           </div>
 
-          {isLoading ? (
-            <div className="content-loading">
-              <div className="loading-spinner" />
+          <div className="nx-fc-grid">
 
-              <p>
-                Loading categories...
-              </p>
-            </div>
-          ) : categories.length === 0 ? (
-            <div className="empty-content">
-              <h3>
-                No categories available
-              </h3>
+            {[
+              {
+                            "slug": "women-eastern-wear",
+                            "title": "Women's Eastern Wear",
+                            "subtitle": "Grace in every detail",
+                            "image": "/fashion/collections/women.png"
+              },
+              {
+                            "slug": "men-eastern-wear",
+                            "title": "Men's Eastern Wear",
+                            "subtitle": "Timeless traditions",
+                            "image": "/fashion/collections/men.png"
+              },
+              {
+                            "slug": "kids-wear",
+                            "title": "Kids Collection",
+                            "subtitle": "Little looks, big smiles",
+                            "image": "/fashion/collections/kids.png"
+              },
+              {
+                            "slug": "men-western-wear",
+                            "title": "Western Wear",
+                            "subtitle": "Modern essentials",
+                            "image": "/fashion/category-covers/men-western-wear.webp"
+              },
+              {
+                            "slug": "fashion-clothing",
+                            "title": "Everyday Clothing",
+                            "subtitle": "Designed for everyday life",
+                            "image": "/fashion/category-covers/fashion-clothing.jpg"
+              },
+              {
+                            "slug": "shoes-footwear",
+                            "title": "Footwear",
+                            "subtitle": "Step into style",
+                            "image": "/fashion/category-covers/shoes-footwear.webp"
+              },
+              {
+                            "slug": "fashion-accessories",
+                            "title": "Accessories",
+                            "subtitle": "The finishing touch",
+                            "image": "/fashion/category-covers/fashion-accessories.webp"
+              }
+].map((item) => (
+              <Link
+                key={item.slug}
+                to={`/products?category=${encodeURIComponent(item.slug)}`}
+                className="nx-fc-card"
+              >
 
-              <p>
-                Active categories will
-                appear here automatically.
-              </p>
-            </div>
-          ) : (
-            <div className="categories-grid">
-              {categories.map(
-                (category) => (
-                  <Link
-                    key={category.id}
-                    to={
-                      `/products?category=${
-                        encodeURIComponent(
-                          category.slug,
-                        )
-                      }`
-                    }
-                    className="category-card"
-                  >
-                    <img
-                      src={
-                        resolveMediaUrl(
-                          category.image,
-                        )
-                        || "/product-placeholder.svg"
-                      }
-                      alt={category.name}
-                      onError={(event) => {
-                        event.currentTarget.src =
-                          "/product-placeholder.svg";
-                      }}
-                    />
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading="lazy"
+                  decoding="async"
+                />
 
-                    <div className="category-overlay" />
+                <div className="nx-fc-overlay" />
 
-                    <div className="category-content">
-                      <span>
-                        {category.description
-                          || (
-                            "Explore our "
-                            + "collection"
-                          )}
-                      </span>
+                <div className="nx-fc-content">
 
-                      <h3>
-                        {category.name}
-                      </h3>
+                  <span>{item.subtitle}</span>
 
-                      <div>
-                        Explore
-                        <FiArrowRight />
-                      </div>
-                    </div>
-                  </Link>
-                ),
-              )}
-            </div>
-          )}
+                  <h3>{item.title}</h3>
+
+                  <div className="nx-fc-action">
+                    Shop Collection
+                    <FiArrowRight />
+                  </div>
+
+                </div>
+
+              </Link>
+            ))}
+
+          </div>
+
         </div>
       </section>
+
 
 
 
