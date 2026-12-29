@@ -8,7 +8,7 @@ if (connectionId) {
   const agentUrl = (import.meta.env.VITE_ENGAGEPILOT_AGENT_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
   const storeUrl = (import.meta.env.VITE_ENGAGEPILOT_STORE_URL || 'http://127.0.0.1:8001').replace(/\/$/, '');
   const widgetScript = document.createElement('script');
-  widgetScript.src = '/engagepilot-widget.js';
+  widgetScript.src = '/zp-royal/engagepilot-widget.js';
   widgetScript.dataset.engagepilot = '';
   widgetScript.dataset.connectionId = connectionId;
   widgetScript.dataset.bridgeUrl = `${agentUrl}/api/v1/widget`;

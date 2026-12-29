@@ -1,0 +1,46 @@
+@font-face{font-family:ZsDisplay;src:url(/zp-royal/studio/display.woff2);font-weight:600}
+@font-face{font-family:ZsCopy;src:url(/zp-royal/studio/dm-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:ZsItalic;src:url(/zp-royal/studio/bodoni-moda-latin-400-italic.woff2);font-style:italic}
+@media screen{
+#root [data-zs-page]{background:radial-gradient(ellipse at 50% 20%,#550714,transparent 58%),#1a0208!important;padding-block:32px 68px!important}
+#root [data-zs-title]{text-align:center!important;color:#ffefda!important;font:600 clamp(40px,5.5vw,84px)/1.07 ZsDisplay,Georgia,serif!important;letter-spacing:-.04em!important;margin:0 auto 12px!important;text-transform:none!important}
+#root [data-zs-title]::before{content:'✧';display:block;font:30px Georgia;color:#f9ce84;margin:0 auto 12px;width:174px;background:linear-gradient(#caa45e,#caa45e) left center/37% 1px no-repeat,linear-gradient(#caa45e,#caa45e) right center/37% 1px no-repeat}
+#root [data-zs-title] :is(em,i,span){font:italic 1em ZsItalic,serif!important;color:#f6cf83!important}
+#root [data-zs-intro]{font:500 clamp(15px,1.4vw,22px)/1.5 ZsCopy,sans-serif!important;color:#f8dfca!important;text-align:center!important;margin:0 auto 28px!important}
+#root [data-zs-grid]{width: min(96%,1510px)!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important;gap:clamp(16px,1.6vw,29px)!important;margin:28px auto!important;padding:0!important}
+#root [data-zs-grid] > [data-zs-card]{
+ --pad:clamp(18px,2vw,32px);position:relative!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;gap:0!important;min-width:0!important;min-height:0!important;height:auto!important;box-sizing:border-box!important;
+ background:linear-gradient(125deg,#460914,#230309 85%)!important;color:#fff1dc!important;border:1px solid #d8a657!important;border-radius:21px!important;overflow:hidden!important;padding:0 var(--pad) var(--pad)!important;text-align:left!important;text-decoration:none!important;opacity:1!important;transition:box-shadow .25s,border-color .25s!important}
+#root [data-zs-card]::before{content:''!important;display:block!important;position:relative!important;inset:auto!important;flex:none!important;aspect-ratio:489/403;width:calc(100% + 2 * var(--pad))!important;height:auto!important;margin:0 calc(-1 * var(--pad)) 22px!important;opacity:1!important;transform:none!important;background:var(--zs-art) center/cover no-repeat!important;pointer-events:none;border-bottom:1px solid #ffdd9321}
+#root [data-zs-card]:not(:is([data-zs-card="0"],[data-zs-card="1"],[data-zs-card="2"]))::before{background:url(/zp-royal/studio/arch.svg) center/100% 100% no-repeat,var(--zs-art) center/cover no-repeat!important}
+#root [data-zs-card]:hover{box-shadow:0 10px 32px #0d000959!important;border-color:#ffe0a0!important}
+#root [data-zs-card]:focus-within,#root [data-zs-card]:focus-visible{outline:3px solid #ffdc96!important;outline-offset:3px}
+#root [data-zs-card] [data-zs-name]{font:600 clamp(26px,2.5vw,43px)/1.14 ZsDisplay,Georgia,serif!important;letter-spacing:-.03em!important;color:#fff5de!important;margin:0 0 10px!important}
+#root [data-zs-card] p{font:500 clamp(15px,1.08vw,18px)/1.55 ZsCopy,sans-serif!important;color:#f5dece!important;margin:0 0 24px!important}
+#root [data-zs-card] [data-zs-label],#root [data-zs-card] [data-zs-kicker]::before{display:block!important;position:static!important;font:500 12px/1.45 ZsCopy,sans-serif!important;text-transform:uppercase!important;letter-spacing:.18em!important;color:#ffdb8d!important;margin:0 0 11px!important}
+#root [data-zs-card] [data-zs-label]::before{content:'✧  '}
+#root [data-zs-card] [data-zs-kicker]::before{content:'✧  ' attr(data-zs-kicker)}
+#root [data-zs-card] [data-zs-action],#root [data-zs-card] [data-zs-soon],#root [data-zs-card]:is([data-zs-go],[data-zs-pending])::after{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;width:fit-content!important;height:auto!important;align-self:flex-start!important;position:static!important;transform:none!important;font:600 16px/1.2 ZsCopy,sans-serif!important;background:linear-gradient(105deg,#ffe0a5,#dfa456)!important;border:1px solid #f4c57d!important;color:#26070a!important;border-radius:99px!important;margin:auto 0 0!important;padding:12px 25px!important;opacity:1!important}
+#root [data-zs-card] [data-zs-action] svg{color:inherit!important}
+#root [data-zs-action]:not(:has(svg))::after{content:'↗'}
+#root [data-zs-card][data-zs-go]::after{content:'Open Studio  ↗'}
+#root [data-zs-grid] [data-zs-card][data-zs-pending]::after,#root [data-zs-grid] [data-zs-card] [data-zs-soon]{content:'◷  Coming Soon';order:99;background:transparent!important;color:#ffe2ad!important}
+#root [data-zs-grid] [data-zs-card] [data-zs-hide]{display:none!important}
+@media(max-width:1000px){#root [data-zs-grid]{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:650px){#root [data-zs-grid]{grid-template-columns:minmax(0,1fr)!important;width:min(92%,460px)!important}}
+}
+@media screen{
+#root [data-zs-grid] [data-zs-action]{text-decoration:none!important}
+#root [data-zs-action]:not(:has(svg))::after{font:20px Arial,sans-serif;line-height:1}
+}
+
+@media screen {#root [data-zs-grid] [data-zs-card] [data-zs-action] :is(span,strong,b,svg){color:inherit!important}#root [data-zs-grid] [data-zs-card] p:not([data-zs-label]){background:transparent!important;padding:0!important;border:none!important;color:#f5dece!important}}
+
+/* Zarposh Studio fitted arches v3 */
+@media screen{
+#root [data-zs-grid] > [data-zs-card]::before{
+ --frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 489 403' preserveAspectRatio='none'%3E%3Cpath fill='%2332050e' fill-rule='evenodd' d='M-2 -2H491V405H-2Z M36 405V195Q36 114 114 83Q124 46 190 31Q228 23 244.5 12Q261 23 299 31Q365 46 375 83Q453 114 453 195V405Z'/%3E%3Cpath fill='none' stroke='%23f3c674' stroke-width='1.5' d='M36 403V195Q36 114 114 83Q124 46 190 31Q228 23 244.5 12Q261 23 299 31Q365 46 375 83Q453 114 453 195V403'/%3E%3C/svg%3E");
+ background:var(--frame) center/100% 100% no-repeat,linear-gradient(#32050e,transparent 16%),var(--zs-art) center var(--y,0%)/var(--crop,89%) auto no-repeat,#32050e!important;
+}
+#root [data-zs-card]:is([data-zs-card="0"],[data-zs-card="1"],[data-zs-card="2"]){--crop:108%;--y:48%}
+}

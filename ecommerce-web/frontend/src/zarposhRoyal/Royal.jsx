@@ -30,7 +30,7 @@ export function RoyalNav({children}){
  return <div className="zr-head" onKeyDown={e=>{if(e.key==='Escape'){set(false);btn.current?.focus()}}}>
   <nav className="zr-nav" aria-label="Featured collections">
    <button ref={btn} type="button" aria-label={open?'Close menu':'Full store menu'} aria-expanded={open} aria-controls="zr-more" onClick={()=>set(!open)}><Icon name={open?'close':'menu'}/></button>
-   <Link to="/" className="zr-logo"><img src={base+'brand.svg'} alt="Zarposh"/></Link>
+   <Link to="/" className="zr-logo"><img src={base+'brand.svg'} alt="Zarposh"/><span className="zp-motto">Wear the Royalty.</span></Link>
    <div className="zr-links">{links.map(([name,q])=><Link key={q} to={'/products?'+q}>{name}</Link>)}</div>
    <Link className="zr-studio" to="/fashion-studio" aria-label="AI Fashion Studio"><Icon name="star"/><span>AI Fashion Studio</span></Link>
    <Link className="zr-search" to="/products" aria-label="Browse and search products"><Icon name="search"/></Link>
@@ -83,7 +83,7 @@ export default function RoyalHero(){
     </div>
     <div className="zr-portrait">{edits.map((edit,j)=><img alt="" key={edit[2]} className={i===j?'zr-current':''} src={base+j+'.webp'} decoding="async"/>)}</div>
     <div className="zr-actions">
-     <Link to={target}>Shop the Edit <Icon name="arrow"/></Link>
+     <Link to={target}>Explore Collection <Icon name="arrow"/></Link>
      <Link to={tryOn}><Icon name="star"/> Virtual Try-On</Link>
     </div>
     <div className="zr-controls">
@@ -97,3 +97,5 @@ export default function RoyalHero(){
   </Link>)}</div>
  </section>
 }
+
+import './tone.js';

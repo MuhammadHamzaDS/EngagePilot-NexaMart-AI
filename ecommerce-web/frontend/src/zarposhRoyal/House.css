@@ -94,3 +94,50 @@ body #root .ec-app-main{background:radial-gradient(ellipse 85% 520px at 48% -65p
 }
 @media(prefers-reduced-motion:reduce){#root :is(.product-card,.category-card,.premium-related-card){transition:none;transform:none}}
 }
+
+/* Zarposh VTO nav contrast 1 */
+@media screen {
+#root :is(.ec-navbar__nav,.ec-drawer__nav,nav,.ec-navbar) :is(a,button):is([href*="try-on" i],[href*="tryon" i],[href*="try_on" i],[class*="tryon" i],[class*="try-on" i],[class*="vto" i],[aria-label="Virtual Try-On" i]):not([href*="history"],[href*="admin"],[href*="monitor"]){
+  --ink:#330d15;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:8px!important;box-sizing:border-box!important;min-height:42px!important;padding:0 16px!important;
+  font-weight:650!important;line-height:1.2!important;white-space:nowrap!important;
+  color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;
+  background:linear-gradient(110deg,#ffe7b4,#e9b66d)!important;
+  border:1px solid #f3ce8b!important;border-radius:11px!important;
+  opacity:1!important;filter:none!important;text-shadow:none!important;
+  box-shadow:0 2px 8px #0e000429!important;text-decoration:none!important;
+  & :is(span,strong,i,svg){color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;opacity:1!important}
+  & svg{width:19px!important;height:19px!important;flex-shrink:0}
+  & svg:not([stroke="none"]){stroke:currentColor!important}
+  &::after,&::before{content:none!important}
+  &:hover{background:linear-gradient(110deg,#fff0ce,#f6c982)!important}
+  &:focus-visible{outline:2px solid #ffe6bc!important;outline-offset:3px!important}
+  &:is(.active,[aria-current="page"]){box-shadow:inset 0 0 0 2px #8a4c28!important}
+}
+}
+
+/* Zarposh recent arches v1 */
+@media screen{
+#root .recent-products-grid .recent-product-card,#root .recent-product-card:is(article,div,a,li){
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important
+}
+#root .recent-product-card .recent-product-card__image{
+ background:radial-gradient(ellipse at 50% 38%,#b62b21,#700c11 52%,#270509)!important;
+ border:1px solid #d4a565!important;border-radius:50% 50% 0 0 / 41% 41% 0 0!important;
+ box-sizing:border-box!important;overflow:hidden!important;isolation:isolate;aspect-ratio:1/1.04!important
+}
+#root .recent-product-card .recent-product-card__image img{
+ display:block!important;object-fit:contain!important;width:100%!important;height:100%!important;
+ padding:9% 7% 13%!important;box-sizing:border-box!important;border-radius:0!important;
+ border:0!important;background:transparent!important;box-shadow:none!important
+}
+#root .recent-product-card .recent-product-card__image .recent-stock{
+ inset:auto auto 9px 50%!important;transform:translateX(-50%)!important;white-space:nowrap!important;
+ background:#2b0911!important;color:#ffdc9b!important;border:1px solid #cf9959!important;z-index:2;
+ min-height:24px!important;font-size:11px!important
+}
+#root .recent-product-card .recent-product-card__content{
+ background:linear-gradient(180deg,#310710,#1a060b)!important;border-radius:0 0 14px 14px!important
+}
+}

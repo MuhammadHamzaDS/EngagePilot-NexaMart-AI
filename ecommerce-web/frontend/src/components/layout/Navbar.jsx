@@ -508,7 +508,7 @@ function Navbar() {
     
     <header className="ec-navbar">
       <div className="nx-announcement">
-        ZARPOSH &nbsp; | &nbsp; THE SIGNATURE COLLECTION
+        ZARPOSH &nbsp; | &nbsp; Wear the Royalty.
       </div>
       <div className="container ec-navbar__row">
         <Link

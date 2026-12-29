@@ -1,56 +1,91 @@
 import "./Arch.css";
-const catalog={"comfort slides":[[216,215,213,209,206,203,201,198,213,214,215,214,209,205,206,201,216,211,181,155,122,113,178,200,203,138,99,71,81,67,77,108,145,72,66,79,95,60,64,126,172,65,62,56,39,46,122,193,214,201,138,92,90,134,186,201,214,212,206,194,196,205,206,203],"M8 151Q8 138 20 125L20 121 62 78Q66 75 87 86Q151 48 152 96Q173 84 191 101L194 122 144 181Q108 217 61 196Q45 185 55 169Q16 176 8 151Z"],"premium shalwar kameez":[[205,203,203,207,209,203,197,197,203,204,202,205,218,207,200,199,204,204,203,206,218,210,202,202,203,202,202,208,221,210,201,201,201,202,201,211,223,209,200,201,197,199,200,208,217,207,200,200,199,200,201,203,207,208,202,203,204,201,198,197,201,209,210,211],"M92 6H109L111 11 130 21Q145 33 143 108L132 108 126 53 135 174 132 174 125 240Q121 248 106 241L100 207 94 241Q81 248 76 240L68 174 64 174 74 54 67 108 57 108Q57 35 67 23L89 11Z"],"luxury festive suit":[[204,202,170,106,110,158,196,196,204,200,138,55,71,129,193,199,205,198,120,36,46,110,187,201,204,199,140,39,47,85,179,201,202,200,147,48,51,51,164,200,202,197,140,65,62,31,145,197,203,201,162,71,58,34,125,198,204,201,179,113,95,88,135,202],"M55 99L66 28Q67 13 84 10Q96 15 113 10L125 10Q130 10 134 30L164 211 171 235Q143 247 111 243L99 240 99 193 95 193 93 239 76 239 74 193 59 192 73 53 69 101Z"],"kids traditional kurta":[[206,206,204,194,192,201,200,198,206,204,180,165,168,187,198,201,207,194,151,159,169,165,189,202,207,184,149,158,170,157,181,201,205,173,163,162,173,169,175,200,204,200,174,162,173,184,199,202,201,197,164,162,171,178,198,204,203,197,180,169,173,189,205,209],"M85 23Q101 20 115 23L119 31 144 44Q160 65 174 153L152 158 135 102 147 213 141 212 140 223 59 223 57 213 53 213 66 102 49 158 26 153Q46 54 56 44L82 30Z"],"kids festive dress":[[205,204,198,188,190,195,200,198,205,203,168,140,152,170,198,201,206,198,146,140,151,155,190,202,205,191,139,135,138,144,185,202,205,191,137,134,140,145,186,203,205,163,132,128,141,140,167,199,195,138,134,127,135,132,150,192,197,169,154,146,148,153,173,199],"M82 20Q100 35 117 20L133 26 160 108 145 114 125 53 126 74 184 216Q157 232 101 234Q44 232 15 216L75 73 75 54 55 113 40 108 66 27Z"],"white cotton shalwar":[[204,204,204,213,221,213,203,201,205,205,200,210,217,219,206,202,205,203,196,202,202,221,208,203,203,200,196,202,195,217,207,201,202,199,200,200,194,214,206,200,202,199,201,209,202,214,205,200,195,194,199,205,199,204,200,198,197,192,193,201,197,202,202,202],"M68 8H134Q153 32 154 117Q154 170 132 236L114 237Q99 175 100 94Q103 167 82 237L64 236Q31 105 68 8Z"],"black straight trousers":[[205,202,143,44,47,130,197,202,206,197,103,20,22,98,189,204,206,194,84,18,18,87,185,204,204,193,85,51,60,89,186,203,204,193,92,80,96,90,186,202,203,193,95,91,109,90,186,202,199,189,93,91,109,88,183,201,202,189,120,118,129,120,191,204],"M66 7H133L140 32Q145 54 142 112L143 236Q126 240 110 236L106 151 99 86 91 152 89 236Q74 240 56 236Q58 180 56 117Q53 33 65 16Z"],"beige formal trousers":[[206,205,187,172,179,193,203,205,208,204,175,167,170,186,202,205,208,204,172,153,151,181,202,206,208,204,175,170,170,178,202,205,208,205,179,179,176,176,203,204,208,205,180,180,176,176,203,204,203,200,178,179,175,174,200,202,205,197,177,180,176,180,201,204],"M62 7L138 8 144 35 140 238Q127 243 113 239L109 148 100 68 90 142 86 239Q72 243 59 238L55 41Z"],"brown peshawari chappal":[[212,212,212,210,206,205,204,203,213,213,213,193,155,173,184,202,216,215,182,118,113,91,132,168,216,186,103,33,50,83,92,127,175,97,49,52,77,45,43,112,118,49,51,73,52,39,105,186,210,191,134,81,81,127,190,209,213,212,202,187,194,208,212,211],"M7 161Q20 134 63 99L68 81 93 61Q135 25 140 65L138 77Q180 41 181 81L186 90 183 108 193 119 193 129 168 155Q151 191 90 210L54 198 54 190 76 165 37 178 7 168Z M95 70L100 85 123 79 132 58Q116 58 95 70ZM144 94L147 109 168 101 176 77Q164 76 144 94Z"],"black leather loafers":[[215,214,213,211,208,205,202,200,211,212,213,208,172,162,194,199,217,212,184,97,57,64,74,125,215,177,98,57,52,59,62,73,170,86,46,38,72,47,40,109,103,26,40,61,52,35,102,186,202,184,135,60,67,116,182,202,212,211,197,179,191,204,206,204],"M8 164Q10 140 47 108L77 76 90 75Q139 36 144 58L149 82Q185 52 188 81Q207 114 172 142L151 176Q142 192 85 208Q44 208 65 172Q21 186 8 164Z"],"golden embroidered khussa":[[216,217,216,214,211,208,206,204,212,214,216,213,172,164,191,202,217,213,212,166,96,106,81,138,216,194,130,127,118,102,115,131,192,147,127,135,132,131,135,166,182,122,147,142,122,118,178,207,213,208,175,123,141,186,208,210,214,214,210,206,209,211,211,210],"M12 151Q14 135 52 102L64 96 75 97Q116 43 134 46Q161 53 136 94Q162 54 178 64Q194 71 194 108L190 119 159 137 139 170Q104 203 62 189Q51 182 77 151Q56 169 17 159Z"],"maroon luxury handbag":[[217,214,201,175,168,190,197,196,211,214,188,165,167,167,196,199,205,192,161,186,190,153,175,199,199,69,43,38,39,45,43,171,162,52,35,33,34,31,24,127,122,42,26,24,21,18,18,91,147,35,25,24,24,23,27,106,203,171,165,163,160,158,160,178],"M30 93Q32 88 58 91C64 -4 140 -3 144 90Q171 88 171 93L190 168 185 212 181 215 24 215 17 212 12 169Z M72 91C65 7 135 9 128 91Z"],"ivory chiffon dupatta":[[212,209,202,199,196,196,195,195,207,210,210,197,185,191,185,192,199,203,210,199,179,176,171,182,199,203,203,178,170,189,171,182,202,200,199,180,186,193,176,186,196,201,177,182,195,188,191,194,196,188,187,193,195,190,185,180,204,201,197,189,182,187,194,194],"M2 155Q14 130 49 107Q54 57 91 27Q150 6 169 73Q178 109 162 127Q163 145 190 181Q205 202 171 214Q100 242 81 238L101 173Q106 109 133 85Q108 104 89 144Q98 178 70 219L12 193 9 185 28 164 19 171Z"],"classic silver watch":[[213,210,198,176,176,190,195,193,206,210,203,184,180,188,197,196,201,203,194,188,188,177,193,198,202,200,183,189,183,176,191,198,205,201,183,192,190,182,194,199,208,207,191,172,170,181,198,199,210,209,193,152,147,164,184,192,212,210,195,146,129,160,187,196],"M76 14L124 14 127 50 132 51 141 78Q152 90 154 107L161 108 161 122 154 123Q152 143 140 153L132 180 126 181 123 235 76 235 72 181 67 180 59 151Q31 115 59 76L67 51 72 50Z"],"black leather belt":[[214,209,201,197,196,195,195,195,210,211,200,186,177,178,184,195,186,90,44,36,37,45,54,121,145,51,72,48,48,43,45,107,154,65,109,49,36,23,31,103,202,170,119,61,50,38,90,167,211,205,197,192,190,191,196,201,212,211,209,207,206,205,205,205],"M14 97Q15 64 113 63Q184 63 189 86L189 140Q185 154 151 173L124 177 121 180 50 181 46 165Q17 157 15 145Z"],"kids white shalwar":[[208,205,204,211,213,212,211,211,208,198,205,211,212,210,213,213,206,199,205,212,212,210,215,213,199,205,207,209,208,214,218,212,193,212,207,203,199,209,219,212,189,205,213,199,195,220,221,211,193,198,210,206,198,208,215,208,199,185,201,204,195,193,203,207],"M60 15Q100 21 141 15L145 27Q196 115 162 224L161 236 129 236 126 221Q106 174 100 130Q92 180 70 224L66 237 35 236 34 222Q4 116 56 25Z"],"kids brown sandals":[[210,210,209,210,210,209,210,209,210,187,155,179,192,160,179,208,197,104,131,161,164,129,117,182,189,64,74,101,109,74,80,184,160,64,84,107,108,81,87,161,144,75,86,86,93,84,77,149,186,125,135,147,142,135,146,194,206,195,188,197,196,189,199,208],"M32 78C42 33 94 34 93 86L92 135Q114 213 55 205Q4 199 22 128L27 101 21 98 22 80Z M42 78Q66 48 86 75Q69 70 42 78ZM110 84C111 33 164 35 171 76L180 77 181 96 173 101 185 153Q189 204 136 206Q94 207 110 130Z M116 74Q142 50 158 78Q134 69 116 74Z"],"kids pink sandals":[[212,211,209,210,211,209,208,208,211,199,191,197,204,194,192,206,202,168,181,189,180,177,187,201,191,174,193,171,170,186,176,199,186,174,177,176,163,172,179,198,181,165,174,162,161,169,158,191,190,183,195,187,178,193,197,199,206,198,195,199,198,195,199,204],"M63 37Q40 37 29 65L23 65 22 87 29 89 27 123Q2 201 60 208Q114 213 94 135L88 115 94 87 93 64Q86 37 63 37ZM36 66Q63 34 88 65Q70 80 36 66ZM114 68Q119 38 142 38Q167 37 175 63L180 64 181 85 173 88 177 122Q205 196 146 208Q90 214 111 131L115 120 110 87Z M117 66Q142 35 168 65Q148 79 117 66Z"],"gold festive earrings":[[213,214,213,215,215,213,214,215,214,186,174,199,199,175,189,213,213,176,150,193,195,157,178,212,212,194,178,203,204,182,197,213,199,138,146,169,170,141,153,200,177,126,128,148,149,122,131,185,185,159,158,171,169,157,172,198,200,198,201,204,203,201,204,208],null],"navy blue waistcoat":[[207,200,161,84,78,152,198,205,207,164,43,35,37,45,148,203,208,158,30,34,35,34,140,203,209,152,27,29,33,32,134,203,209,161,26,29,32,32,142,204,208,147,25,26,30,31,131,202,202,123,25,25,28,30,112,198,201,150,77,66,69,79,148,202],"M80 11Q100 7 119 11L125 21 158 35Q153 80 161 95Q154 126 157 150L166 224Q110 251 101 225L95 217Q90 251 34 224L43 146Q45 122 39 94Q46 86 42 36L75 22Z"]};
-const select='.product-card .product-image-wrapper .product-image-link img';
-const verified={"/media/products/18/0beab1f7eb56458487ecf2b9e2b3c4a4.webp":"/zp-royal/arch-18-40891f2232.webp","/media/products/20/b1341d1c0f5a4bf3b1515fd6ed595e89.webp":"/zp-royal/arch-20-ded1f33639.webp","/media/products/22/95846240745248e0b509ee86913d973d.webp":"/zp-royal/arch-22-35bd02a2b1.webp","/media/products/23/51f575ca64b2400297e111e29d9777c0.webp":"/zp-royal/arch-23-e62a393760.webp","/media/products/24/d43ec24ea7414588a3fd72f5c74b5ab1.webp":"/zp-royal/arch-24-951b1fee03.webp","/media/products/25/dbb6d77d2bad4e8ab879de4fd6d750f0.webp":"/zp-royal/arch-25-423f6f9b70.webp","/media/products/26/36c0e5ebeaf24ad59247f5fe59635f53.webp":"/zp-royal/arch-26-92f3b7cfc6.webp","/media/products/27/c73b38b8ce9343fdb421fd866d32230d.webp":"/zp-royal/arch-27-7940b2004f.webp","/media/products/28/4b03eb9dcec24254be56e3f25f84e5f5.webp":"/zp-royal/arch-28-0e7c59b582.webp","/media/products/29/301c67eead734c2192f858ed4fd6d401.webp":"/zp-royal/arch-29-90c6615637.webp","/media/products/30/799e9240fcd3414ca04be750e8de3fcf.webp":"/zp-royal/arch-30-8178fbffd5.webp","/media/products/31/21b8f047ce824cdca5432b14a03bafac.webp":"/zp-royal/arch-31-fad605ddf6.webp","/media/products/32/5f8522142542409a9a97feda4c2a7426.webp":"/zp-royal/arch-32-19d77febdb.webp","/media/products/33/9890124bd3da41b0a2b864140ba7045f.webp":"/zp-royal/arch-33-569f447870.webp","/media/products/34/5141bd8729b84586b18ab8067acdbf79.webp":"/zp-royal/arch-34-13ff5af5da.webp","/media/products/35/9f88c8359b9f45f4b8ce892ac3fe2192.webp":"/zp-royal/arch-35-4778805138.webp","/media/products/36/66367ed02dbc4389ac01d0f1172657ee.webp":"/zp-royal/arch-36-bbe3df6a55.webp","/media/products/37/2bcdb9b98c224afa8ce1e703da8c40fe.webp":"/zp-royal/arch-37-da20b9fe80.webp","/media/products/38/0fca0078f39743caabb79beffef399cd.webp":"/zp-royal/arch-38-7338ae6809.webp","/media/products/39/27e254694dc14ea881fa77cbca22f128.webp":"/zp-royal/arch-39-ff4e368a9c.webp"};
-const seen=new WeakMap();
-function draw(img,src,source=img){
- const a=img.parentElement;
- if(!a||seen.get(img)!==src||!img.matches(select))return;
- const c=document.createElement('canvas'),ctx=c.getContext('2d',{willReadFrequently:true});
- const scale=Math.min(1,760/Math.max(img.naturalWidth,img.naturalHeight));
- const w=c.width=Math.round(img.naturalWidth*scale),h=c.height=Math.round(img.naturalHeight*scale);
- if(w<50||h<50)return;
- ctx.drawImage(source,0,0,w,h);
- const item=catalog[img.alt.trim().toLowerCase()];
- if(!item||Math.abs(w/h-.8)>.025)return;
- const probe=document.createElement("canvas");probe.width=probe.height=8;
- const check=probe.getContext("2d");check.imageSmoothingQuality="high";
- check.drawImage(source,0,0,8,8);
- const pixels=check.getImageData(0,0,8,8).data;
- const delta=item[0].reduce((a,n,j)=>a+Math.abs(n-pixels[4*j+1]),0)/64;
- if(delta>7)return;
- if(item[1]){
- ctx.clearRect(0,0,w,h);
- ctx.save();
- ctx.scale(w/200,h/250);
- ctx.clip(new Path2D(item[1]),'evenodd');
- ctx.drawImage(source,0,0,200,250);
- ctx.restore();
- }else{
- const frame=ctx.getImageData(0,0,w,h),d=frame.data;
- for(let i=0;i<d.length;i+=4){
- const r=d[i],b=d[i+2];
- d[i+3]=(i>=4*w*h*.757)?0:Math.min(d[i+3],Math.round(255*Math.max(0,(r-b-28)/15)));
- }
- ctx.putImageData(frame,0,0);
- }
- c.setAttribute('aria-hidden','true');c.className='zp-cut';
- a.querySelector("canvas.zp-cut")?.remove();a.append(c);
+const images={
+  "/media/products/39/27e254694dc14ea881fa77cbca22f128.webp": "/zp-royal/cut-ff4e368a9c2bf333d56b64d2.webp",
+  "/media/products/38/0fca0078f39743caabb79beffef399cd.webp": "/zp-royal/cut-7338ae6809949fd31edc18db.webp",
+  "/media/products/37/2bcdb9b98c224afa8ce1e703da8c40fe.webp": "/zp-royal/cut-da20b9fe80a3f9bd16d8f1ba.webp",
+  "/media/categories/shoes-footwear/pGicrvtvUwERNMfx-QVoHIVOc5boO2S2yDbBuRuuVXVx69hkHlenI-BdClLkPI6hRlDxL4QLkvhrY2SAXw8xE9rJtKm3KemNN4qM4bXN9aaUwAXLd-Nl920MmneqlzGJS8kQTfTG0Cy26vO9DmW89LjsFiyfvlwI7grWmxqRRp4.jpg": "/zp-royal/cut-b3ae333a9ab9600048b40d99.webp",
+  "/media/products/36/66367ed02dbc4389ac01d0f1172657ee.webp": "/zp-royal/cut-bbe3df6a556d485dfc9b2514.webp",
+  "/media/products/35/9f88c8359b9f45f4b8ce892ac3fe2192.webp": "/zp-royal/cut-4778805138e7b23420087f41.webp",
+  "/media/products/34/5141bd8729b84586b18ab8067acdbf79.webp": "/zp-royal/cut-13ff5af5daf986ba5d14129c.webp",
+  "/media/products/33/9890124bd3da41b0a2b864140ba7045f.webp": "/zp-royal/cut-569f447870483d2be98c746e.webp",
+  "/media/products/32/5f8522142542409a9a97feda4c2a7426.webp": "/zp-royal/cut-19d77febdb1347eae0dcf8c7.webp",
+  "/media/products/31/21b8f047ce824cdca5432b14a03bafac.webp": "/zp-royal/cut-fad605ddf62a2556f7faae31.webp",
+  "/media/products/30/799e9240fcd3414ca04be750e8de3fcf.webp": "/zp-royal/cut-8178fbffd5de0cfe40638029.webp",
+  "/media/products/29/301c67eead734c2192f858ed4fd6d401.webp": "/zp-royal/cut-90c66156373890ca9a197c58.webp",
+  "/media/products/28/4b03eb9dcec24254be56e3f25f84e5f5.webp": "/zp-royal/cut-0e7c59b5820161b898a2b210.webp",
+  "/media/products/27/c73b38b8ce9343fdb421fd866d32230d.webp": "/zp-royal/cut-7940b2004f398a4f8794563e.webp",
+  "/media/products/26/36c0e5ebeaf24ad59247f5fe59635f53.webp": "/zp-royal/cut-92f3b7cfc6ce0e22c9c6c1ab.webp",
+  "/media/products/25/dbb6d77d2bad4e8ab879de4fd6d750f0.webp": "/zp-royal/cut-423f6f9b700bfe30a80a1555.webp",
+  "/media/products/24/d43ec24ea7414588a3fd72f5c74b5ab1.webp": "/zp-royal/cut-951b1fee0396a5c7e685c8ef.webp",
+  "/media/products/23/51f575ca64b2400297e111e29d9777c0.webp": "/zp-royal/cut-e62a393760a6ddd9a9c565b8.webp",
+  "/media/products/22/95846240745248e0b509ee86913d973d.webp": "/zp-royal/cut-35bd02a2b138f1639bf78d6b.webp",
+  "/media/products/21/179d9842baa343e39d6ced46eebb2de6.png": "/zp-royal/cut-e8da417fd84d1b5267a34856.webp",
+  "/media/products/20/b1341d1c0f5a4bf3b1515fd6ed595e89.webp": "/zp-royal/cut-ded1f33639ea46b09af5b11f.webp",
+  "/media/products/19/a739012de9524b0f8eca0c2b1690a075.png": "/zp-royal/cut-473a186837f9e76814addd44.webp",
+  "/media/products/18/0beab1f7eb56458487ecf2b9e2b3c4a4.webp": "/zp-royal/cut-40891f2232ffc937b4d3e678.webp",
+  "/media/products/17/52ad4cddc5594c27bed922d1d0f3e0b6.jpg": "/zp-royal/cut-b3ae333a9ab9600048b40d99.webp",
+  "/media/products/16/bc0ed17cfb214d0b98a1c9d62df530ae.jpg": "/zp-royal/cut-d0be831ad110ed452b276ea0.webp",
+  "/media/products/15/ee8aa8d4700747f08516a8ec48367203.jpg": "/zp-royal/cut-1875cc7aafcee587f7488575.webp",
+  "/media/categories/sports-fitness/LEoJ-ODCLbZ7IdPHQTv3couyvdZpjEjw9BKdUroJL0_ZeCj56eaUGNbnXS0cNas-GsE0CW6HuJZcGGFYeJiTamDlqoakUrdEAB4C5TBzOj20tsMKQdNYbBFQ6-iQKTHTmoaYRHhc2ntRFo4Ek8uKl_lQkSNX85cxp4qjQzwaif8.jpg": "/zp-royal/cut-b0acc4008390c3115560b74a.webp",
+  "/media/products/14/f7fac4edb707400598f33e1355d5996b.jpg": "/zp-royal/cut-3036fbf554b548feafeb980f.webp",
+  "/media/products/13/70aa3b1f1ea0466c90be6129c3337d3b.jpg": "/zp-royal/cut-b0acc4008390c3115560b74a.webp",
+  "/media/products/12/d1d75402791c4e068489c52dac0d305c.jpg": "/zp-royal/cut-97d834dea197855f27356ec1.webp",
+  "/media/categories/beauty-personal-care/j9gY-f2n0OCC0r9-6F9_WJ9r2DUJveBCfzu7e1ApcJYn3vs-x1VcZ2yhzu7ZRmT_metlzE_4JeAV95CQgfZ2aHFZWEYCueK115iMMxJTABXqwpkk0kA34k7KScZlVxrroyLiaQrC-_wvbVFR-4l0Eu4AhZtSf6KKUUxNzvie6mVYapmvugWWhhFA95bCBn--.jpg": "/zp-royal/cut-97d834dea197855f27356ec1.webp",
+  "/media/products/11/e055756e2aa54660adbda2915bb6f4cb.jpg": "/zp-royal/cut-150978b795b558273cb6caa3.webp",
+  "/media/products/10/4e30e568c058428eae0f5211105341e4.jpg": "/zp-royal/cut-eebba78d2660a77118135d28.webp",
+  "/media/products/9/1851eda33a514339b90e34131c35a2e3.jpg": "/zp-royal/cut-07f517a22b9ac310a9e6a4f8.webp",
+  "/media/categories/home-kitchen/a3c8OQpfXnp0vSq7NyFHcuOR5FNgs2rWqMyz2f0BA3yPOR58PPir4s9Ak27WNJfCTrOrP1vo9ZhQqpb8AkueagsM8s1EgQSpD2IbJuA5w1LDcBUJVz9xOdjhqNE9rBXecF2vpS0ZUXok0J5vxZZpdPwy0nSjF3aluUs-2HAkrlM.jpg": "/zp-royal/cut-f8c1104b37dab6f00596908e.webp",
+  "/media/products/8/4011e7cb5f1a41809a27347fd5e21594.jpg": "/zp-royal/cut-87eb5caffc29b103387fd969.webp",
+  "/media/products/7/4a15ce22166842d4a50c5bb850eff0d2.jpg": "/zp-royal/cut-f543b063c31e055ccc47b117.webp",
+  "/media/products/6/61353fe3dd5b424db2028f692f91739e.jpg": "/zp-royal/cut-9d4103a2d9d1c567e5e6e6bf.webp",
+  "/media/categories/fashion-clothing/Cu6lYH20sMgM06SiqxZoFlLcsVNnyEBIGqSsdX1lECjAhTxLXYCMOzNK2TiCvTFeMLHJuDMnzCdf9vnvWoaaV0YibNKmYJMQi9Gqt4R7bCbglvSKXqcgKEtjbYfh4qzFGwZzPOWVKCOVHQBb06S1GZf9f7JRGvwixsDmCOCuMQE.jpg": "/zp-royal/cut-9d4103a2d9d1c567e5e6e6bf.webp",
+  "/media/products/5/c3bec5e1a2424edba8673ce79dea33ea.jpg": "/zp-royal/cut-19ed3c30513a18c28bca9180.webp",
+  "/media/products/4/32af47d743f5469e9a3faef0b848b5e1.jpg": "/zp-royal/cut-0b52d9eeb47df38fdacc8d12.webp",
+  "/media/products/3/aec0bd75f2ea443187df4aaea724f1b7.jpg": "/zp-royal/cut-b6d3886042c1dc21a0cf1f85.webp",
+  "/media/categories/electronics/W4A9o_tyf9yLVhfDOu6L3JZoSKZVg2-wf_-DQ8WIS2ce_a2tTc2EtxjX1c4WMwHPnWsIxTLS9L5WtQ_OSGL6fIOlqooyTD_VjLogAZSGwjmsGTSdcPH0MTXN3J8QYzhCLMYrUHmUWQ_ueIpS3O0FxssAN7vaC7Jbm9SQ9ZOZ3gHwIFPXQK1vTzIB8pc_WttK.jpg": "/zp-royal/cut-b6d3886042c1dc21a0cf1f85.webp",
+  "/media/products/2/3f7dcf0f6e8c4e02aae7b879bd2aed01.jpg": "/zp-royal/cut-83b98a39f3391a4d69390d2b.webp",
+  "/media/products/1/facedb6976904bc7a80d037fd74404d3.png": "/zp-royal/cut-14a4deb9a3e6be620dd38838.webp",
+  "/fashion/collections/kids.png": "/zp-royal/cut-4f6e1ba3ccf0676bc0f18bd5.webp",
+  "/fashion/collections/men.png": "/zp-royal/cut-473a186837f9e76814addd44.webp",
+  "/fashion/collections/women.png": "/zp-royal/cut-e8da417fd84d1b5267a34856.webp"
+};
+function find(src){
+ if(!src||/^(data:|blob:)/i.test(src))return;
+ try{
+  const path=decodeURIComponent(new URL(src,document.baseURI).pathname);
+  return images[path]||images[path.substring(path.indexOf('/media/'))];
+ }catch{return}
 }
-function processImage(img){
- if(!img.matches(select))return;
- const src=img.currentSrc||img.src;
- if(seen.get(img)===src&&img.parentElement.querySelector("canvas.zp-cut"))return;
- seen.set(img,src);
- img.parentElement.querySelector('canvas.zp-cut')?.remove();
- if(!Object.hasOwn(catalog,img.alt.trim().toLowerCase()))return;
- try{draw(img,src)}catch(e){
- if(e.name!=='SecurityError')return;
- const clone=new Image();clone.crossOrigin='anonymous';clone.alt=img.alt;
- clone.onload=()=>{try{draw(img,src,clone)}catch{}};
- const path=new URL(src,document.baseURI).pathname;
- clone.src=Object.hasOwn(verified,path)?verified[path]:src;
+function apply(el){
+ if(!(el instanceof HTMLElement)||!el.closest('#root')||el.closest('.zr,.zr-portrait,[data-original-photo]'))return;
+ const img=el.tagName==='IMG';
+ const raw=img?el.src:el.style.backgroundImage;
+ const url=img?find(raw)||((el.srcset||el.parentElement?.tagName==='PICTURE')&&find(el.currentSrc)):find(raw?.match(/url\(["']?([^"')]+)/)?.[1]);
+ const attr=img?'data-z-cut':'data-z-bg';
+ if(!url){
+  if(el.hasAttribute(attr)){el.removeAttribute(attr);el.style.removeProperty('--z-source')}
+  return;
+ }
+ if(el.getAttribute(attr)!==url){
+  el.setAttribute(attr,url);
+  el.style.setProperty('--z-source','url("'+url+'")');
+ }
+ const card=el.closest('a,article,button,[class*="collection-card"],[class*="category-card"]');
+ if(card&&!card.closest('.product-card,.premium-product-gallery')&&
+   (card.matches('.category-card,[class*="collection-card"],[class*="category-card"]')||
+    /shop\s+collection/i.test(card.textContent)||card.closest('.categories-section,[class*="collections-grid"]'))){
+   card.setAttribute('data-z-collection','');
  }
 }
-document.addEventListener('load',event=>{if(event.target instanceof HTMLImageElement)processImage(event.target)},true);
-document.querySelectorAll(select).forEach(img=>{if(img.complete&&img.naturalWidth)processImage(img)});
+function scan(el){
+ if(!(el instanceof HTMLElement))return;
+ apply(el);el.querySelectorAll('img,[style*="background"]').forEach(apply);
+}
+const root=document.getElementById('root');
+if(root){
+ scan(root);
+ new MutationObserver(records=>{
+  for(const r of records)if(r.type==='childList')r.addedNodes.forEach(scan);else apply(r.target);
+ }).observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:['src','srcset','style']});
+ root.addEventListener('load',e=>apply(e.target),true);
+}

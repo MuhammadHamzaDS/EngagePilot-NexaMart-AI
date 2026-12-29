@@ -64,3 +64,5 @@ import "./zarposh-royal.css";
 import "./zarposhRoyal/House.css";
 
 import "./zarposhArch/Arch.js";
+
+import "./zarposhStudio/studio.js";
