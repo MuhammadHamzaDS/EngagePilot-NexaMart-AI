@@ -555,3 +555,147 @@
     gap: 5px;
   }
 }
+
+/* Zarposh: screen-only overrides */
+@media screen {
+.ncmp-card-button {
+    color: #f3c681;
+    border: 1px solid #563338
+}
+.ncmp-card-button:hover {
+    background: #301a20;
+    border-color: #cfa365
+}
+.ncmp-card-button.ncmp-selected {
+    background: #7a1925;
+    color: #fff1db;
+    border-color: #cfa365
+}
+.ncmp-bar {
+    background: #7a1925;
+    color: #fff1db;
+    border: 1px solid #cfa365
+}
+.ncmp-bar-icon {
+    background: #ffe2bf12;
+    color: #f3c681
+}
+.ncmp-bar-heading strong {
+    color: #fff1db
+}
+.ncmp-bar-heading span {
+    color: #fff1db
+}
+.ncmp-thumbnail {
+    background: #301a20;
+    color: #f3c681
+}
+.ncmp-thumbnail button {
+    background: #241219;
+    color: #f3c681
+}
+.ncmp-empty {
+    border: 1px dashed #56333850;
+    background: #ffe2bf08;
+    color: #f3c681
+}
+.ncmp-clear {
+    color: #fff1db
+}
+.ncmp-compare {
+    background: #edc483;
+    color: #f3c681;
+    color: #260d12
+}
+.ncmp-compare:hover {
+    background: #edc483;
+    color: #260d12
+}
+.ncmp-notice {
+    background: #241219;
+    border: 1px solid #563338;
+    color: #f3c681
+}
+.ncmp-page {
+    background: #301a20;
+    color: #f3c681
+}
+.ncmp-breadcrumb a {
+    color: #f3c681
+}
+.ncmp-hero {
+    background: linear-gradient(115deg,#7a1925,#7a1925);
+    color: #fff1db
+}
+.ncmp-hero > span,
+.ncmp-kicker {
+    color: #f3c681
+}
+.ncmp-kicker {
+    color: #f3c681
+}
+.ncmp-hero h1 {
+    color: #fff1db
+}
+.ncmp-hero h1 em {
+    color: #f3c681
+}
+.ncmp-hero p {
+    color: #fff1db
+}
+.ncmp-hero a,
+.ncmp-empty-page a,
+.ncmp-view {
+    background: #edc483;
+    color: #f3c681;
+    color: #260d12
+}
+.ncmp-selection > div {
+    background: #241219;
+    border: 1px solid #563338
+}
+.ncmp-selection button {
+    color: #f3c681
+}
+.ncmp-selection .ncmp-reset {
+    color: #ff9790
+}
+.ncmp-empty-page,
+.ncmp-table-section {
+    background: #241219;
+    border: 1px solid #563338
+}
+.ncmp-empty-page > svg {
+    color: #f3c681
+}
+.ncmp-page h2 {
+    color: #f3c681
+}
+.ncmp-empty-page a,
+.ncmp-view {
+    background: #7a1925;
+    color: #fff1db !important
+}
+.ncmp-table th,
+.ncmp-table td {
+    border-bottom: 1px solid #563338
+}
+.ncmp-table th:first-child {
+    background: #301a20;
+    color: #f3c681
+}
+.ncmp-table thead a {
+    color: #f3c681
+}
+.ncmp-table tbody tr:hover td {
+    background: #301a20
+}
+.ncmp-photo {
+    background: #301a20;
+    color: #cbb5ac
+}
+.ncmp-disclaimer {
+    background: #301a20;
+    color: #f3c681
+}
+}

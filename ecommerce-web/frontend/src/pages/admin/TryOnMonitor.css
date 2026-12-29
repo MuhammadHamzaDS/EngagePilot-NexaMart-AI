@@ -479,3 +479,128 @@
     font-size: 12px;
   }
 }
+
+/* Zarposh: screen-only overrides */
+@media screen {
+.nm-ai {
+    color: #fff1db
+}
+.nm-ai-link {
+    background: #13090e;
+    color: #fff1db !important
+}
+.nm-ai .nm-hero {
+    background: radial-gradient(
+      circle at 87% 15%,
+      #304b74,
+      transparent 40%
+    ),
+    linear-gradient(
+      120deg,
+      #13090e,
+      #1b2d49
+    );
+    color: #fff1db
+}
+.nm-hero a {
+    color: #fff1db
+}
+.nm-ai .nm-eyebrow {
+    color: #f3c681
+}
+.nm-ai .nm-hero h1 {
+    color: #fff1db
+}
+.nm-ai .nm-hero p {
+    color: #cbb5ac
+}
+.nm-online {
+    background: #7a19253d;
+    border: 1px solid #cfa365
+}
+.nm-offline {
+    background: #7a192555;
+    border: 1px solid #795052
+}
+.nm-ai .nm-refresh-area small {
+    color: #fff1db
+}
+.nm-ai button {
+    color: #fff1db
+}
+.nm-ai .nm-hero button {
+    background: #edc483;
+    color: #fff1db;
+    color: #260d12
+}
+.nm-ai .nm-secondary {
+    background: #301a20
+}
+.nm-stat,
+.nm-box {
+    background: #241219;
+    border: 1px solid #563338
+}
+.nm-stat > span {
+    color: #decac2
+}
+.nm-stat strong {
+    color: #fff1db
+}
+.nm-stat:first-child {
+    border-top: 4px solid #cfa365
+}
+.nm-stat:nth-child(3) {
+    border-top: 4px solid #cfa365
+}
+.nm-ai small {
+    color: #cbb5ac
+}
+.nm-ai .nm-box h2 {
+    color: #fff1db
+}
+.nm-ai .nm-box p {
+    color: #decac2
+}
+.nm-ai select,
+.nm-ai input[type="number"] {
+    border: 1px solid #563338;
+    color: #fff1db;
+    background: #241219
+}
+.nm-ai .nm-completed {
+    background: #7a1925
+}
+.nm-ai .nm-failed {
+    background: #7a1925
+}
+.nm-ai .nm-unknown {
+    background: #edc483;
+    color: #260d12
+}
+.nm-key span {
+    color: #decac2
+}
+.nm-switch {
+    background: #301a20;
+    color: #f3c681
+}
+.nm-switch input {
+    accent-color: #cfa365
+}
+.nm-fields label {
+    color: #decac2
+}
+.nm-line {
+    border-bottom: 1px solid #563338
+}
+.nm-line time {
+    color: #decac2
+}
+.nm-notice {
+    background: #301a20
+}
+.nm-ai .nm-empty {
+    background: #241219
+}
+}

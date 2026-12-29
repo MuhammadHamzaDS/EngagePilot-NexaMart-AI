@@ -665,3 +665,173 @@
     padding: 17px;
   }
 }
+
+/* Zarposh: screen-only overrides */
+@media screen {
+.admin-reviews-page__heading h1,
+.admin-review-detail-page__heading h1 {
+    color: #fff1db
+}
+.admin-reviews-page__heading p,
+.admin-review-detail-page__heading p {
+    color: #decac2
+}
+.admin-reviews-eyebrow {
+    color: #f3c681
+}
+.admin-review-stat-card {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-review-stat-card > span {
+    background: #301a20;
+    color: #f3c681
+}
+.admin-review-stat-card small {
+    color: #cbb5ac
+}
+.admin-review-stat-card strong {
+    color: #fff1db
+}
+.admin-review-rating-breakdown > div {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-review-rating-breakdown span {
+    color: #decac2
+}
+.admin-review-rating-breakdown strong {
+    color: #fff1db
+}
+.admin-review-filters {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-review-search > svg {
+    color: #cbb5ac
+}
+.admin-review-filters input,
+.admin-review-filters select {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #fff1db
+}
+.admin-review-filters input:focus,
+.admin-review-filters select:focus {
+    border-color: #cfa365;
+    background: #241219
+}
+.admin-review-date-filter span {
+    color: #decac2
+}
+.admin-review-table-shell {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-review-table th,
+.admin-review-table td {
+    border-bottom: 1px solid #563338
+}
+.admin-review-table th {
+    background: #301a20;
+    color: #decac2
+}
+.admin-review-table tbody tr:hover {
+    background: #241219
+}
+.admin-review-preview strong,
+.admin-review-customer strong,
+.admin-review-product strong {
+    color: #fff1db
+}
+.admin-review-preview span {
+    color: #decac2
+}
+.admin-review-customer span,
+.admin-review-product span,
+.admin-review-date {
+    color: #decac2
+}
+.admin-review-star {
+    color: #cbb5ac
+}
+.admin-review-star--filled {
+    color: #f3c681
+}
+.admin-review-rating strong {
+    color: #decac2
+}
+.admin-review-open-button {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #fff1db
+}
+.admin-review-open-button:hover {
+    border-color: #cfa365;
+    background: #edc483;
+    color: #260d12
+}
+.admin-reviews-state,
+.admin-reviews-empty {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #decac2
+}
+.admin-reviews-empty svg {
+    color: #f3c681
+}
+.admin-review-back-link {
+    color: #decac2
+}
+.admin-review-back-link:hover {
+    color: #fff1db
+}
+.admin-review-detail-summary > div {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-review-card {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-review-card__heading span {
+    color: #f3c681
+}
+.admin-review-card__heading h2 {
+    color: #fff1db
+}
+.admin-review-card__heading > svg {
+    color: #f3c681
+}
+.admin-review-content p {
+    color: #decac2
+}
+.admin-review-delete-button {
+    border: 1px solid #563338;
+    background: #301a20;
+    color: #ff9790
+}
+.admin-review-delete-button:hover {
+    background: #301a20
+}
+.admin-review-related-links a {
+    border: 1px solid #563338;
+    color: #fff1db
+}
+.admin-review-related-links a:hover {
+    border-color: #cfa365;
+    background: #241219
+}
+.admin-review-related-links strong {
+    color: #fff1db
+}
+.admin-review-related-links small {
+    color: #decac2
+}
+.admin-review-info-list > div {
+    border-bottom: 1px solid #563338
+}
+.admin-review-verified-detail {
+    color: #f3c681 !important
+}
+}

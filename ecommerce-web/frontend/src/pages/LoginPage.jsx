@@ -392,51 +392,25 @@ function LoginPage() {
   };
 
   return (
-    <section className="auth-page">
-      <div className="auth-card">
-        <div className="auth-showcase">
-          <div>
-            <span className="auth-badge">
-              Premium shopping experience
-            </span>
-
-            <h1>
-              Welcome back to ShopSphere.
-            </h1>
-
-            <p>
-              Access your orders, saved
-              products, secure payments and
-              personalized recommendations.
-            </p>
-          </div>
-
-          <div className="auth-testimonial">
-            <div className="auth-stars">
-              ★★★★★
-            </div>
-
-            <p>
-              “A clean and reliable shopping
-              experience with fast delivery and
-              excellent customer support.”
-            </p>
-
-            <strong>
-              Verified Customer
-            </strong>
-          </div>
+    <section className="zp-entry zp-login">
+<div className="zp-split">
+      <aside className="zp-photo" aria-hidden="true">
+        <div><span>Pakistani fashion</span>
+          <p>Rooted in heritage.<br/><em>Styled by you.</em></p>
         </div>
+      </aside>
+
 
         <div className="auth-form-section">
-          <div className="auth-form-heading">
-            <span>
-              Welcome back
-            </span>
+        <div className="zp-top">
+          <a href="/" aria-label="Zarposh home"><img src="/zp-auth/logo.svg" alt="Zarposh" /></a>
+          <a href="/"><span aria-hidden="true">←</span> Back to shop</a>
+        </div>
 
-            <h2>
-              Sign in to your account
-            </h2>
+          <div className="auth-form-heading">
+            <span>Your Zarposh account</span>
+
+            <h2>Welcome back</h2>
 
             <p>
               Enter your credentials to
@@ -584,7 +558,7 @@ function LoginPage() {
 
           <div className="auth-divider">
             <span>
-              New to ShopSphere?
+              New to Zarposh?
             </span>
           </div>
 
@@ -604,3 +578,4 @@ function LoginPage() {
 
 
 export default LoginPage;
+import "./zp-entry.css";

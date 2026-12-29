@@ -355,96 +355,30 @@ function RegisterPage() {
   };
 
   return (
-    <section className="register-page">
-      <div className="container register-layout">
-        <aside className="register-showcase">
-          <div>
-            <Link
-              to="/"
-              className="register-brand"
-            >
-              <span>
-                <FiShoppingBag />
-              </span>
+    <section className="zp-entry zp-register">
+<div className="zp-split">
+      <aside className="zp-photo" aria-hidden="true">
+        <div><span>Pakistani fashion</span>
+          <p>Rooted in heritage.<br/><em>Styled by you.</em></p>
+        </div>
+      </aside>
 
-              ShopSphere
-            </Link>
-
-            <span className="auth-badge">
-              Premium customer account
-            </span>
-
-            <h1>
-              Create your account and start
-              shopping smarter.
-            </h1>
-
-            <p>
-              Save products, manage orders,
-              receive notifications and enjoy
-              a secure personalized shopping
-              experience.
-            </p>
-          </div>
-
-          <div className="register-benefits">
-            <div>
-              <span>
-                <FiShield />
-              </span>
-
-              <div>
-                <strong>Secure Account</strong>
-
-                <p>
-                  JWT authentication and protected
-                  customer information.
-                </p>
-              </div>
-            </div>
-
-            <div>
-              <span>
-                <FiCheck />
-              </span>
-
-              <div>
-                <strong>Fast Checkout</strong>
-
-                <p>
-                  Save your details for a smoother
-                  checkout experience.
-                </p>
-              </div>
-            </div>
-
-            <div>
-              <span>
-                <FiMail />
-              </span>
-
-              <div>
-                <strong>Order Updates</strong>
-
-                <p>
-                  Receive important payment,
-                  shipping and order notifications.
-                </p>
-              </div>
-            </div>
-          </div>
-        </aside>
 
         <div className="register-form-section">
-          <div className="register-heading">
-            <span>{signupStep === "otp" ? "Verify email" : "Create account"}</span>
+        <div className="zp-top">
+          <a href="/" aria-label="Zarposh home"><img src="/zp-auth/logo.svg" alt="Zarposh" /></a>
+          <a href="/"><span aria-hidden="true">←</span> Back to shop</a>
+        </div>
 
-            <h2>{signupStep === "otp" ? "Check your email" : "Join ShopSphere"}</h2>
+          <div className="register-heading">
+            <span>{signupStep === "otp" ? "Verify email" : "Join Zarposh"}</span>
+
+            <h2>{signupStep === "otp" ? "Check your email" : "Create your account"}</h2>
 
             <p>
               {signupStep === "otp"
                 ? `We sent a 6-digit verification code to ${pendingEmail}.`
-                : "Enter your information to create a customer account."}
+                : "Save your favourites, plan outfits and track your orders."}
             </p>
           </div>
 
@@ -839,3 +773,4 @@ function RegisterPage() {
 }
 
 export default RegisterPage;
+import "./zp-entry.css";

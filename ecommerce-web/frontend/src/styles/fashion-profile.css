@@ -688,3 +688,179 @@
     transition: none;
   }
 }
+
+/* Zarposh: screen-only overrides */
+@media screen {
+.fp-page {
+    color: #f3c681
+}
+.fp-breadcrumb {
+    color: #decac2
+}
+.fp-breadcrumb a {
+    color: #f3c681
+}
+.fp-hero {
+    background: #7a1925;
+    color: #fff1db
+}
+.fp-eyebrow,
+.fp-kicker,
+.fp-section-heading span {
+    color: #f3c681
+}
+.fp-hero .fp-eyebrow {
+    color: #f3c681
+}
+.fp-hero h1 {
+    color: #fff1db
+}
+.fp-hero h1 em {
+    color: #f3c681
+}
+.fp-hero p {
+    color: #fff1db
+}
+.fp-hero-image::after {
+    background: linear-gradient(
+    90deg, #7a1925 0%, transparent 45%
+  )
+}
+.fp-summary,
+.fp-section {
+    background: #241219
+}
+.fp-ring {
+    background: conic-gradient(
+    #7a1925 var(--progress),
+    #301a20 0deg
+  )
+}
+.fp-ring > div {
+    background: #241219
+}
+.fp-ring strong {
+    color: #f3c681
+}
+.fp-ring small {
+    color: #cbb5ac
+}
+.fp-summary h3 {
+    color: #f3c681
+}
+.fp-summary p,
+.fp-description {
+    color: #decac2
+}
+.fp-summary-row {
+    border-top: 1px solid #563338
+}
+.fp-summary-row span {
+    color: #cbb5ac
+}
+.fp-summary-row strong {
+    color: #f3c681
+}
+.fp-mini-colors span {
+    border: 2px solid #563338
+}
+.fp-save {
+    color: #fff1db;
+    background: #7a1925
+}
+.fp-save:hover {
+    background: #7a1925
+}
+.fp-advisor {
+    color: #fff1db;
+    background: #7a1925
+}
+.fp-advisor svg {
+    color: #f3c681
+}
+.fp-advisor span {
+    color: #fff1db
+}
+.fp-section-heading {
+    border-bottom: 1px solid #563338
+}
+.fp-section-icon {
+    background: #301a20;
+    color: #f3c681
+}
+.fp-section-heading h2 {
+    color: #f3c681
+}
+.fp-section h4 {
+    color: #f3c681
+}
+.fp-options button {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #f3c681
+}
+.fp-options button:hover {
+    border-color: #cfa365;
+    background: #301a20
+}
+.fp-options button.fp-selected {
+    background: #7a1925;
+    border-color: #cfa365;
+    color: #fff1db
+}
+.fp-input-grid label {
+    color: #f3c681
+}
+.fp-input {
+    border: 1px solid #563338;
+    background: #241219
+}
+.fp-input:focus-within {
+    border-color: #cfa365
+}
+.fp-input input {
+    color: #f3c681
+}
+.fp-input span {
+    color: #f3c681
+}
+.fp-color-grid button {
+    color: #f3c681
+}
+.fp-color-active small {
+    color: #f3c681
+}
+.fp-consent {
+    background: #301a20;
+    border: 1px solid #563338
+}
+.fp-consent input {
+    accent-color: #cfa365
+}
+.fp-consent p {
+    color: #f3c681
+}
+.fp-season {
+    background: #301a20
+}
+.fp-delete {
+    color: #ff9790
+}
+.fp-unsaved {
+    color: #f3c681
+}
+.fp-loading {
+    color: #f3c681
+}
+.fp-page button:focus-visible,
+.fp-page a:focus-visible {
+    outline: 3px solid #cfa365
+}
+@media (max-width: 650px) {
+    .fp-hero-image::after {
+        background: linear-gradient(
+      180deg, #7a1925, transparent 45%
+    )
+    }
+}
+}

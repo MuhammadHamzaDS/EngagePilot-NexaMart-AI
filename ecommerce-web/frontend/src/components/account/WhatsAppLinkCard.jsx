@@ -48,7 +48,7 @@ export default function WhatsAppLinkCard() {
   return (
     <section className="account-center-card" aria-label="WhatsApp AI account connection">
       <div className="account-card-heading"><div><span>EngagePilot AI</span><h2>Connect WhatsApp</h2></div></div>
-      <p>Connect your WhatsApp account securely to use your NexaMart cart, orders and support through the AI agent.</p>
+      <p>Connect your WhatsApp account securely to use your Zarposh cart, orders and support through the AI agent.</p>
       <p><strong>Status:</strong> {linked ? "Linked" : "Not linked"}</p>
       {error && <p className="store-message error" role="alert">{error}</p>}
       {!linked && <>
@@ -60,7 +60,7 @@ export default function WhatsAppLinkCard() {
           {loading ? "Generating..." : "Generate Secure Link Code"}
         </button>
         {code && <div style={{ marginTop: 12 }}>
-          <p>Send this to the NexaMart official WhatsApp number. Do not share this code with others.</p>
+          <p>Send this to the Zarposh official WhatsApp number. Do not share this code with others.</p>
           <code style={{ display: "block", overflowWrap: "anywhere", padding: 12, background: "#f3f4f6", color: "#1f2937" }}>LINK {code}</code>
           <p>Expires: {new Date(expiresAt).toLocaleString()}</p>
           <button type="button" onClick={() => navigator.clipboard?.writeText(`LINK ${code}`)}>Copy link command</button>

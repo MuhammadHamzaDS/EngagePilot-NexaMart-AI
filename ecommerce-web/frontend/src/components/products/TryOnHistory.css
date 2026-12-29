@@ -16,3 +16,30 @@
 .nth-row button{background:transparent;color:#942e27;padding:10px}
 .nth-save small{width:100%;text-align:center;color:#655e55}
 .nth-page [role=alert],.nth-save [role=alert]{color:#962e22}
+
+/* Zarposh: screen-only overrides */
+@media screen {
+.nth-page {
+    color: #fff1db
+}
+.nth-page header small,.nth-page time {
+    color: #f3c681
+}
+.nth-grid article {
+    background: #241219;
+    border: 1px solid #563338
+}
+.nth-frame {
+    background: #301a20
+}
+.nth-page button,.nth-save button {
+    background: #13090e;
+    color: #fff1db
+}
+.nth-row button {
+    color: #ff9790
+}
+.nth-save small {
+    color: #decac2
+}
+}

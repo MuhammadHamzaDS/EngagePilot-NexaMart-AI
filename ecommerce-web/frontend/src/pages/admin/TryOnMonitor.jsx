@@ -255,7 +255,7 @@ function MonitorPanel() {
           </Link>
 
           <span className="nm-eyebrow">
-            NEXAMART / AI OPERATIONS
+            ZARPOSH / AI OPERATIONS
           </span>
 
           <h1>AI Try-On Monitor</h1>

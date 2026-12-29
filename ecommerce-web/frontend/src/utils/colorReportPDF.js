@@ -409,7 +409,7 @@ export async function generateColorReport(result, categoryNames = {}) {
   }
 
   doc.setProperties({
-    title: "NexaMart Personal Color Report",
+    title: "Zarposh Personal Color Report",
     author: "NexaMart",
     subject: "Personalized Fashion Recommendations"
   });

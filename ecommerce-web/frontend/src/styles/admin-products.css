@@ -923,3 +923,249 @@
     min-height: 175px;
   }
 }
+/* Zarposh: screen-only overrides */
+@media screen {
+.admin-catalog-page__heading h1 {
+    color: #fff1db
+}
+.admin-catalog-page__heading p {
+    color: #decac2
+}
+.admin-catalog-eyebrow {
+    color: #f3c681
+}
+.admin-primary-button {
+    border: 1px solid #795052;
+    background: #13090e;
+    color: #fff1db
+}
+.admin-primary-button:hover:not(:disabled) {
+    background: #38101b
+}
+.admin-catalog-filters,
+.admin-category-search {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-catalog-search {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #decac2
+}
+.admin-catalog-search input {
+    color: #fff1db
+}
+.admin-catalog-filters select {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #fff1db
+}
+.admin-filter-button {
+    border: 1px solid #cfa365;
+    background: #edc483;
+    color: #fff1db;
+    color: #260d12
+}
+.admin-filter-reset {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #decac2
+}
+.admin-catalog-summary > div {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #f3c681
+}
+.admin-catalog-summary svg {
+    color: #f3c681
+}
+.admin-catalog-summary strong {
+    color: #fff1db
+}
+.admin-catalog-loading,
+.admin-catalog-empty {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #cbb5ac
+}
+.admin-catalog-empty > svg {
+    color: #f3c681
+}
+.admin-catalog-empty h3 {
+    color: #fff1db
+}
+.admin-catalog-table-wrap {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-catalog-table th,
+.admin-catalog-table td {
+    border-bottom: 1px solid #563338
+}
+.admin-catalog-table th {
+    background: #301a20;
+    color: #cbb5ac
+}
+.admin-catalog-table tbody tr:hover {
+    background: #241219
+}
+.admin-product-cell__image {
+    border: 1px solid #563338;
+    background: #301a20;
+    color: #f3c681
+}
+.admin-product-cell strong {
+    color: #fff1db
+}
+.admin-product-cell span {
+    color: #cbb5ac
+}
+.admin-price-cell strong {
+    color: #fff1db
+}
+.admin-price-cell span {
+    color: #cbb5ac
+}
+.admin-feature-toggle,
+.admin-row-action {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #decac2
+}
+.admin-feature-toggle--active {
+    border-color: #cfa365;
+    background: #edc483;
+    color: #f3c681;
+    color: #260d12
+}
+.admin-feature-toggle:hover:not(:disabled),
+.admin-row-action:hover:not(:disabled) {
+    border-color: #563338
+}
+.admin-form-card {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-form-card__heading {
+    border-bottom: 1px solid #563338
+}
+.admin-form-card__heading span {
+    color: #cbb5ac
+}
+.admin-form-card__heading h2 {
+    color: #fff1db
+}
+.admin-form-card__heading > svg {
+    color: #f3c681
+}
+.admin-field > span {
+    color: #decac2
+}
+.admin-field input,
+.admin-field select,
+.admin-field textarea {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #fff1db
+}
+.admin-field input:focus,
+.admin-field select:focus,
+.admin-field textarea:focus {
+    border-color: #cfa365;
+    background: #241219
+}
+.admin-switch-card {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-switch-card__control {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-switch-card input:checked + .admin-switch-card__control {
+    border-color: #cfa365;
+    background: #edc483;
+    color: #fff1db;
+    color: #260d12
+}
+.admin-switch-card strong {
+    color: #fff1db
+}
+.admin-switch-card small {
+    color: #cbb5ac
+}
+.admin-form-actions {
+    border-top: 1px solid #563338
+}
+.admin-back-link {
+    color: #f3c681
+}
+.admin-upload-dropzone {
+    border: 1px dashed #563338;
+    background: #241219;
+    color: #f3c681
+}
+.admin-upload-dropzone > svg {
+    color: #f3c681
+}
+.admin-upload-dropzone strong {
+    color: #fff1db
+}
+.admin-image-primary-check {
+    color: #decac2
+}
+.admin-image-card {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-image-card > img {
+    background: #301a20
+}
+.admin-image-card__content span {
+    color: #decac2
+}
+.admin-image-card__content strong {
+    color: #f3c681
+}
+.admin-image-card__actions {
+    border-top: 1px solid #563338
+}
+.admin-image-card__actions button {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #decac2
+}
+.admin-category-card {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-category-card__image {
+    background: #301a20;
+    color: #f3c681
+}
+.admin-category-card__slug {
+    color: #cbb5ac
+}
+.admin-category-card h3 {
+    color: #fff1db
+}
+.admin-category-card p {
+    color: #decac2
+}
+.admin-category-image-card {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-category-image-card__preview {
+    background: #301a20;
+    color: #f3c681
+}
+.admin-upload-button {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #fff1db
+}
+.admin-category-image-card small {
+    color: #cbb5ac
+}
+}

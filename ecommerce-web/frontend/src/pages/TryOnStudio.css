@@ -475,3 +475,138 @@
     left: 8px;
   }
 }
+
+/* Zarposh: screen-only overrides */
+@media screen {
+.nts {
+    color: #fff1db
+}
+.nts-hero {
+    background-color: #13090e;
+    color: #fff1db
+}
+.nts-eyebrow {
+    color: #f3c681
+}
+.nts-hero h1 {
+    color: #fff1db
+}
+.nts-hero h1 em {
+    color: #f3c681
+}
+.nts-hero p {
+    color: #fff1db
+}
+.nts-hero-actions a {
+    border: 1px solid #cfa365;
+    color: #fff1db
+}
+.nts-hero-actions a:first-child {
+    background: #edc483;
+    color: #fff1db;
+    color: #260d12
+}
+.nts-hero-actions a:hover {
+    background: #241219;
+    color: #fff1db
+}
+.nts-hero-decoration {
+    color: #f3c681
+}
+.nts-steps > div {
+    border: 1px solid #563338;
+    background: #241219
+}
+.nts-steps b {
+    color: #f3c681
+}
+.nts-steps h3 {
+    color: #fff1db
+}
+.nts-steps p {
+    color: #decac2
+}
+.nts-heading span {
+    color: #f3c681
+}
+.nts-heading h2 {
+    color: #fff1db
+}
+.nts-heading a {
+    color: #f3c681
+}
+.nts-tools {
+    border-bottom: 1px solid #563338
+}
+.nts-filters button {
+    background: #241219;
+    border: 1px solid #563338;
+    color: #decac2
+}
+.nts-filters button[aria-pressed="true"] {
+    background: #13090e;
+    color: #fff1db;
+    border-color: #795052
+}
+.nts-tools input {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #fff1db
+}
+.nts-result-count {
+    color: #cbb5ac
+}
+.nts-card {
+    background: #241219;
+    border: 1px solid #563338
+}
+.nts-product-image {
+    background: #301a20
+}
+.nts-product-image > span {
+    background: #13090ee0;
+    color: #f3c681
+}
+.nts-card-body small {
+    color: #f3c681
+}
+.nts-card-body h2 {
+    color: #fff1db
+}
+.nts-card-body strong {
+    color: #fff1db
+}
+.nts-try-button {
+    background: #13090e;
+    color: #fff1db
+}
+.nts-try-button:hover {
+    background: #edc483;
+    color: #260d12
+}
+.nts-card-body a {
+    color: #f3c681
+}
+.nts-privacy {
+    background: #301a20
+}
+.nts-privacy h3 {
+    color: #fff1db
+}
+.nts-privacy p {
+    color: #decac2
+}
+.nts-privacy small {
+    color: #f3c681
+}
+.nts-state {
+    color: #decac2
+}
+.nts-state button {
+    background: #13090e;
+    color: #fff1db
+}
+.nx-vto-upload:focus-within {
+    outline: 2px solid #cfa365
+}
+}

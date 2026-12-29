@@ -153,7 +153,7 @@ export default function TryOnStudio() {
         <div className="nts-hero-content">
 
           <span className="nts-eyebrow">
-            NEXAMART / AI FASHION STUDIO
+            ZARPOSH / AI FASHION STUDIO
           </span>
 
           <h1>

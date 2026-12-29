@@ -814,3 +814,248 @@
     padding: 17px;
   }
 }
+
+/* Zarposh: screen-only overrides */
+@media screen {
+.admin-shipping-page__heading h1,
+.admin-shipping-form-page__heading h1 {
+    color: #fff1db
+}
+.admin-shipping-page__heading p,
+.admin-shipping-form-page__heading p {
+    color: #decac2
+}
+.admin-shipping-eyebrow {
+    color: #f3c681
+}
+.admin-shipping-stat-card {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-shipping-stat-card > span {
+    background: #301a20;
+    color: #f3c681
+}
+.admin-shipping-stat-card small {
+    color: #cbb5ac
+}
+.admin-shipping-stat-card strong {
+    color: #fff1db
+}
+.admin-shipping-tabs {
+    border-bottom: 1px solid #563338
+}
+.admin-shipping-tab {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #decac2
+}
+.admin-shipping-tab--active {
+    border-color: #cfa365;
+    background: #edc483;
+    color: #fff1db;
+    color: #260d12
+}
+.admin-shipping-filters {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-shipping-search > svg {
+    color: #cbb5ac
+}
+.admin-shipping-filters input,
+.admin-shipping-filters select {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #fff1db
+}
+.admin-shipping-filters input:focus,
+.admin-shipping-filters select:focus {
+    border-color: #cfa365;
+    background: #241219
+}
+.admin-shipping-table-shell {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-shipping-table th,
+.admin-shipping-table td {
+    border-bottom: 1px solid #563338
+}
+.admin-shipping-table th {
+    background: #301a20;
+    color: #decac2
+}
+.admin-shipping-table tbody tr:hover {
+    background: #241219
+}
+.admin-shipping-table-primary strong {
+    color: #fff1db
+}
+.admin-shipping-table-primary span,
+.admin-shipping-table td > span {
+    color: #decac2
+}
+.admin-shipping-muted {
+    color: #cbb5ac !important
+}
+.admin-shipping-pill--positive {
+    background: #301a20;
+    color: #f3c681 !important
+}
+.admin-shipping-pill--neutral {
+    background: #301a20;
+    color: #decac2 !important
+}
+.admin-shipping-pill--default {
+    background: #301a20;
+    color: #f3c681 !important
+}
+.admin-shipping-action-button,
+.admin-shipping-icon-button {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #fff1db
+}
+.admin-shipping-action-button:hover,
+.admin-shipping-icon-button:hover {
+    border-color: #cfa365;
+    background: #edc483;
+    color: #260d12
+}
+.admin-shipping-state,
+.admin-shipping-empty {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #decac2
+}
+.admin-shipping-empty svg {
+    color: #f3c681
+}
+.admin-shipping-back-link {
+    color: #decac2
+}
+.admin-shipping-back-link:hover {
+    color: #fff1db
+}
+.admin-shipping-form-card,
+.admin-shipping-preview-card,
+.admin-shipping-manager-form,
+.admin-shipping-manager-list {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-shipping-form-card__heading span,
+.admin-shipping-preview-card__heading span,
+.admin-shipping-manager-form__heading span,
+.admin-shipping-manager-list__heading span {
+    color: #f3c681
+}
+.admin-shipping-form-card__heading h2,
+.admin-shipping-preview-card__heading h2,
+.admin-shipping-manager-form__heading h2,
+.admin-shipping-manager-list__heading h2 {
+    color: #fff1db
+}
+.admin-shipping-preview-card__heading > svg,
+.admin-shipping-manager-form__heading > svg {
+    color: #f3c681
+}
+.admin-shipping-form label,
+.admin-shipping-manager-form label {
+    color: #decac2
+}
+.admin-shipping-form label small,
+.admin-shipping-manager-form label small {
+    color: #cbb5ac
+}
+.admin-shipping-form input,
+.admin-shipping-form select,
+.admin-shipping-form textarea,
+.admin-shipping-manager-form input,
+.admin-shipping-manager-form select,
+.admin-shipping-manager-form textarea {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #fff1db
+}
+.admin-shipping-form input:focus,
+.admin-shipping-form select:focus,
+.admin-shipping-form textarea:focus,
+.admin-shipping-manager-form input:focus,
+.admin-shipping-manager-form select:focus,
+.admin-shipping-manager-form textarea:focus {
+    border-color: #cfa365;
+    background: #241219
+}
+.admin-shipping-switch {
+    background: #301a20
+}
+.admin-shipping-switch strong {
+    color: #fff1db
+}
+.admin-shipping-switch small {
+    color: #decac2
+}
+.admin-shipping-preview-location,
+.admin-shipping-preview-method {
+    background: #301a20
+}
+.admin-shipping-preview-location > span,
+.admin-shipping-preview-method > span {
+    background: #edc483;
+    color: #f3c681;
+    color: #260d12
+}
+.admin-shipping-preview-location small,
+.admin-shipping-preview-method small,
+.admin-shipping-preview-grid small {
+    color: #cbb5ac
+}
+.admin-shipping-preview-location strong,
+.admin-shipping-preview-method strong,
+.admin-shipping-preview-grid strong {
+    color: #fff1db
+}
+.admin-shipping-preview-location p,
+.admin-shipping-preview-method p {
+    color: #decac2
+}
+.admin-shipping-preview-grid > div {
+    border: 1px solid #563338
+}
+.admin-shipping-preview-grid svg {
+    color: #f3c681
+}
+.admin-shipping-preview-details > div {
+    border-bottom: 1px solid #563338
+}
+.admin-shipping-preview-details span {
+    color: #decac2
+}
+.admin-shipping-preview-details strong {
+    color: #fff1db
+}
+.admin-shipping-positive {
+    color: #f3c681 !important
+}
+.admin-shipping-negative {
+    color: #f3c681 !important
+}
+.admin-shipping-manager-list__heading > strong {
+    color: #fff1db
+}
+.admin-shipping-record {
+    border: 1px solid #563338
+}
+.admin-shipping-record__icon {
+    background: #301a20;
+    color: #f3c681
+}
+.admin-shipping-record strong {
+    color: #fff1db
+}
+.admin-shipping-record small {
+    color: #decac2
+}
+}

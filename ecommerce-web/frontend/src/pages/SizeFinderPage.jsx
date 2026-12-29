@@ -417,7 +417,7 @@ export default function SizeFinderPage() {
 
           <div className="nsf-hero-text">
 
-            <span>NEXAMART / PERSONAL FIT STUDIO</span>
+            <span>ZARPOSH / PERSONAL FIT STUDIO</span>
 
             <h1>
               Find your
@@ -441,7 +441,7 @@ export default function SizeFinderPage() {
           <div className="nsf-hero-img">
             <img
               src="/fashion/collections/men.png"
-              alt="NexaMart menswear collection"
+              alt="Zarposh menswear collection"
             />
           </div>
 

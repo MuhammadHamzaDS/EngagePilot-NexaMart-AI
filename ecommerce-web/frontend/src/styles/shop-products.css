@@ -156,3 +156,37 @@
     padding: 0 11px;
   }
 }
+
+/* Zarposh: screen-only overrides */
+@media screen {
+.product-title-link:hover h3 {
+    color: #f3c681
+}
+.wishlist-button--active {
+    background: #edc483;
+    color: #260d12
+}
+.catalog-filter-button {
+    color: #fff1db
+}
+.catalog-result-summary button {
+    background: #301a20;
+    color: #f3c681
+}
+.catalog-products-state,
+.catalog-empty-state {
+    background: #241219
+}
+.catalog-empty-state > svg {
+    color: #f3c681
+}
+.catalog-pagination button {
+    background: #241219;
+    color: #ffe2b2
+}
+.catalog-pagination button:hover:not(:disabled) {
+    border-color: #cfa365;
+    background: #edc483;
+    color: #260d12
+}
+}

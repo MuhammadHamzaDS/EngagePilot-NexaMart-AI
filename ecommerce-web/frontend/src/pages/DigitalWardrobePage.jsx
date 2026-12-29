@@ -370,7 +370,7 @@ export default function DigitalWardrobePage() {
     <main className="dw-page">
       <header className="dw-hero">
         <div>
-          <small>NEXAMART / PERSONAL COLLECTION</small>
+          <small>ZARPOSH / PERSONAL COLLECTION</small>
           <h1>My Wardrobe</h1>
           <p>Rediscover the clothes you already own.</p>
 

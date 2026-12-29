@@ -491,7 +491,7 @@ function Navbar() {
 
   const storeName =
     storeSettings?.store_name
-    || "NexaMart";
+    || "Zarposh";
 
   const userLabel =
     user?.first_name
@@ -508,13 +508,13 @@ function Navbar() {
     
     <header className="ec-navbar">
       <div className="nx-announcement">
-        NEXAMART &nbsp; | &nbsp; THE SIGNATURE COLLECTION
+        ZARPOSH &nbsp; | &nbsp; THE SIGNATURE COLLECTION
       </div>
       <div className="container ec-navbar__row">
         <Link
           to="/"
           className="ec-navbar__brand"
-          aria-label={`${storeName} home`}
+          aria-label={`${((brandText) => typeof brandText === "string" ? brandText.replace(/(?<![\w@./:-])nexa\s*mart(?![\w@/-]|\.\w)/gi, "Zarposh") : brandText)(storeName)} home`}
         >
           <img className="zp-royal" src="/zarposh.svg?v=royal" alt="ZARPOSH" width="1016" height="220" />
         </Link>

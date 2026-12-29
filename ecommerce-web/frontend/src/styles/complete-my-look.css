@@ -703,3 +703,134 @@
     animation: none;
   }
 }
+
+/* Zarposh: screen-only overrides */
+@media screen {
+.nlo-page {
+    background: #241219
+}
+.nlo-hero-content {
+    color: #fff1db
+}
+.nlo-brand {
+    color: #f3c681
+}
+.nlo-kicker {
+    color: #f3c681
+}
+.nlo-hero h1 {
+    color: #fff1db
+}
+.nlo-hero p {
+    color: #fff1db
+}
+.nlo-gold {
+    background: #edc483;
+    color: #f3c681;
+    color: #260d12
+}
+.nlo-button {
+    background: #7a1925;
+    color: #fff1db
+}
+.nlo-button:hover:not(:disabled) {
+    background: #7a1925
+}
+.nlo-tabs button,
+.nlo-occasions button,
+.nlo-reset {
+    background: #241219
+}
+.nlo-tabs button[aria-pressed="true"],
+.nlo-occasions button[aria-pressed="true"] {
+    color: #fff1db
+}
+.nlo-search {
+    background: #241219
+}
+.nlo-muted {
+    color: #decac2
+}
+.nlo-card,
+.nlo-piece {
+    border: 1px solid #563338;
+    background: #241219
+}
+.nlo-card[aria-pressed="true"] {
+    outline: 3px solid #cfa365
+}
+.nlo-photo {
+    background: #301a20
+}
+.nlo-placeholder {
+    background-image: linear-gradient(
+    145deg, #241219b0, #ffe2bf42
+  )
+}
+.nlo-placeholder svg {
+    color: #f3c681;
+    background: #241219bb
+}
+.nlo-placeholder small {
+    background: #241219dc;
+    color: #f3c681
+}
+.nlo-card-info small,
+.nlo-piece-body > small,
+.nlo-current small {
+    color: #f3c681
+}
+.nlo-selected {
+    color: #fff1db
+}
+.nlo-settings {
+    background: #241219
+}
+.nlo-fields input,
+.nlo-fields select,
+.nlo-current select {
+    background: #241219;
+    border: 1px solid #563338;
+    color: #f3c681
+}
+.nlo-budget input {
+    accent-color: #cfa365
+}
+.nlo-profile {
+    background: #301a20
+}
+.nlo-profile small {
+    color: #f3c681
+}
+.nlo-profile-link {
+    color: #f3c681
+}
+.nlo-weather {
+    background: #301a20
+}
+.nlo-result {
+    background: #7a1925;
+    color: #fff1db
+}
+.nlo-result-head span {
+    color: #f3c681
+}
+.nlo-result-head h2 {
+    color: #fff1db
+}
+.nlo-score {
+    border: 4px solid #cfa365
+}
+.nlo-score strong {
+    color: #f3c681
+}
+.nlo-piece-body > a {
+    color: #f3c681
+}
+.nlo-total {
+    border-top: 1px solid #56333833
+}
+.nlo-total small {
+    color: #f3c681
+}
+}

@@ -202,3 +202,38 @@
     transition: none !important;
   }
 }
+
+/* Zarposh: screen-only overrides */
+@media screen {
+.nx-fashion-categories {
+    background: #241219
+}
+.nx-fashion-categories .nx-fc-eyebrow {
+    color: #f3c681
+}
+.nx-fashion-categories .nx-fc-heading h2 {
+    color: #fff1db
+}
+.nx-fashion-categories .nx-fc-heading p {
+    color: #decac2
+}
+.nx-fashion-categories .nx-fc-card {
+    background: #44202b
+}
+.nx-fashion-categories .nx-fc-content {
+    color: #fff1db
+}
+.nx-fashion-categories .nx-fc-content > span {
+    color: #f3c681
+}
+.nx-fashion-categories .nx-fc-content h3 {
+    color: #fff1db
+}
+.nx-fashion-categories .nx-fc-action {
+    color: #fff1db;
+    border-bottom: 1px solid #563338a6
+}
+.nx-fashion-categories .nx-fc-card:focus-visible {
+    outline: 3px solid #cfa365
+}
+}

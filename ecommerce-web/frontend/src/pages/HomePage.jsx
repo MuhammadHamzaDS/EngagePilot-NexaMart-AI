@@ -310,7 +310,7 @@ function HomePage() {
 
         title:
           `Discover products from ${
-            storeSettings.store_name
+            ((brandText) => typeof brandText === "string" ? brandText.replace(/(?<![\w@./:-])nexa\s*mart(?![\w@/-]|\.\w)/gi, "Zarposh") : brandText)(storeSettings.store_name)
           }.`,
 
         subtitle:
@@ -400,19 +400,7 @@ function HomePage() {
   return (
     <>
 
-      <section className="nx-hero">
-        <img src="/fashion/banners/hero.png"
-             alt="NexaMart signature eastern wear collection" />
-        <div className="nx-hero-overlay">
-          <span>THE SIGNATURE EDIT</span>
-          <h1>Tradition.<br/>Reimagined.</h1>
-          <p>Timeless elegance for every occasion.</p>
-          <Link to="/products?gender=WOMEN"
-                className="nx-shop-button">
-            SHOP THE COLLECTION
-          </Link>
-        </div>
-      </section>
+      <ZpRoyalHero />
 
       <section className="nx-collection-section">
         <div className="nx-section-heading">
@@ -680,3 +668,6 @@ function HomePage() {
 
 
 export default HomePage;
+import "./zp-collection.css";
+
+import ZpRoyalHero from "../zarposhRoyal/Royal";

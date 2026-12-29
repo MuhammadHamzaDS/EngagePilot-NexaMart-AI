@@ -443,3 +443,55 @@
     font-size: 2.4rem;
   }
 }
+/* Zarposh: screen-only overrides */
+@media screen {
+.banner-hero {
+    background: #13090e
+}
+.banner-hero__eyebrow {
+    border: 1px solid
+    #cfa36552;
+    background: #cd563324
+}
+.banner-hero__button {
+    color: #fff1db;
+    color: #260d12
+}
+.banner-hero__button:hover {
+    background: #edc483;
+    color: #260d12
+}
+.banner-hero__controls button {
+    border: 1px solid
+    #56333838;
+    background: #ffe2bf1f;
+    color: #fff1db
+}
+.banner-hero__controls button:hover {
+    color: #fff1db;
+    color: #260d12
+}
+.banner-hero__pagination button {
+    background: #ffe2bf6b
+}
+.banner-hero__pagination button.active {
+    color: #260d12
+}
+.promotion-banner-section {
+    background: #241219
+}
+.promotion-banner__heading h2 {
+    color: #ffe2b2
+}
+.promotion-banner__content > span {
+    background: #cd56332e
+}
+.promotion-banner__action {
+    color: #fff1db;
+    color: #260d12
+}
+.promotion-banner__action:hover {
+    background: #edc483;
+    color: #260d12
+}
+}

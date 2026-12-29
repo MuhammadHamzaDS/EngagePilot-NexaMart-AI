@@ -441,3 +441,141 @@
     font-size: 2.15rem;
   }
 }
+
+/* Zarposh: screen-only overrides */
+@media screen {
+.admin-store-settings-page__heading h1 {
+    color: #fff1db
+}
+.admin-store-settings-page__heading p {
+    color: #decac2
+}
+.admin-store-settings-eyebrow,
+.admin-store-settings-card__heading span,
+.admin-store-settings-preview__heading span {
+    color: #f3c681
+}
+.admin-store-settings-meta {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #decac2
+}
+.admin-store-settings-meta strong {
+    color: #fff1db
+}
+.admin-store-settings-tabs {
+    border-bottom: 1px solid #563338
+}
+.admin-store-settings-tab {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #decac2
+}
+.admin-store-settings-tab--active {
+    border-color: #cfa365;
+    background: #edc483;
+    color: #fff1db;
+    color: #260d12
+}
+.admin-store-settings-card,
+.admin-store-settings-preview {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-store-settings-card__heading h2,
+.admin-store-settings-preview__heading h2 {
+    color: #fff1db
+}
+.admin-store-settings-card__heading p {
+    color: #f3c681
+}
+.admin-store-settings-card__heading > svg,
+.admin-store-settings-preview__heading > svg {
+    color: #f3c681
+}
+.admin-store-settings-card label {
+    color: #decac2
+}
+.admin-store-settings-card input,
+.admin-store-settings-card textarea {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #fff1db
+}
+.admin-store-settings-card input:focus,
+.admin-store-settings-card textarea:focus {
+    border-color: #cfa365;
+    background: #241219
+}
+.admin-store-settings-card__subheading {
+    color: #fff1db
+}
+.admin-store-settings-card__subheading svg {
+    color: #f3c681
+}
+.admin-store-settings-upload {
+    border: 1px dashed #563338;
+    background: #241219
+}
+.admin-store-settings-upload small {
+    color: #f3c681
+}
+.admin-store-settings-upload__button,
+.admin-store-settings-remove-button {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-store-settings-upload__button:hover {
+    border-color: #cfa365;
+    background: #edc483;
+    color: #260d12
+}
+.admin-store-settings-remove-button {
+    color: #ff9790
+}
+.admin-store-settings-switch {
+    background: #301a20
+}
+.admin-store-settings-switch small {
+    color: #decac2
+}
+.admin-store-settings-preview__brand {
+    background: linear-gradient(135deg, #13090e, #38101b)
+}
+.admin-store-settings-preview__logo {
+    background: #241219
+}
+.admin-store-settings-preview__brand strong {
+    color: #fff1db
+}
+.admin-store-settings-preview__brand span {
+    color: #cbb5ac
+}
+.admin-store-settings-preview__description {
+    color: #decac2
+}
+.admin-store-settings-preview__details > div {
+    color: #decac2
+}
+.admin-store-settings-preview__details svg {
+    color: #f3c681
+}
+.admin-store-settings-preview__commerce article {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-store-settings-preview__commerce small {
+    color: #f3c681
+}
+.admin-store-settings-preview__commerce strong {
+    color: #fff1db
+}
+.admin-store-settings-preview__active {
+    color: #f3c681 !important
+}
+.admin-store-settings-state {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #decac2
+}
+}

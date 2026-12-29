@@ -368,3 +368,75 @@
 @media(max-width:360px) {
   .dw-grid {grid-template-columns:1fr}
 }
+
+/* Zarposh: screen-only overrides */
+@media screen {
+.dw-page {
+    color: #f3c681
+}
+.dw-page button {
+    background: #241219
+}
+.dw-page button:hover:not(:disabled) {
+    background: #301a20
+}
+.dw-page .dw-hero {
+    color: #fff1db
+}
+.dw-hero h1 {
+    color: #fff1db
+}
+.dw-hero p {
+    color: #fff1db
+}
+.dw-stats small,.dw-info small {
+    color: #f3c681
+}
+.dw-page input,.dw-page select,.dw-page textarea {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #f3c681
+}
+.dw-page :focus-visible {
+    outline: 2px solid #cfa365
+}
+.dw-page .dw-active,.dw-page .dw-save {
+    color: #fff1db
+}
+.dw-page .dw-active:hover:not(:disabled),
+.dw-page .dw-save:hover:not(:disabled) {
+    background: #7a1925
+}
+.dw-card {
+    background: #241219
+}
+.dw-photo {
+    background: #301a20
+}
+.dw-placeholder,.dw-empty,.dw-upload {
+    color: #f3c681
+}
+.dw-info p {
+    color: #f3c681
+}
+.dw-info i {
+    border: 1px solid #79505222
+}
+.dw-actions button:last-child {
+    color: #ff9790
+}
+.dw-empty {
+    border: 1px dashed #563338
+}
+.dw-modal {
+    background: #241219
+}
+.dw-modal .dw-upload {
+    border: 1px dashed #563338;
+    background: #301a20
+}
+.dw-notice {
+    color: #f3c681;
+    background: #301a20
+}
+}

@@ -31,7 +31,7 @@ function Footer() {
 
   const storeName =
     storeSettings?.store_name
-    || "NexaMart";
+    || "Zarposh";
 
   const fullAddress =
     formatStoreAddress(
@@ -87,7 +87,7 @@ function Footer() {
 
           <p>
             {storeSettings?.description
-              || storeSettings?.tagline
+              || ((brandText) => typeof brandText === "string" ? brandText.replace(/(?<![\w@./:-])nexa\s*mart(?![\w@/-]|\.\w)/gi, "Zarposh") : brandText)(storeSettings?.tagline)
               || (
                 "Premium products, secure "
                 + "checkout and reliable delivery."

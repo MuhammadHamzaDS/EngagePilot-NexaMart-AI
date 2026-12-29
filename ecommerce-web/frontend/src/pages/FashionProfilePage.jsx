@@ -422,7 +422,7 @@ export default function FashionProfilePage() {
 
           <div className="fp-hero-content">
             <span className="fp-eyebrow">
-              NEXAMART / THE PERSONAL EDIT
+              ZARPOSH / THE PERSONAL EDIT
             </span>
 
             <h1>
@@ -444,7 +444,7 @@ export default function FashionProfilePage() {
           <div className="fp-hero-image">
             <img
               src="/fashion/collections/women.png"
-              alt="NexaMart fashion editorial"
+              alt="Zarposh fashion editorial"
             />
           </div>
 
@@ -744,7 +744,7 @@ export default function FashionProfilePage() {
                   <div>
                     <strong>Personalized recommendations</strong>
                     <p>
-                      Allow NexaMart to use your saved preferences
+                      Allow Zarposh to use your saved preferences
                       for personalized shopping suggestions.
                     </p>
                   </div>

@@ -640,3 +640,149 @@
   }
 }
 
+
+/* Zarposh: screen-only overrides */
+@media screen {
+.nfs-page a:focus-visible {
+    outline: 3px solid #cfa365
+}
+.nfs-hero {
+    background: #7a1925
+}
+.nfs-brand {
+    color: #f3c681
+}
+.nfs-brand span {
+    background: #edc483;
+    color: #260d12
+}
+.nfs-hero h1 {
+    color: #fff1db
+}
+.nfs-hero h1 em {
+    color: #f3c681
+}
+.nfs-hero-content p {
+    color: #fff1db
+}
+.nfs-page .nfs-primary {
+    background: #edc483;
+    color: #f3c681;
+    color: #260d12
+}
+.nfs-page .nfs-primary:hover {
+    background: #edc483;
+    color: #260d12
+}
+.nfs-page .nfs-secondary {
+    color: #fff1db;
+    border-bottom: 1px solid #563338
+}
+.nfs-hero-photo::after {
+    background: linear-gradient(
+      0deg,
+      #7a1925a6,
+      transparent 42%
+    )
+}
+.nfs-photo-caption {
+    color: #fff1db
+}
+.nfs-kicker {
+    color: #f3c681
+}
+.nfs-feature h2 em,
+.nfs-section-heading h2 em {
+    color: #f3c681
+}
+.nfs-feature-content small {
+    color: #f3c681
+}
+.nfs-page .nfs-dark-button {
+    color: #fff1db
+}
+.nfs-page .nfs-dark-button:hover {
+    background: #7a1925
+}
+.nfs-tools {
+    background: #301a20
+}
+.nfs-card {
+    background: #241219;
+    border: 1px solid #563338
+}
+.nfs-icon {
+    background: #301a20;
+    color: #f3c681
+}
+.nfs-tool-label {
+    color: #f3c681
+}
+.nfs-live {
+    border-color: #cfa365
+}
+.nfs-bottom {
+    background: #7a1925
+}
+.nfs-bottom span {
+    color: #f3c681
+}
+.nfs-bottom h2 {
+    color: #fff1db
+}
+.nfs-navigation-trigger {
+    color: #f3c681
+}
+.nfs-navigation-trigger:hover {
+    color: #f3c681
+}
+.nfs-navigation-trigger svg:first-child {
+    color: #f3c681
+}
+.nfs-navigation-panel {
+    background: #241219;
+    border: 1px solid #563338
+}
+.nfs-navigation-header {
+    background: #7a1925
+}
+.nfs-navigation-header span {
+    color: #f3c681
+}
+.nfs-navigation-header strong {
+    color: #fff1db
+}
+.nfs-navigation-header p {
+    color: #fff1db
+}
+.ec-navbar__nav .nfs-navigation-body a {
+    color: #f3c681
+}
+.ec-navbar__nav .nfs-navigation-body a:hover {
+    background: #301a20
+}
+.nfs-navigation-body a svg {
+    color: #f3c681
+}
+.nfs-navigation-body a strong {
+    color: #f3c681
+}
+.nfs-navigation-body a small {
+    color: #f3c681
+}
+.nfs-upcoming {
+    color: #f3c681
+}
+.nfs-upcoming small {
+    background: #301a20;
+    color: #f3c681
+}
+.ec-navbar__nav .nfs-navigation-footer {
+    border-top: 1px solid #563338;
+    color: #f3c681;
+    background: #301a20
+}
+.ec-navbar__nav .nfs-navigation-footer:hover {
+    background: #44202b
+}
+}

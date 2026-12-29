@@ -420,7 +420,7 @@ export default function WardrobeShopping({
 
         <span>
           <FiShoppingBag />
-          NEXAMART / SMART SHOPPING
+          ZARPOSH / SMART SHOPPING
         </span>
 
         <h2>Complete your wardrobe</h2>

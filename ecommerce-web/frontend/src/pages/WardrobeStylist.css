@@ -458,3 +458,126 @@
 @media(prefers-reduced-motion:reduce) {
   .ws-spin {animation:none}
 }
+
+/* Zarposh: screen-only overrides */
+@media screen {
+.ws-studio {
+    background: #301a20;
+    border: 1px solid #563338;
+    color: #f3c681
+}
+.ws-eyebrow {
+    color: #f3c681
+}
+.ws-intro h2 {
+    color: #f3c681
+}
+.ws-intro p {
+    color: #f3c681
+}
+.ws-form {
+    background: #241219;
+    border: 1px solid #563338
+}
+.ws-options {
+    border-bottom: 1px solid #563338
+}
+.dw-page .ws-options input[type="checkbox"] {
+    accent-color: #cfa365
+}
+.ws-form-footer>span {
+    color: #f3c681
+}
+.dw-page .ws-generate {
+    background: #7a1925;
+    color: #fff1db
+}
+.dw-page .ws-generate:hover:not(:disabled) {
+    background: #7a1925
+}
+.ws-weather {
+    background: #7a1925;
+    color: #fff1db
+}
+.ws-weather-icon {
+    color: #f3c681
+}
+.ws-weather p {
+    color: #fff1db
+}
+.ws-weather-details a {
+    color: #f3c681
+}
+.ws-result-heading small {
+    color: #f3c681
+}
+.ws-result-heading h3,.ws-empty h3 {
+    color: #f3c681
+}
+.ws-result-heading>span {
+    color: #f3c681
+}
+.dw-page .ws-look-tabs .ws-selected,
+.dw-page .ws-look-tabs .ws-selected:hover {
+    background: #7a1925;
+    color: #fff1db
+}
+.ws-look {
+    background: #241219;
+    border: 1px solid #563338
+}
+.ws-score,.ws-primary-score {
+    background: #301a20
+}
+.ws-primary-score {
+    background: #7a1925;
+    color: #fff1db
+}
+.ws-primary-score small {
+    color: #f3c681
+}
+.ws-item {
+    border: 1px solid #563338;
+    background: #241219
+}
+.ws-item-info small {
+    color: #f3c681
+}
+.ws-item-info h4 {
+    color: #f3c681
+}
+.ws-item-info p {
+    color: #f3c681
+}
+.ws-item-info i {
+    border: 1px solid #79505222
+}
+.ws-extras h4,.ws-reasons h4 {
+    color: #f3c681
+}
+.ws-extra {
+    border: 1px solid #563338
+}
+.ws-extra small {
+    color: #f3c681
+}
+.ws-reasons {
+    background: #301a20
+}
+.ws-reasons p {
+    color: #f3c681
+}
+.ws-empty {
+    background: #241219
+}
+.ws-empty>svg {
+    color: #f3c681
+}
+.ws-empty p {
+    color: #f3c681
+}
+.ws-tags span {
+    background: #301a20;
+    color: #f3c681
+}
+}

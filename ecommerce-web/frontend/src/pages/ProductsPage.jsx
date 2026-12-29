@@ -541,7 +541,7 @@ function ProductsPage() {
       <div className="products-page-header">
         <div className="container">
           <span className="section-label">
-            NEXAMART FASHION
+            ZARPOSH FASHION
           </span>
 
           <h1>

@@ -17,7 +17,7 @@ function MainLayout() {
     <div className="ec-app-shell">
       <ScrollToTop />
 
-      <Navbar />
+      <ZpRoyalNav><Navbar /></ZpRoyalNav>
 
       <MaintenanceNotice />
 
@@ -34,3 +34,4 @@ function MainLayout() {
 
 
 export default MainLayout;
+import {RoyalNav as ZpRoyalNav} from "../../zarposhRoyal/Royal";

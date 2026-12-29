@@ -542,3 +542,163 @@
     padding: 17px;
   }
 }
+
+/* Zarposh: screen-only overrides */
+@media screen {
+.admin-coupons-page__heading h1,
+.admin-coupon-form-page__heading h1 {
+    color: #fff1db
+}
+.admin-coupons-page__heading p,
+.admin-coupon-form-page__heading p {
+    color: #decac2
+}
+.admin-coupons-eyebrow {
+    color: #f3c681
+}
+.admin-coupon-stat-card {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-coupon-stat-card > span {
+    background: #301a20;
+    color: #f3c681
+}
+.admin-coupon-stat-card small {
+    color: #cbb5ac
+}
+.admin-coupon-stat-card strong {
+    color: #fff1db
+}
+.admin-coupon-filters {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-coupon-search > svg {
+    color: #cbb5ac
+}
+.admin-coupon-filters input,
+.admin-coupon-filters select {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #fff1db
+}
+.admin-coupon-filters input:focus,
+.admin-coupon-filters select:focus {
+    border-color: #cfa365;
+    background: #241219
+}
+.admin-coupon-table-shell {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-coupon-table th,
+.admin-coupon-table td {
+    border-bottom: 1px solid #563338
+}
+.admin-coupon-table th {
+    background: #301a20;
+    color: #decac2
+}
+.admin-coupon-table tbody tr:hover {
+    background: #241219
+}
+.admin-coupon-identity strong,
+.admin-coupon-discount strong,
+.admin-coupon-usage strong {
+    color: #fff1db
+}
+.admin-coupon-identity span,
+.admin-coupon-discount span,
+.admin-coupon-discount small,
+.admin-coupon-usage span,
+.admin-coupon-schedule span {
+    color: #decac2
+}
+.admin-coupon-validity--valid,
+.admin-coupon-active--yes {
+    background: #301a20;
+    color: #f3c681
+}
+.admin-coupon-validity--invalid {
+    background: #edc483;
+    color: #f3c681;
+    color: #260d12
+}
+.admin-coupon-active--no {
+    background: #301a20;
+    color: #decac2
+}
+.admin-coupon-action-button {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #fff1db
+}
+.admin-coupon-action-button:hover {
+    border-color: #cfa365;
+    background: #edc483;
+    color: #260d12
+}
+.admin-coupons-state,
+.admin-coupons-empty {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #decac2
+}
+.admin-coupons-empty svg {
+    color: #f3c681
+}
+.admin-coupon-back-link {
+    color: #decac2
+}
+.admin-coupon-back-link:hover {
+    color: #fff1db
+}
+.admin-coupon-form-card {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-coupon-form-card__heading span {
+    color: #f3c681
+}
+.admin-coupon-form-card__heading h2 {
+    color: #fff1db
+}
+.admin-coupon-form-card__heading svg {
+    color: #f3c681
+}
+.admin-coupon-form label {
+    color: #decac2
+}
+.admin-coupon-form input,
+.admin-coupon-form select,
+.admin-coupon-form textarea {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #fff1db
+}
+.admin-coupon-form input:focus,
+.admin-coupon-form select:focus,
+.admin-coupon-form textarea:focus {
+    border-color: #cfa365;
+    background: #241219
+}
+.admin-coupon-preview {
+    background: #301a20
+}
+.admin-coupon-preview small {
+    color: #f3c681
+}
+.admin-coupon-preview strong {
+    color: #f3c681
+}
+.admin-coupon-switch {
+    background: #301a20
+}
+.admin-coupon-switch strong {
+    color: #fff1db
+}
+.admin-coupon-switch small {
+    color: #decac2
+}
+}

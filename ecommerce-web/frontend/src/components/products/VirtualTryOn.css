@@ -600,3 +600,143 @@
     font-size: 11px;
   }
 }
+
+/* Zarposh: screen-only overrides */
+@media screen {
+.nx-vto-launch {
+    background: #301a20;
+    color: #fff1db;
+    border: 1px solid #cfa365
+}
+.nx-vto-modal {
+    background: #241219;
+    color: #fff1db
+}
+.nx-vto-close {
+    background: #301a20
+}
+.nx-vto-label {
+    color: #f3c681
+}
+.nx-vto-upload, .nx-vto-image {
+    background: #301a20;
+    border: 1px dashed #cfa365
+}
+.nx-vto-tip {
+    color: #decac2
+}
+.nx-vto-generate {
+    background: #13090e;
+    color: #fff1db
+}
+.nx-vto-spinner {
+    border: 3px solid #563338;
+    border-top-color: #cfa365
+}
+.nx-vto-actions a,
+.nx-vto-actions button {
+    background: #13090e;
+    color: #fff1db
+}
+.nx-compare {
+    color: #fff1db
+}
+.nx-compare-header > span {
+    color: #f3c681
+}
+.nx-compare-header h3 {
+    color: #fff1db
+}
+.nx-compare-header p {
+    color: #decac2
+}
+.nx-compare-stage {
+    background: #301a20;
+    border: 1px solid #563338
+}
+.nx-compare-stage img.nx-compare-photo {
+    background: #301a20
+}
+.nx-compare-before {
+    background: #301a20
+}
+.nx-compare-tag {
+    background: #13090ecc;
+    color: #fff1db
+}
+.nx-compare-right {
+    background: #edc483;
+    color: #fff1db;
+    color: #260d12
+}
+.nx-compare-divider {
+    background: #241219
+}
+.nx-compare-handle {
+    background: #13090e;
+    border: 2px solid #cfa365;
+    color: #f3c681
+}
+.nx-compare-stage:focus-within {
+    outline: 3px solid #cfa365
+}
+.nx-compare-controls {
+    background: #301a20
+}
+.nx-compare-controls button {
+    color: #decac2
+}
+.nx-compare-controls button:hover {
+    background: #44202b
+}
+.nx-compare-controls button[aria-pressed="true"] {
+    background: #13090e;
+    color: #f3c681
+}
+.nx-compare-caption {
+    color: #cbb5ac
+}
+.nx-quota {
+    border: 1px solid #cfa365;
+    background: linear-gradient(
+      120deg,
+      #301a20 0%,
+      #301a20 100%
+    );
+    color: #fff1db
+}
+.nx-quota-label {
+    color: #f3c681
+}
+.nx-quota .nx-quota-top h4 {
+    color: #fff1db
+}
+.nx-quota-count {
+    background: #13090e;
+    color: #f3c681
+}
+.nx-quota-empty {
+    background: #44202b;
+    color: #ff9790
+}
+.nx-quota-bottom {
+    color: #f3c681
+}
+.nx-quota-bottom span:first-child {
+    color: #fff1db
+}
+.nx-quota small {
+    color: #f3c681
+}
+.nx-quota p {
+    color: #f3c681
+}
+.nx-quota .nx-quota-refresh {
+    color: #f3c681;
+    border: 1px solid #cfa365
+}
+.nx-quota .nx-quota-refresh:hover {
+    background: #edc483;
+    color: #260d12
+}
+}

@@ -60,3 +60,7 @@ createRoot(
 );
 
 import "./zarposh-royal.css";
+
+import "./zarposhRoyal/House.css";
+
+import "./zarposhArch/Arch.js";

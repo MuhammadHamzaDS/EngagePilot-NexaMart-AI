@@ -858,3 +858,218 @@
     font-size: 2.15rem;
   }
 }
+/* Zarposh: screen-only overrides */
+@media screen {
+.admin-tickets-page__heading h1,
+.admin-ticket-detail-page__heading h1 {
+    color: #fff1db
+}
+.admin-tickets-page__heading p,
+.admin-ticket-detail-page__heading p {
+    color: #decac2
+}
+.admin-tickets-eyebrow {
+    color: #f3c681
+}
+.admin-ticket-stat-card {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-ticket-stat-card > span {
+    background: #301a20;
+    color: #f3c681
+}
+.admin-ticket-stat-card small {
+    color: #cbb5ac
+}
+.admin-ticket-stat-card strong {
+    color: #fff1db
+}
+.admin-ticket-filters {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-ticket-search > svg {
+    color: #cbb5ac
+}
+.admin-ticket-checkbox-filter {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #decac2
+}
+.admin-ticket-date-filter span {
+    color: #decac2
+}
+.admin-tickets-table-shell {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-tickets-table th,
+.admin-tickets-table td {
+    border-bottom: 1px solid #563338
+}
+.admin-tickets-table th {
+    background: #301a20;
+    color: #decac2
+}
+.admin-tickets-table tbody tr:hover {
+    background: #241219
+}
+.admin-ticket-reference strong,
+.admin-ticket-customer strong {
+    color: #fff1db
+}
+.admin-ticket-reference span,
+.admin-ticket-customer span,
+.admin-ticket-category,
+.admin-ticket-agent,
+.admin-ticket-date {
+    color: #decac2
+}
+.admin-ticket-priority--low {
+    background: #301a20;
+    color: #decac2
+}
+.admin-ticket-priority--medium {
+    background: #301a20
+}
+.admin-ticket-priority--high {
+    background: #edc483;
+    color: #f3c681;
+    color: #260d12
+}
+.admin-ticket-priority--urgent {
+    background: #301a20;
+    color: #ff9790
+}
+.admin-ticket-open-button {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #fff1db
+}
+.admin-ticket-open-button:hover {
+    border-color: #cfa365;
+    background: #edc483;
+    color: #260d12
+}
+.admin-tickets-state,
+.admin-tickets-empty {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #decac2
+}
+.admin-tickets-empty svg {
+    color: #f3c681
+}
+.admin-ticket-back-link {
+    color: #decac2
+}
+.admin-ticket-back-link:hover {
+    color: #fff1db
+}
+.admin-ticket-detail-summary > div {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-ticket-detail-summary small {
+    color: #cbb5ac
+}
+.admin-ticket-detail-summary strong {
+    color: #fff1db
+}
+.admin-ticket-card {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-ticket-card__heading span {
+    color: #f3c681
+}
+.admin-ticket-card__heading h2 {
+    color: #fff1db
+}
+.admin-ticket-card__heading > svg {
+    color: #f3c681
+}
+.admin-ticket-assignment {
+    background: #301a20
+}
+.admin-ticket-assignment small,
+.admin-ticket-info-list small {
+    color: #cbb5ac
+}
+.admin-ticket-assignment strong,
+.admin-ticket-info-list strong {
+    color: #fff1db
+}
+.admin-ticket-assignment span {
+    color: #decac2
+}
+.admin-ticket-terminal {
+    border: 1px solid #563338;
+    background: #301a20
+}
+.admin-ticket-message {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-ticket-message--staff {
+    border-left: 4px solid #cfa365
+}
+.admin-ticket-message--current {
+    background: #241219
+}
+.admin-ticket-message--internal {
+    border-color: #cfa365;
+    background: #241219
+}
+.admin-ticket-message__header strong {
+    color: #fff1db
+}
+.admin-ticket-message__header span,
+.admin-ticket-message__header time {
+    color: #cbb5ac
+}
+.admin-ticket-message p {
+    color: #decac2
+}
+.admin-ticket-internal-label {
+    color: #f3c681 !important
+}
+.admin-ticket-attachment {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #f3c681
+}
+.admin-ticket-attachment:hover {
+    border-color: #cfa365;
+    color: #fff1db
+}
+.admin-ticket-reply-form label small {
+    color: #cbb5ac
+}
+.admin-ticket-file-picker {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-ticket-selected-files > div {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #decac2
+}
+.admin-ticket-selected-files button {
+    background: #241219;
+    color: #ff9790
+}
+.admin-ticket-info-list > div {
+    border-bottom: 1px solid #563338
+}
+.admin-ticket-context-links a {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #f3c681
+}
+.admin-ticket-context-links a:hover {
+    border-color: #cfa365;
+    color: #fff1db
+}
+}

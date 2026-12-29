@@ -111,7 +111,7 @@ export default function ProductComparisonPage() {
 
         <header className="ncmp-hero">
 
-          <span>NEXAMART / SMART COMPARISON</span>
+          <span>ZARPOSH / SMART COMPARISON</span>
 
           <h1>
             Choose with <em>confidence.</em>

@@ -435,3 +435,107 @@
     grid-column: auto;
   }
 }
+/* Zarposh: screen-only overrides */
+@media screen {
+.admin-shipments-page__heading h1,
+.admin-shipment-detail-page__heading h1 {
+    color: #fff1db
+}
+.admin-shipments-page__heading p,
+.admin-shipment-detail-page__heading p {
+    color: #decac2
+}
+.admin-shipments-eyebrow {
+    color: #f3c681
+}
+.admin-shipment-stat-card,
+.admin-shipment-detail-summary > div,
+.admin-shipment-card {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-shipment-stat-card > span {
+    background: #301a20;
+    color: #f3c681
+}
+.admin-shipment-stat-card strong,
+.admin-shipment-detail-summary strong {
+    color: #fff1db
+}
+.admin-shipment-card__heading span {
+    color: #f3c681
+}
+.admin-shipment-card__heading h2 {
+    color: #fff1db
+}
+.admin-shipment-create-form label,
+.admin-shipment-update-form label {
+    color: #decac2
+}
+.admin-shipment-create-form input,
+.admin-shipment-create-form select,
+.admin-shipment-create-form textarea,
+.admin-shipment-update-form input,
+.admin-shipment-update-form select,
+.admin-shipment-update-form textarea,
+.admin-shipment-filters input,
+.admin-shipment-filters select {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #fff1db
+}
+.admin-shipment-info {
+    border: 1px solid #563338;
+    background: #301a20
+}
+.admin-shipment-terminal {
+    border: 1px solid #563338;
+    background: #301a20;
+    color: #decac2
+}
+.admin-shipment-filters {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-shipment-date-filter span {
+    color: #decac2
+}
+.admin-shipments-table-shell {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-shipments-table th,
+.admin-shipments-table td {
+    border-bottom: 1px solid #563338
+}
+.admin-shipments-table th {
+    background: #301a20;
+    color: #decac2
+}
+.admin-shipment-customer span {
+    color: #decac2
+}
+.admin-shipment-open-button {
+    border: 1px solid #563338;
+    color: #fff1db
+}
+.admin-shipments-state,
+.admin-shipments-empty {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #decac2
+}
+.admin-shipment-timeline__event:not(:last-child)::after {
+    background: #44202b
+}
+.admin-shipment-timeline__icon {
+    color: #f3c681
+}
+.admin-shipment-timeline__event p {
+    color: #decac2
+}
+.admin-shipment-info-list > div,
+.admin-shipment-date-grid > div {
+    border-bottom: 1px solid #563338
+}
+}

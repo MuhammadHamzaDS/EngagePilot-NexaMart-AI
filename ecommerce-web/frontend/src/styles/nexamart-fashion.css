@@ -959,3 +959,248 @@
 
 /* END NEXAMART RESPONSIVE NAVBAR V2 */
 
+
+/* Zarposh: screen-only overrides */
+@media screen {
+.nx-announcement {
+    background: #13090e;
+    color: #fff1db
+}
+.ec-navbar {
+    background: #241219 !important
+}
+.ec-navbar__brand-name {
+    color: #fff1db !important
+}
+.nx-hero {
+    background: #edc483;
+    color: #260d12
+}
+.nx-hero::after {
+    background: linear-gradient(
+        90deg, #13090e85, transparent 85%
+    )
+}
+.nx-shop-button {
+    background: #241219;
+    color: #fff1db !important
+}
+.nx-shop-button:hover {
+    background: #edc483;
+    color: #260d12
+}
+.nx-collection-section {
+    background: #241219
+}
+.nx-section-heading > span {
+    color: #f3c681
+}
+.nx-section-heading h2 {
+    color: #fff1db
+}
+.nx-section-heading p {
+    color: #decac2
+}
+.nx-collection-card {
+    color: #fff1db !important
+}
+.nx-collection-image {
+    background: #44202b
+}
+.nx-collection-copy p {
+    color: #decac2
+}
+.nx-collection-copy span {
+    border-bottom: 1px solid #cfa365
+}
+.nx-filter input,
+.nx-filter select {
+    background: #241219;
+    color: #fff1db;
+    border: 1px solid #563338
+}
+.products-page-header {
+    background: #301a20 !important
+}
+.ec-footer {
+    background: #13090e !important
+}
+@media (max-width: 768px) {
+    .nx-hero::after {
+        background: linear-gradient(
+            0deg,#13090eb8,transparent 85%
+        )
+    }
+}
+.ec-navbar__brand-mark {
+    background: #13090e !important;
+    color: #f3c681 !important
+}
+.ec-navbar__row {
+    background: #241219
+}
+.nx-hero::after {
+    background: linear-gradient(
+        90deg, #13090e7a, transparent 75%
+    )
+}
+@media (max-width: 768px) {
+    .nx-hero::after {
+        background: linear-gradient(
+            0deg, #13090eb8, transparent 85%
+        )
+    }
+}
+.nx-fashion-product {
+    background: #241219 !important
+}
+.nx-fashion-product .product-image-wrapper {
+    background: #301a20
+}
+.nx-fashion-product .wishlist-button {
+    background: #241219 !important;
+    color: #fff1db !important
+}
+.nx-fashion-product .wishlist-button--active {
+    color: #ff9790 !important
+}
+.nx-fashion-product .quick-add-button {
+    background: #13090e !important;
+    color: #fff1db !important
+}
+.nx-fashion-product .quick-add-button:disabled {
+    background: #58202b !important
+}
+.nx-fashion-product .product-meta {
+    color: #f3c681
+}
+.nx-fashion-product .product-title-link h3 {
+    color: #fff1db
+}
+.nx-product-details {
+    color: #decac2
+}
+.nx-fashion-product .product-price strong {
+    color: #fff1db !important
+}
+.nx-fashion-detail {
+    background: #241219;
+    color: #fff1db
+}
+.nx-fashion-detail .premium-product-main-image {
+    background: #301a20
+}
+.nx-fashion-detail .premium-product-price strong {
+    color: #fff1db
+}
+.nx-fashion-picker {
+    border-top: 1px solid #563338;
+    border-bottom: 1px solid #563338
+}
+.nx-size-options button {
+    background: #241219;
+    border: 1px solid #563338;
+    color: #fff1db
+}
+.nx-size-options button.active {
+    background: #13090e;
+    border-color: #795052;
+    color: #fff1db
+}
+.nx-color {
+    border: 1px solid #563338
+}
+.nx-color.active {
+    outline: 2px solid #795052
+}
+.nx-size-note {
+    color: #decac2
+}
+.nx-size-guide {
+    color: #decac2
+}
+.nx-fashion-detail .premium-add-cart {
+    background: #13090e !important;
+    color: #fff1db !important
+}
+.nx-buy-now {
+    border: 1px solid #795052;
+    background: #241219;
+    color: #fff1db
+}
+.nx-buy-now:hover:not(:disabled) {
+    background: #13090e;
+    color: #fff1db
+}
+.nx-garment-specs > div {
+    border-bottom: 1px solid #563338
+}
+.nx-garment-specs span {
+    color: #decac2
+}
+.ec-navbar {
+    background: #241219 !important
+}
+@media (min-width: 921px) {
+    .ec-navbar .ec-navbar__brand-name {
+        color: #f3c681 !important
+    }
+    .ec-navbar .ec-navbar__search {
+        background: #301a20 !important;
+        border: 1px solid #563338 !important
+    }
+    .ec-navbar .ec-navbar__search button {
+        background: #7a1925 !important;
+        color: #fff1db !important
+    }
+    .ec-navbar .ec-navbar__icon-button {
+        border: 1px solid #563338 !important;
+        background: #241219 !important;
+        color: #f3c681 !important
+    }
+    .ec-navbar .ec-navbar__icon-button:hover {
+        background: #301a20 !important;
+        border-color: #563338 !important
+    }
+    .ec-navbar .ec-navbar__account-trigger {
+        background: #301a20 !important;
+        border: 1px solid #563338 !important;
+        color: #f3c681 !important
+    }
+    .ec-navbar .ec-navbar__avatar {
+        background: #7a1925 !important;
+        color: #fff1db !important
+    }
+    .ec-navbar .ec-navbar__dropdown {
+        background: #241219 !important;
+        border: 1px solid #563338 !important
+    }
+    .ec-navbar .ec-navbar__dropdown-links a:hover {
+        background: #301a20 !important;
+        color: #f3c681 !important
+    }
+    .ec-navbar .ec-navbar__logout {
+        background: #301a20 !important;
+        color: #f3c681 !important
+    }
+    .ec-navbar .ec-navbar__nav {
+        border-top: 1px solid #563338 !important
+    }
+    .ec-navbar .ec-navbar__nav > a,
+    .ec-navbar .nfs-navigation-trigger {
+        color: #fff1db !important
+    }
+    .ec-navbar .ec-navbar__nav > a:hover,
+    .ec-navbar .ec-navbar__nav > a.active {
+        color: #f3c681 !important;
+        background: #301a20 !important
+    }
+    .ec-navbar .ec-navbar__nav > a.active::after {
+        background: #edc483 !important;
+        color: #260d12 !important
+    }
+    .ec-navbar .nfs-navigation-trigger {
+        color: #f3c681 !important
+    }
+}
+}

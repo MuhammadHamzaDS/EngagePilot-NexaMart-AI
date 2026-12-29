@@ -338,7 +338,7 @@ export default function WardrobeLookbook({
 
         <div>
           <small className="lb-eyebrow">
-            NEXAMART / SAVED STYLES
+            ZARPOSH / SAVED STYLES
           </small>
 
           <h2>My Lookbook</h2>

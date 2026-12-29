@@ -914,3 +914,237 @@
     grid-template-columns: 1fr;
   }
 }
+/* Zarposh: screen-only overrides */
+@media screen {
+.admin-page-header > div:first-child > span,
+.admin-section-heading > div > span,
+.admin-content-card__heading > div > span,
+.admin-subsection-heading > div > span,
+.admin-form-card__heading > div:last-child > span {
+    color: #f3c681
+}
+.admin-page-header h1,
+.admin-section-heading h2,
+.admin-content-card__heading h2,
+.admin-form-card__heading h2,
+.admin-subsection-heading h3 {
+    color: #fff1db
+}
+.admin-page-header p,
+.admin-section-heading p,
+.admin-form-card__heading p {
+    color: #decac2
+}
+.admin-button--primary {
+    background: #edc483;
+    color: #fff1db;
+    color: #260d12
+}
+.admin-button--primary:hover:not(:disabled) {
+    background: #edc483;
+    color: #260d12
+}
+.admin-button--secondary {
+    border-color: #563338;
+    background: #241219;
+    color: #fff1db
+}
+.admin-button--secondary:hover:not(:disabled) {
+    border-color: #563338;
+    background: #241219
+}
+.admin-page-tabs {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-page-tabs button {
+    color: #decac2
+}
+.admin-page-tabs button.active {
+    background: #13090e;
+    color: #fff1db
+}
+.admin-filter-bar,
+.admin-filter-panel {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-search-field {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #cbb5ac
+}
+.admin-search-field input {
+    color: #fff1db
+}
+.admin-filter-field > span,
+.admin-field > span {
+    color: #decac2
+}
+.admin-filter-field input,
+.admin-filter-field select,
+.admin-field input,
+.admin-field select,
+.admin-field textarea {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #fff1db
+}
+.admin-filter-field input:focus,
+.admin-filter-field select:focus,
+.admin-field input:focus,
+.admin-field select:focus,
+.admin-field textarea:focus {
+    border-color: #cfa365;
+    background: #241219
+}
+.admin-field small {
+    color: #cbb5ac
+}
+.admin-content-card,
+.admin-form-card {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-content-card__heading {
+    border-bottom: 1px solid #563338
+}
+.admin-content-card__heading a {
+    color: #f3c681
+}
+.admin-subsection-heading > small {
+    color: #cbb5ac
+}
+.admin-form-card__icon {
+    background: #301a20;
+    color: #f3c681
+}
+.admin-check-field {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-check-field input {
+    accent-color: #cfa365
+}
+.admin-check-field strong {
+    color: #fff1db
+}
+.admin-check-field small {
+    color: #cbb5ac
+}
+.admin-attribute-selector {
+    border-top: 1px solid #563338
+}
+.admin-data-table th,
+.admin-data-table td {
+    border-bottom: 1px solid #563338
+}
+.admin-data-table th {
+    background: #241219;
+    color: #cbb5ac
+}
+.admin-data-table td {
+    color: #decac2
+}
+.admin-data-table tbody tr:hover {
+    background: #241219
+}
+.admin-table-primary strong {
+    color: #fff1db
+}
+.admin-table-primary span {
+    color: #cbb5ac
+}
+.admin-option-chip {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #decac2
+}
+.admin-option-chip i,
+.admin-attribute-value i {
+    border: 1px solid #7950521f
+}
+.admin-icon-action {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #decac2
+}
+.admin-icon-action:hover:not(:disabled) {
+    border-color: #563338;
+    background: #241219
+}
+.admin-module-state {
+    color: #cbb5ac
+}
+.admin-module-state--empty > svg {
+    color: #f3c681
+}
+.admin-module-state h3 {
+    color: #fff1db
+}
+.admin-attribute-card {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-attribute-card > header {
+    border-bottom: 1px solid #563338;
+    background: #241219
+}
+.admin-attribute-card > header strong {
+    color: #fff1db
+}
+.admin-attribute-card > header span {
+    color: #cbb5ac
+}
+.admin-attribute-card__values > p {
+    color: #cbb5ac
+}
+.admin-attribute-value {
+    border-bottom: 1px solid #563338
+}
+.admin-attribute-value strong {
+    color: #fff1db
+}
+.admin-attribute-value small {
+    color: #cbb5ac
+}
+.admin-segmented-control {
+    border: 1px solid #563338;
+    background: #301a20
+}
+.admin-segmented-control button {
+    color: #decac2
+}
+.admin-segmented-control button.active {
+    background: #241219;
+    color: #fff1db
+}
+.admin-inventory-stat {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-inventory-stat > span {
+    background: #301a20;
+    color: #f3c681
+}
+.admin-inventory-stat strong {
+    color: #fff1db
+}
+.admin-inventory-stat small {
+    color: #cbb5ac
+}
+.admin-movement-list article {
+    border-bottom: 1px solid #563338
+}
+.admin-movement-list strong {
+    color: #fff1db
+}
+.admin-movement-list small,
+.admin-movement-list time {
+    color: #cbb5ac
+}
+.admin-reference-list span {
+    background: #301a20;
+    color: #decac2
+}
+}

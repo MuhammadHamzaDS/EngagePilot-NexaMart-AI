@@ -412,7 +412,7 @@ export default function FabricIntelligencePage() {
 
           <div className="nfi-hero-copy">
 
-            <span>NEXAMART / MATERIAL INTELLIGENCE</span>
+            <span>ZARPOSH / MATERIAL INTELLIGENCE</span>
 
             <h1>
               Feel the
@@ -445,7 +445,7 @@ export default function FabricIntelligencePage() {
           <div className="nfi-hero-image">
             <img
               src="/fashion/collections/women.png"
-              alt="NexaMart elegant fabric collection"
+              alt="Zarposh elegant fabric collection"
             />
           </div>
 

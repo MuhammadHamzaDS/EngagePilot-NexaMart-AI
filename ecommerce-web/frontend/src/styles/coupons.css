@@ -486,3 +486,108 @@
     grid-template-columns: 1fr;
   }
 }
+/* Zarposh: screen-only overrides */
+@media screen {
+.coupons-page__header {
+    background: radial-gradient(
+      circle at top right,
+      #cd56334d,
+      transparent 32%
+    ),
+    linear-gradient(
+      135deg,
+      #241219,
+      #301a20
+    )
+}
+.coupons-page__header h1 {
+    color: #ffe2b2
+}
+.coupons-search {
+    background: #241219
+}
+.coupons-search:focus-within {
+    border-color: #cfa365
+}
+.coupons-search input {
+    color: #ffe2b2
+}
+.coupons-checkout-link {
+    color: #fff1db
+}
+.coupon-card {
+    background: #241219
+}
+.coupon-card__accent {
+    background: radial-gradient(
+      circle at center,
+      #cd563347,
+      transparent 60%
+    ),
+    var(--primary)
+}
+.coupon-card__discount {
+    color: #ffe2b2;
+    color: #260d12
+}
+.coupon-card__conditions strong {
+    color: #ffe2b2
+}
+.coupon-card__expiry {
+    color: #f3c681
+}
+.coupon-card__footer button {
+    background: #241219;
+    color: #ffe2b2
+}
+.coupon-card__footer a {
+    color: #fff1db
+}
+.coupons-empty-state {
+    background: #241219
+}
+.coupons-empty-state > svg {
+    color: #f3c681
+}
+.coupon-box__icon {
+    color: #ffe2b2;
+    color: #260d12
+}
+.coupon-box__heading > div > span {
+    color: #f3c681
+}
+.coupon-box__form > div {
+    background: #241219
+}
+.coupon-box__form > div:focus-within {
+    border-color: #cfa365
+}
+.coupon-box__form input {
+    color: #ffe2b2
+}
+.coupon-box__form > button {
+    color: #fff1db
+}
+.coupon-box__applied {
+    border: 1px solid #cfa365;
+    background: #301a20;
+    color: #f3c681
+}
+.coupon-box__applied button {
+    background: #241219;
+    color: #f3c681
+}
+.checkout-notes-field {
+    color: #ffe2b2
+}
+.checkout-notes-field textarea {
+    background: #241219;
+    color: #ffe2b2
+}
+.checkout-notes-field textarea:focus {
+    border-color: #cfa365
+}
+.checkout-discount-row {
+    color: #f3c681
+}
+}

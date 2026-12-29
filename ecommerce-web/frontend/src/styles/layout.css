@@ -970,3 +970,158 @@
     display: none;
   }
 }
+/* Zarposh: screen-only overrides */
+@media screen {
+.ec-navbar {
+    background: #241219f7
+}
+.ec-navbar__brand {
+    color: #ffe2b2
+}
+.ec-navbar__brand img,
+.ec-footer__brand img,
+.ec-drawer__brand img {
+    background: #241219
+}
+.ec-navbar__nav a:hover,
+.ec-navbar__nav a.active {
+    color: #ffe2b2
+}
+.ec-navbar__nav a.active::after {
+    color: #260d12
+}
+.ec-navbar__search:focus-within {
+    border-color: #cfa365;
+    background: #241219
+}
+.ec-navbar__search input {
+    color: #ffe2b2
+}
+.ec-navbar__search input::placeholder {
+    color: #cbb5ac
+}
+.ec-navbar__search button {
+    color: #fff1db
+}
+.ec-navbar__icon-button,
+.ec-navbar__mobile-button {
+    background: #241219;
+    color: #ffe2b2
+}
+.ec-navbar__icon-button:hover,
+.ec-navbar__mobile-button:hover {
+    border-color: #cfa365
+}
+.ec-navbar__icon-button > span,
+.ec-navbar__mobile-button > span {
+    border: 2px solid #563338
+}
+.ec-navbar__login {
+    background: #241219;
+    color: #ffe2b2
+}
+.ec-navbar__login:hover {
+    border-color: #cfa365
+}
+.ec-navbar__register {
+    color: #fff1db
+}
+.ec-navbar__account-trigger {
+    background: #241219;
+    color: #ffe2b2
+}
+.ec-navbar__account-trigger:hover {
+    border-color: #cfa365
+}
+.ec-navbar__dropdown {
+    background: #241219
+}
+.ec-navbar__dropdown-links a:hover {
+    color: #ffe2b2
+}
+.ec-navbar__dropdown-links a > svg {
+    color: #f3c681
+}
+.ec-navbar__dropdown-links a > small,
+.ec-drawer__nav a > small {
+    background: #edc483;
+    color: #fff1db;
+    color: #260d12
+}
+.ec-navbar__logout {
+    background: #301a20;
+    color: #f3c681
+}
+.ec-navbar__mobile-search {
+    background: #241219
+}
+.ec-navbar__mobile-search button[type="submit"] {
+    color: #fff1db
+}
+.ec-navbar__search-close {
+    background: #241219;
+    color: #ffe2b2
+}
+.ec-drawer__panel {
+    background: #241219
+}
+.ec-drawer__header > button {
+    color: #ffe2b2
+}
+.ec-drawer__nav a:hover {
+    color: #ffe2b2
+}
+.ec-drawer__nav a > svg,
+.ec-drawer__nav button > svg {
+    color: #f3c681
+}
+.ec-drawer__nav button {
+    background: #301a20;
+    color: #f3c681
+}
+.store-maintenance-notice {
+    border-bottom: 1px solid #cfa365;
+    background: #edc483;
+    color: #f3c681;
+    color: #260d12
+}
+.store-maintenance-notice__icon {
+    background: #edc483;
+    color: #260d12
+}
+.ec-footer {
+    background: #13090e;
+    color: #fff1db
+}
+.ec-footer__brand {
+    color: #fff1db
+}
+.ec-footer__brand-column > p {
+    color: #fff1db9e
+}
+.ec-footer__socials a {
+    border: 1px solid #5633381c;
+    background: #ffe2bf12
+}
+.ec-footer__socials a:hover {
+    color: #ffe2b2;
+    color: #260d12
+}
+.ec-footer__column h3 {
+    color: #fff1db
+}
+.ec-footer__column > a {
+    color: #fff1db9e
+}
+.ec-footer__contact > a,
+.ec-footer__contact > div {
+    color: #fff1db9e
+}
+.ec-footer__bottom {
+    border-top: 1px solid #5633381a;
+    color: #fff1db7a
+}
+.ec-footer__bottom a {
+    color: #fff1db94
+}
+}

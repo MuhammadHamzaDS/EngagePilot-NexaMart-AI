@@ -762,3 +762,233 @@
     font-size: 13px;
   }
 }
+
+/* Zarposh: screen-only overrides */
+@media screen {
+.nfi-page {
+    background: #301a20;
+    color: #f3c681
+}
+.nfi-breadcrumb {
+    color: #f3c681
+}
+.nfi-breadcrumb a {
+    color: #f3c681
+}
+.nfi-hero {
+    background: #7a1925
+}
+.nfi-hero-copy > span,
+.nfi-weather > span {
+    color: #f3c681
+}
+.nfi-hero h1 {
+    color: #fff1db
+}
+.nfi-hero h1 em {
+    color: #f3c681
+}
+.nfi-hero p {
+    color: #fff1db
+}
+.nfi-hero-image::after {
+    background: linear-gradient(90deg,#7a1925,transparent 45%)
+}
+.nfi-hero-stats strong {
+    color: #f3c681
+}
+.nfi-hero-stats small {
+    color: #fff1db
+}
+.nfi-tabs button {
+    background: #241219;
+    border: 1px solid #563338;
+    color: #f3c681
+}
+.nfi-tabs button.active {
+    background: #7a1925;
+    color: #fff1db
+}
+.nfi-panel {
+    background: #241219;
+    border: 1px solid #563338
+}
+.nfi-kicker {
+    color: #f3c681
+}
+.nfi-panel h2,
+.nfi-weather h2 {
+    color: #f3c681
+}
+.nfi-profile {
+    background: #301a20
+}
+.nfi-profile p {
+    color: #f3c681
+}
+.nfi-profile input {
+    accent-color: #cfa365
+}
+.nfi-inputs label,
+.nfi-field {
+    color: #f3c681
+}
+.nfi-inputs input,
+.nfi-inputs select,
+.nfi-field select,
+.nfi-search {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #f3c681
+}
+.nfi-inputs input:focus,
+.nfi-inputs select:focus,
+.nfi-field select:focus,
+.nfi-search:focus {
+    border-color: #cfa365
+}
+.nfi-primary {
+    background: #7a1925;
+    color: #fff1db
+}
+.nfi-primary:hover {
+    background: #7a1925
+}
+.nfi-weather {
+    color: #fff1db;
+    background: linear-gradient(145deg,#7a1925,#7a1925)
+}
+.nfi-weather h2,
+.nfi-weather h3 {
+    color: #fff1db
+}
+.nfi-weather p {
+    color: #fff1db
+}
+.nfi-weather select,
+.nfi-weather input {
+    border: 1px solid #56333830;
+    background: #ffe2bf12;
+    color: #fff1db
+}
+.nfi-weather select option {
+    background: #241219;
+    color: #f3c681
+}
+.nfi-weather-modes button {
+    color: #fff1db;
+    border: 1px solid #56333836
+}
+.nfi-weather-modes button.active {
+    background: #edc483;
+    border-color: #cfa365;
+    color: #f3c681;
+    color: #260d12
+}
+.nfi-temperature svg {
+    color: #f3c681
+}
+.nfi-weather-grid div {
+    border: 1px solid #5633381c;
+    background: #ffe2bf0d
+}
+.nfi-weather-grid svg {
+    color: #f3c681
+}
+.nfi-weather-grid small {
+    color: #fff1db
+}
+.nfi-weather-source,
+.nfi-weather a {
+    color: #fff1db
+}
+.nfi-fabric,
+.nfi-product {
+    border: 1px solid #563338;
+    background: #241219
+}
+.nfi-texture {
+    color: #fff1dbaa;
+    background-image: repeating-linear-gradient(
+      0deg,
+      #ffe2bf12 0,
+      #ffe2bf12 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #13090e08 0,
+      #13090e08 1px,
+      transparent 1px,
+      transparent 4px
+    )
+}
+.nfi-fabric-content > small,
+.nfi-product-body small {
+    color: #f3c681
+}
+.nfi-fabric h3,
+.nfi-product h3 {
+    color: #f3c681
+}
+.nfi-fabric p,
+.nfi-detail p,
+.nfi-muted {
+    color: #decac2
+}
+.nfi-trait {
+    border-top: 1px solid #563338
+}
+.nfi-trait span {
+    color: #cbb5ac
+}
+.nfi-reasons span {
+    color: #f3c681
+}
+.nfi-text-button {
+    color: #f3c681
+}
+.nfi-stats div {
+    background: #301a20
+}
+.nfi-stats span {
+    color: #f3c681
+}
+.nfi-detail {
+    background: #301a20
+}
+.nfi-product {
+    color: #f3c681
+}
+.nfi-product-image {
+    background: #301a20;
+    color: #cbb5ac
+}
+.nfi-product-body span {
+    color: #f3c681
+}
+.nfi-comparison th,
+.nfi-comparison td {
+    border-bottom: 1px solid #563338
+}
+.nfi-comparison thead {
+    color: #fff1db;
+    background: #7a1925
+}
+.nfi-comparison tbody tr:nth-child(even) {
+    background: #301a20
+}
+.nfi-loading {
+    color: #f3c681
+}
+.nfi-page button:focus-visible,
+.nfi-page a:focus-visible {
+    outline: 3px solid #cfa365
+}
+@media (max-width:650px) {
+    .nfi-hero-image::after {
+        background: linear-gradient(180deg,#7a1925,transparent 45%)
+    }
+}
+}

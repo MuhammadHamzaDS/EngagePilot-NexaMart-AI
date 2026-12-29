@@ -387,7 +387,7 @@ export default function CompleteMyLookPage() {
         <div className="nlo-hero-content">
 
           <Link to="/fashion-studio" className="nlo-brand">
-            NEXAMART / AI FASHION STUDIO
+            ZARPOSH / AI FASHION STUDIO
           </Link>
 
           <h1>

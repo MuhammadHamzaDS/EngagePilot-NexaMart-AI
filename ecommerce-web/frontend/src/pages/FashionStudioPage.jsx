@@ -111,7 +111,7 @@ export default function FashionStudioPage() {
 
           <div className="nfs-brand">
             <span />
-            NEXAMART AI STUDIO
+            ZARPOSH AI STUDIO
           </div>
 
           <h1>
@@ -183,7 +183,7 @@ export default function FashionStudioPage() {
 
           <img
             src="/fashion/collections/women.png"
-            alt="NexaMart fashion collection"
+            alt="Zarposh fashion collection"
           />
 
           <div className="nfs-photo-caption">
@@ -201,7 +201,7 @@ export default function FashionStudioPage() {
 
           <img
             src="/fashion/collections/men.png"
-            alt="NexaMart signature menswear"
+            alt="Zarposh signature menswear"
             loading="lazy"
           />
 
@@ -328,7 +328,7 @@ export default function FashionStudioPage() {
       <section className="nfs-bottom">
 
         <div>
-          <span>THE NEXAMART COLLECTION</span>
+          <span>THE ZARPOSH COLLECTION</span>
           <h2>Find your next favorite piece.</h2>
         </div>
 

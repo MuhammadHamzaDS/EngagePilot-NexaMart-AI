@@ -92,11 +92,11 @@ function StoreInformationPage() {
           </span>
 
           <h1>
-            {storeSettings.store_name}
+            {((brandText) => typeof brandText === "string" ? brandText.replace(/(?<![\w@./:-])nexa\s*mart(?![\w@/-]|\.\w)/gi, "Zarposh") : brandText)(storeSettings.store_name)}
           </h1>
 
           <p>
-            {storeSettings.tagline
+            {((brandText) => typeof brandText === "string" ? brandText.replace(/(?<![\w@./:-])nexa\s*mart(?![\w@/-]|\.\w)/gi, "Zarposh") : brandText)(storeSettings.tagline)
               || storeSettings.description}
           </p>
         </div>
@@ -133,8 +133,8 @@ function StoreInformationPage() {
                       storeSettings.logo_url
                     }
                     alt={
-                      storeSettings
-                        .store_name
+                      ((brandText) => typeof brandText === "string" ? brandText.replace(/(?<![\w@./:-])nexa\s*mart(?![\w@/-]|\.\w)/gi, "Zarposh") : brandText)(storeSettings
+                        .store_name)
                     }
                   />
                 ) : (
@@ -148,11 +148,11 @@ function StoreInformationPage() {
 
                 <div>
                   <h3>
-                    {storeSettings.store_name}
+                    {((brandText) => typeof brandText === "string" ? brandText.replace(/(?<![\w@./:-])nexa\s*mart(?![\w@/-]|\.\w)/gi, "Zarposh") : brandText)(storeSettings.store_name)}
                   </h3>
 
                   <strong>
-                    {storeSettings.tagline
+                    {((brandText) => typeof brandText === "string" ? brandText.replace(/(?<![\w@./:-])nexa\s*mart(?![\w@/-]|\.\w)/gi, "Zarposh") : brandText)(storeSettings.tagline)
                       || (
                         "Premium ecommerce "
                         + "experience"

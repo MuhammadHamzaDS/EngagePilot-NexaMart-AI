@@ -353,7 +353,7 @@ export default function ColorAdvisorPage() {
 
       <header className="pcs-hero">
         <span className="pcs-eyebrow">
-          NEXAMART / AI FASHION INTELLIGENCE
+          ZARPOSH / AI FASHION INTELLIGENCE
         </span>
 
         <h1>Discover Your True Colors</h1>
@@ -756,7 +756,7 @@ export default function ColorAdvisorPage() {
           </section>
 
           <footer className="pcs-report-footer">
-            NexaMart AI Personal Color Studio Pro
+            Zarposh AI Personal Color Studio Pro
             <p>
               Personal styling guidance, not a definitive
               assessment of your natural coloring.

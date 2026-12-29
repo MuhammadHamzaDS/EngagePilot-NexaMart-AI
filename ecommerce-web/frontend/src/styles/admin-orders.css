@@ -785,3 +785,181 @@
     font-size: 2.15rem;
   }
 }
+/* Zarposh: screen-only overrides */
+@media screen {
+.admin-orders-page__heading h1,
+.admin-order-detail-page__heading h1 {
+    color: #fff1db
+}
+.admin-orders-page__heading p,
+.admin-order-detail-page__heading p {
+    color: #decac2
+}
+.admin-orders-eyebrow {
+    color: #f3c681
+}
+.admin-order-filters {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-order-search > svg {
+    color: #cbb5ac
+}
+.admin-order-date-filter span {
+    color: #decac2
+}
+.admin-orders-table-shell,
+.admin-order-items-table-shell {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-orders-table th,
+.admin-orders-table td,
+.admin-order-items-table th,
+.admin-order-items-table td {
+    border-bottom: 1px solid #563338
+}
+.admin-orders-table th,
+.admin-order-items-table th {
+    background: #301a20;
+    color: #decac2
+}
+.admin-orders-table tbody tr:hover,
+.admin-order-items-table tbody tr:hover {
+    background: #241219
+}
+.admin-order-reference strong,
+.admin-order-customer strong,
+.admin-order-delivery strong,
+.admin-order-item-name strong {
+    color: #fff1db
+}
+.admin-order-reference span,
+.admin-order-customer span,
+.admin-order-delivery span,
+.admin-order-item-name span,
+.admin-order-payment small,
+.admin-order-date {
+    color: #cbb5ac
+}
+.admin-order-total {
+    color: #fff1db
+}
+.admin-order-open-button {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #fff1db
+}
+.admin-order-open-button:hover {
+    border-color: #cfa365;
+    background: #edc483;
+    color: #260d12
+}
+.admin-orders-state,
+.admin-orders-empty {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #decac2
+}
+.admin-orders-empty svg {
+    color: #f3c681
+}
+.admin-order-back-link {
+    color: #decac2
+}
+.admin-order-back-link:hover {
+    color: #fff1db
+}
+.admin-order-detail-summary > div {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-order-detail-summary small {
+    color: #cbb5ac
+}
+.admin-order-detail-summary strong {
+    color: #fff1db
+}
+.admin-order-card {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-order-card__heading span {
+    color: #f3c681
+}
+.admin-order-card__heading h2 {
+    color: #fff1db
+}
+.admin-order-card__heading > svg {
+    color: #f3c681
+}
+.admin-order-timeline__step:not(:last-child)::after {
+    background: #44202b
+}
+.admin-order-timeline__step--complete:not(:last-child)::after {
+    background: #edc483;
+    color: #260d12
+}
+.admin-order-timeline__icon {
+    background: #241219;
+    color: #cbb5ac
+}
+.admin-order-timeline__step--complete
+.admin-order-timeline__icon {
+    color: #f3c681
+}
+.admin-order-timeline__step strong {
+    color: #fff1db
+}
+.admin-order-timeline__step div span {
+    color: #cbb5ac
+}
+.admin-order-cancelled-timeline {
+    background: #301a20;
+    color: #ff9790
+}
+.admin-order-info-list > div,
+.admin-order-shipping-details > div {
+    border-bottom: 1px solid #563338
+}
+.admin-order-address {
+    color: #decac2
+}
+.admin-order-address strong {
+    color: #fff1db
+}
+.admin-order-notes {
+    color: #decac2
+}
+.admin-order-totals > div {
+    color: #decac2
+}
+.admin-order-totals strong {
+    color: #fff1db
+}
+.admin-order-totals__grand {
+    border-top: 1px solid #563338
+}
+.admin-payment-proof-link {
+    color: #f3c681
+}
+.admin-primary-button {
+    border: 1px solid #795052;
+    background: #13090e;
+    color: #fff1db
+}
+.admin-primary-button:hover:not(:disabled) {
+    background: #edc483;
+    color: #fff1db;
+    color: #260d12
+}
+.admin-secondary-button {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #fff1db
+}
+.admin-secondary-button:hover:not(:disabled) {
+    border-color: #cfa365;
+    background: #241219
+}
+}

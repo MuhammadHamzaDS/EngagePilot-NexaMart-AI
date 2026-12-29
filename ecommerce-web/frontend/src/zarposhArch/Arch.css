@@ -1,0 +1,28 @@
+@media screen {
+#root .product-card:has(.product-image-wrapper){
+ border:0!important;border-radius:0!important;overflow:visible!important;background:transparent!important;box-shadow:none!important;min-width:0
+}
+#root .product-card .product-image-wrapper{
+ position:relative!important;isolation:isolate;overflow:visible!important;width:100%!important;height:auto!important;aspect-ratio: 2/3!important;background:transparent!important;margin:0 0 15px;border:none!important;border-radius:50% 50% 2px 2px / 33.333% 33.333% 2px 2px!important
+}
+#root .product-card .product-image-wrapper .product-image-link{
+ display:block!important;position:absolute!important;inset:0!important;overflow:hidden!important;box-sizing:border-box!important;border-radius:inherit!important;border:1px solid #d4a565!important;
+ background:radial-gradient(ellipse at 54% 42%, #b32b22 0%,#7b100e 38%,#420809 68%,#1b060a 100%)!important;box-shadow:inset 0 0 24px #22020566,0 10px 28px #0f00042b!important
+}
+#root .product-card .product-image-link :is(img,canvas){
+ width:100%!important;height:100%!important;object-fit:contain!important;display:block!important;position:absolute!important;inset:0!important;border:0!important;background:transparent!important;border-radius:0!important;padding:0!important;filter:none!important;transition:transform .38s ease!important;transform:none!important
+}
+#root .product-card .product-image-link img{object-fit:cover!important}
+#root .product-card .product-image-link canvas{pointer-events:none;box-sizing:border-box!important;padding:14% 4% 3%!important;filter:drop-shadow(0 10px 9px #1b01099c)!important}
+#root .product-card .product-image-link:has(canvas) img{opacity:0!important}
+#root .product-card .product-image-wrapper .wishlist-button{
+ position:absolute!important;top:1px!important;right:0!important;border:1px solid #b3804e!important;border-radius:50%!important;background:#290a10!important;color:#ffdfab!important;width:clamp(34px,3vw,44px)!important;height:clamp(34px,3vw,44px)!important;z-index:2;font-size:22px;display:grid;place-items:center;padding:0!important
+}
+#root .product-card .product-image-wrapper .wishlist-button.active{background:#ffd992!important;color:#650f18!important}
+#root .product-card .product-image-wrapper .discount-badge{top:0!important;left:0!important;z-index:1;padding:5px 7px!important;font-size:11px!important}
+#root .product-card .product-image-wrapper .quick-add-button{z-index:2;border-radius:32px!important}
+#root .product-card .product-image-wrapper:focus-within .quick-add-button{opacity:1;transform:none}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ #root .product-card .product-image-link:hover canvas{transform:scale(1.035)!important}
+}
+}

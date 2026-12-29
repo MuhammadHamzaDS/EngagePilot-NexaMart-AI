@@ -1,0 +1,35 @@
+
+#root [data-zp-collection] {
+  display:inline-flex!important; align-items:center!important;
+  justify-content:center!important; gap:22px!important;
+  width:fit-content!important; max-width:100%!important; box-sizing:border-box!important;
+  min-height:60px!important; height:auto!important; padding:12px 21px 12px 28px!important;
+  background:linear-gradient(115deg,#194c3c,#0a3027)!important;
+  color:#fff6df!important; border:1px solid #e8c580!important; border-radius:7px!important;
+  box-shadow:0 5px 18px #0a1d163b,inset 0 1px 0 #ffffff12!important;
+  font:600 13px/1.4 Arial,sans-serif!important; letter-spacing:.15em!important;
+  text-transform:uppercase!important; text-decoration:none!important;
+  transition:background-color .24s,box-shadow .24s,transform .24s!important;
+  cursor:pointer;
+}
+#root [data-zp-collection]::before,#root [data-zp-collection] > svg {display:none!important}
+#root [data-zp-collection]::after {
+  content:""!important; display:block!important; position:static!important;
+  width:43px!important;height:23px!important;flex:none!important;
+  border:0!important;border-left:1px solid #e8c58080!important;
+  background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 20'%3E%3Cpath d='M1 10h23m-8-8 8 8-8 8' fill='none' stroke='%23f2d18e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 4px center/23px 18px no-repeat!important;
+  opacity:1!important; transform:none!important; transition:background-position .24s!important;
+}
+#root [data-zp-collection]:focus-visible {outline:3px solid #fff6df!important;outline-offset:4px}
+@media(hover:hover){
+  #root [data-zp-collection]:hover {background:#1b5141!important;transform:translateY(-2px)!important;box-shadow:0 8px 24px #00191055!important}
+  #root [data-zp-collection]:hover::after {background-position:right 0 center!important}
+}
+#root [data-zp-collection]:active {transform:translateY(0)!important}
+@media(max-width:600px){
+  #root [data-zp-collection]{min-height:52px!important;padding:11px 15px 11px 18px!important;font-size:11px!important;gap:14px!important;letter-spacing:.12em!important}
+  #root [data-zp-collection]::after {width:36px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #root [data-zp-collection],#root [data-zp-collection]::after {transition:none!important;transform:none!important}
+}

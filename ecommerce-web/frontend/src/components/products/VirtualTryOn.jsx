@@ -262,7 +262,7 @@ export default function VirtualTryOn({ product, productImage, isAuthenticated, o
               X
             </button>
 
-            <span className="nx-vto-label">NEXAMART AI STUDIO</span>
+            <span className="nx-vto-label">ZARPOSH AI STUDIO</span>
             {isAuthenticated && !loading && !result && (
               <div className="nth-save"><a href="/try-on-history">My Try-On History</a></div>
             )}

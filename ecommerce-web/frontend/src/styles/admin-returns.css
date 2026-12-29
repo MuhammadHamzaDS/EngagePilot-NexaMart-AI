@@ -747,3 +747,180 @@
     flex-direction: column;
   }
 }
+/* Zarposh: screen-only overrides */
+@media screen {
+.admin-returns-page__heading h1,
+.admin-return-detail-page__heading h1 {
+    color: #fff1db
+}
+.admin-returns-page__heading p,
+.admin-return-detail-page__heading p {
+    color: #decac2
+}
+.admin-returns-eyebrow {
+    color: #f3c681
+}
+.admin-return-stat-card {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-return-stat-card > span {
+    background: #301a20;
+    color: #f3c681
+}
+.admin-return-stat-card small {
+    color: #cbb5ac
+}
+.admin-return-stat-card strong {
+    color: #fff1db
+}
+.admin-return-filters {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-return-search > svg {
+    color: #cbb5ac
+}
+.admin-return-date-filter span {
+    color: #decac2
+}
+.admin-returns-table-shell,
+.admin-return-items-shell {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-returns-table th,
+.admin-returns-table td,
+.admin-return-items-table th,
+.admin-return-items-table td {
+    border-bottom: 1px solid #563338
+}
+.admin-returns-table th,
+.admin-return-items-table th {
+    background: #301a20;
+    color: #decac2
+}
+.admin-returns-table tbody tr:hover,
+.admin-return-items-table tbody tr:hover {
+    background: #241219
+}
+.admin-return-reference,
+.admin-return-order,
+.admin-return-customer {
+    color: #fff1db
+}
+.admin-return-reason,
+.admin-return-date {
+    color: #decac2
+}
+.admin-return-open-button {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #fff1db
+}
+.admin-return-open-button:hover {
+    border-color: #cfa365;
+    background: #edc483;
+    color: #260d12
+}
+.admin-returns-state,
+.admin-returns-empty {
+    border: 1px solid #563338;
+    background: #241219;
+    color: #decac2
+}
+.admin-returns-empty svg {
+    color: #f3c681
+}
+.admin-return-back-link {
+    color: #decac2
+}
+.admin-return-back-link:hover {
+    color: #fff1db
+}
+.admin-return-detail-summary > div {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-return-detail-summary small {
+    color: #cbb5ac
+}
+.admin-return-detail-summary strong {
+    color: #fff1db
+}
+.admin-return-card {
+    border: 1px solid #563338;
+    background: #241219
+}
+.admin-return-card__heading span {
+    color: #f3c681
+}
+.admin-return-card__heading h2 {
+    color: #fff1db
+}
+.admin-return-card__heading > svg {
+    color: #f3c681
+}
+.admin-return-info {
+    background: #301a20
+}
+.admin-return-terminal {
+    border: 1px solid #563338;
+    background: #301a20;
+    color: #decac2
+}
+.admin-return-timeline__step:not(:last-child)::after {
+    background: #44202b
+}
+.admin-return-timeline__step--complete:not(:last-child)::after {
+    background: #edc483;
+    color: #260d12
+}
+.admin-return-timeline__icon {
+    background: #241219;
+    color: #cbb5ac
+}
+.admin-return-timeline__step--complete
+.admin-return-timeline__icon {
+    color: #f3c681
+}
+.admin-return-timeline__step strong {
+    color: #fff1db
+}
+.admin-return-timeline__step div span {
+    color: #cbb5ac
+}
+.admin-return-terminal-event--rejected {
+    background: #301a20;
+    color: #ff9790
+}
+.admin-return-terminal-event--cancelled {
+    background: #301a20;
+    color: #decac2
+}
+.admin-return-item-name strong {
+    color: #fff1db
+}
+.admin-return-item-name span {
+    color: #cbb5ac
+}
+.admin-return-description p {
+    color: #decac2
+}
+.admin-return-refund-summary {
+    background: #301a20;
+    color: #decac2
+}
+.admin-return-refund-summary strong {
+    color: #fff1db
+}
+.admin-return-info-list > div {
+    border-bottom: 1px solid #563338
+}
+.admin-return-order-link {
+    color: #f3c681
+}
+.admin-return-admin-note {
+    color: #decac2
+}
+}

@@ -168,7 +168,7 @@ export default function TryOnHistory({ wardrobe = false }) {
       ? <Link to="/try-on-history">Manage Try-On History</Link>
       : <Link to="/digital-wardrobe#virtual-looks">Open Digital Wardrobe</Link>
     }
-    <header><small>NEXAMART / PRIVATE COLLECTION</small>
+    <header><small>ZARPOSH / PRIVATE COLLECTION</small>
       {wardrobe
         ? <h2>My Virtual Looks</h2>
         : <h1>My Try-On History</h1>
