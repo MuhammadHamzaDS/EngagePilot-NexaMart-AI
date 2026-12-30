@@ -785,6 +785,15 @@ class AgentResponseService:
                         execution_input=resolved_execution_input,
                     )
                 )
+            elif agent_run.capability_key == "checkout.place":
+                confirmation_text = (
+                    f"Place this Cash on Delivery order for PKR {resolved_execution_input.get('expected_total_amount', 'as quoted')}? "
+                    "Select Confirm to place it or Cancel to stop."
+                )
+            elif agent_run.capability_key == "addresses.add":
+                confirmation_text = "Save this delivery address to your account? Select Confirm or Cancel."
+            elif agent_run.capability_key == "tickets.create":
+                confirmation_text = "Submit this support request? " + str(resolved_execution_input.get("subject", ""))
             elif agent_run.capability_key == "checkout.prepare":
                 confirmation_text = (
                     self._build_checkout_confirmation_message(
@@ -895,6 +904,9 @@ class AgentResponseService:
                 error_message=execution_error_message,
             )
 
+            if agent_run.capability_key == "checkout.quote":
+                failure_text = "Quote nahi mila. Cart aur coupon check karein. Retry Shipping likhein ya Cancel Checkout."
+                customer_can_correct = True
             return await self._save_terminal_response(
                 session,
                 agent_run_id=agent_run.id,
@@ -946,6 +958,38 @@ class AgentResponseService:
                     **rag_metadata,
                 }
 
+            elif agent_run.capability_key == "addresses.add":
+                from sqlalchemy import select
+                from app.models.conversation import Conversation
+                from app.services.checkout_session import get_checkout
+                from app.services.checkout_saved_addresses import prepare_choices, format_choices
+                choices = prepare_choices({"addresses": [tool_output.get("address")]})
+                response_text = "Address saved. Use Checkout to select a delivery address."
+                locked = await session.scalar(select(Conversation).where(
+                    Conversation.id == agent_run.conversation_id
+                ).with_for_update().execution_options(populate_existing=True))
+                if locked is not None:
+                    metadata = dict(locked.conversation_metadata or {})
+                    state = get_checkout(metadata)
+                    if (choices and state and state.get("status") == "awaiting_confirmation"
+                            and state.get("address_confirmed") is True
+                            and all(str(tool_output["address"].get(k, "")).strip() == str(v).strip()
+                                    for k, v in state.get("details", {}).items())):
+                        metadata["in_chat_checkout_v1"] = dict(state, status="address_selection",
+                            saved_addresses=choices, details={}, address_confirmed=False)
+                        locked.conversation_metadata = metadata
+                        await session.flush()
+                        await session.commit()
+                        response_text = "Address saved.\n" + format_choices(choices)
+                generated_by = "address_saved_formatter"
+                extra_metadata = {"capability_execution_id": str(execution_id), "capability_status": "succeeded"}
+
+            elif agent_run.capability_key == "tickets.create" and (tool_output.get("ticket") or {}).get("ticket_number"):
+                ticket = tool_output["ticket"]
+                response_text = "Support ticket registered: " + str(ticket["ticket_number"]) + ". Open My Tickets to check updates."
+                generated_by = "ticket_created_formatter"
+                extra_metadata = {"capability_execution_id": str(execution_id), "capability_status": "succeeded"}
+
             elif agent_run.capability_key == "addresses.list":
                 from sqlalchemy import select
                 from app.models.conversation import Conversation
@@ -981,14 +1025,14 @@ class AgentResponseService:
 
                     next_state = dict(state)
                     next_state["saved_addresses"] = choices
-                    next_state["status"] = "address_selection"
+                    next_state["status"] = "address_selection" if choices else "collecting"
 
                     metadata["in_chat_checkout_v1"] = next_state
                     locked.conversation_metadata = metadata
                     await session.flush()
                     await session.commit()
 
-                    response_text = format_choices(choices)
+                    response_text = format_choices(choices) if choices else "Delivery ke liye apna full name bata dein."
                 else:
                     response_text = await self._generate_tool_reply(
                         session,
@@ -1064,7 +1108,7 @@ class AgentResponseService:
                             )
                         lines.append("")
                         lines.append(
-                            "Shipping method number select karein."
+                            "Shipping number bhejein, jaise 1. Coupon ke liye number ke saath apna code likhein (1 CODE)."
                         )
                         response_text = "\n".join(lines)
                     else:
@@ -1132,6 +1176,11 @@ class AgentResponseService:
                     subtotal = Decimal(str(tool_output["subtotal"]))
                     shipping = Decimal(str(tool_output["shipping_fee"]))
                     total = Decimal(str(tool_output["total_amount"]))
+                    discount = Decimal(str(tool_output.get("discount_amount", "0")))
+                    code = str(tool_output.get("coupon_code", ""))
+                    if (code != state.get("coupon_code", "") or not discount.is_finite()
+                            or discount < 0 or total != max(subtotal + shipping - discount, Decimal(0))):
+                        raise ValueError("Coupon or total mismatch")
 
                     if not all(
                         value.is_finite() and value >= 0
@@ -1152,6 +1201,7 @@ class AgentResponseService:
                 next_state = dict(state)
                 next_state["status"] = "quote_ready"
                 next_state["quote"] = {
+                    "coupon_code": code, "discount_amount": str(discount),
                     "subtotal": str(subtotal),
                     "shipping_fee": str(shipping),
                     "total_amount": str(total),
@@ -1189,10 +1239,13 @@ class AgentResponseService:
                     "",
                     f"Subtotal: PKR {subtotal}",
                     f"Delivery: PKR {shipping}",
+                    *([f"Coupon {code}: -PKR {discount}"] if code else []),
                     f"TOTAL COD: PKR {total}",
                     "",
                     "Order abhi place nahi hua. "
-                    "Final confirmation next step mein connect hogi.",
+                    "Coupon lagane ke liye Coupon CODE likhein, ya Remove Coupon. "
+                    "Total check karke Confirm Order likhein aur phir final approval dein. "
+                    "Rokne ke liye Cancel Checkout likhein.",
                 ])
 
                 response_text = "\n".join(lines)
@@ -1239,7 +1292,7 @@ class AgentResponseService:
                     + "Order ID: " + order_number
                     + "\\nStatus: " + str(status)
                     + "\\nPayment: Cash on Delivery"
-                    + "\\n\\nYour order is saved in NexaMart."
+                    + "\\n\\nYour order is saved in Zarposh. Open My Orders to track it."
                 )
 
                 # Convert escaped line breaks into display line breaks.

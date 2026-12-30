@@ -129,6 +129,16 @@ def fake_request(customer):
     return SimpleNamespace(user=customer)
 
 
+def _quoted_discount(customer, quote, code):
+    if not code:
+        return Decimal("0.00")
+    if not isinstance(code, str) or len(code) > 50:
+        raise serializers.ValidationError({"coupon_code": "Invalid coupon."})
+    _, amount = get_coupon_discount(code=code.strip().upper(), customer=customer,
+                                    subtotal=quote["subtotal"], lock=False)
+    return amount
+
+
 def execute_customer_action(*, verified_customer_id, action, arguments):
     if action not in CUSTOMER_ACTIONS:
         raise serializers.ValidationError({"action": "Unsupported customer action."})
@@ -190,10 +200,14 @@ def execute_customer_action(*, verified_customer_id, action, arguments):
         cart = Cart.objects.filter(user=customer).first()
         cart_data = serialize_cart(cart) if cart is not None else {"lines": []}
         address_snapshot = {key: getattr(address, key) for key in ("recipient_name", "phone_number", "address_line_1", "address_line_2", "city", "province", "postal_code", "country")}
-        return {"message": "Live cart shipping quote; final totals may change if cart or discounts change.",
+        code = arguments.get("coupon_code", "")
+        discount = _quoted_discount(customer, quote, code)
+        total = max(quote["total_amount"] - discount, Decimal("0.00"))
+        return {"coupon_code": (code or "").strip().upper(), "discount_amount": str(discount),
+                "message": "Live cart shipping quote; final totals may change if cart or discounts change.",
                 "address_id": address.id, "shipping_method_code": quote["method"].code,
                 "payment_method": payment_method, "subtotal": str(quote["subtotal"]),
-                "shipping_fee": str(quote["shipping_fee"]), "total_amount": str(quote["total_amount"]),
+                "shipping_fee": str(quote["shipping_fee"]), "total_amount": str(total),
                 "free_shipping_applied": quote["free_shipping_applied"], "address_snapshot": address_snapshot,
                 "items": [{"product_title": line["product_title"], "quantity": line["quantity"]} for line in cart_data["lines"]],
                 "cart_id": cart_data.get("cart_id"),
@@ -246,8 +260,9 @@ def execute_customer_action(*, verified_customer_id, action, arguments):
                     raise serializers.ValidationError({"address_id": "Delivery address changed. Review the order again."})
                 fresh_quote = calculate_shipping_quote(customer=customer, address=locked_address,
                             method_code=values.get("shipping_method_code", ""), payment_method=values["payment_method"])
+                discount = _quoted_discount(customer, fresh_quote, values.get("coupon_code", ""))
                 try:
-                    totals_match = (Decimal(str(fresh_quote["total_amount"])) ==
+                    totals_match = (max(fresh_quote["total_amount"] - discount, Decimal("0.00")) ==
                                     Decimal(str(arguments.get("expected_total_amount"))))
                 except (ValueError, TypeError, ArithmeticError):
                     totals_match = False

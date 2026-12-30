@@ -44,7 +44,7 @@ def normalize(text):
 
 def is_start(text):
     value = normalize(text)
-    return any(phrase in value for phrase in START_PHRASES)
+    return value in {"checkout", "check out", "checkout kr do", "checkout shuru karo"} or any(phrase in value for phrase in START_PHRASES)
 
 def is_cancel(text):
     value = normalize(text)
@@ -178,14 +178,16 @@ def handle_turn(metadata, message, verified_customer):
         if choice.startswith("method "):
             choice = choice[7:].strip()
 
-        if not choice.isdecimal():
+        # Optionally enter a coupon together with the selected shipping method.
+        match = re.fullmatch(r"([0-9]{1,3})(?: (?:coupon |code )?([a-z0-9_-]{1,50}))?", choice)
+        if not match:
             return (
                 original,
                 "Shipping method number select karein, jaise 1.",
                 True,
             )
 
-        number = int(choice)
+        number = int(match[1])
 
         if number < 1 or number > len(methods):
             return (
@@ -199,6 +201,7 @@ def handle_turn(metadata, message, verified_customer):
         updated = dict(original)
         new_state = dict(state)
         new_state["shipping_method_code"] = method["code"]
+        new_state["coupon_code"] = (match[2] or "").upper()
         new_state["status"] = "shipping_selected"
         updated["in_chat_checkout_v1"] = new_state
 
@@ -212,17 +215,29 @@ def handle_turn(metadata, message, verified_customer):
         )
 
     if state.get("status") == "quote_ready":
-        if normalize(text) == "confirm order":
+        command = normalize(text)
+        coupon = re.fullmatch(r"(?:apply |lagao )?(?:coupon|code) ([a-z0-9_-]{1,50})(?: lagao| apply karo)?", command)
+        if coupon or command in {"remove coupon", "coupon hatao"}:
+            refreshed = dict(state, status="shipping_selected",
+                             coupon_code=coupon[1].upper() if coupon else "")
+            refreshed.pop("quote", None)
+            return dict(original, in_chat_checkout_v1=refreshed), "Updating total.", True
+        if command == "confirm order":
             return original, "Processing order confirmation.", True
 
         # Unrelated messages must use their normal capabilities.
         return original, None, False
 
     if state.get("status") == "shipping_selected":
+        if normalize(text) in {"retry shipping", "retry", "shipping options"}:
+            retry = dict(state, status="shipping_options", coupon_code="")
+            methods = retry.get("shipping_methods", [])
+            return dict(original, in_chat_checkout_v1=retry), "Select shipping again (e.g. 1 or 1 CODE):\n" + "\n".join(
+                f"{n}. {m['name']} - PKR {m['shipping_fee']}" for n,m in enumerate(methods,1)), True
         return (
             original,
             "Shipping selected. Final COD quote pending. "
-            "Order abhi place nahi hua.",
+            "Agar quote nahi aya to Retry Shipping likhein.",
             True,
         )
 
@@ -248,7 +263,7 @@ def handle_turn(metadata, message, verified_customer):
                 return (
                     original,
                     "Address already confirmed. "
-                    "Django saving is not connected yet.",
+                    "Please check the pending confirmation or use Cancel Checkout.",
                     True,
                 )
 
@@ -261,7 +276,7 @@ def handle_turn(metadata, message, verified_customer):
             return (
                 updated,
                 "Address details confirmed. "
-                "Next step: save this address in Django. "
+                "Approve saving this address to continue. "
                 "No order has been placed.",
                 True,
             )
@@ -306,14 +321,14 @@ def handle_turn(metadata, message, verified_customer):
     updated["in_chat_checkout_v1"] = state
 
     summary = (
-        "DELIVERY ADDRESS REVIEW\\n"
-        f"Name: {details['recipient_name']}\\n"
-        f"Phone: {details['phone_number']}\\n"
-        f"Address: {details['address_line_1']}\\n"
-        f"City: {details['city']}\\n"
-        f"Province: {details['province']}\\n"
-        "Country: Pakistan\\n"
-        "Payment: Cash on Delivery\\n\\n"
+        "DELIVERY ADDRESS REVIEW\n"
+        f"Name: {details['recipient_name']}\n"
+        f"Phone: {details['phone_number']}\n"
+        f"Address: {details['address_line_1']}\n"
+        f"City: {details['city']}\n"
+        f"Province: {details['province']}\n"
+        "Country: Pakistan\n"
+        "Payment: Cash on Delivery\n\n"
         "Reply Confirm Address to approve these details. "
         "No order has been placed."
     )

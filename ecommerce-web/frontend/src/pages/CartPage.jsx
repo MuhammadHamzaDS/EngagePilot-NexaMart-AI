@@ -261,7 +261,8 @@ function CartPage() {
                         {item.variant && (
                           <p>
                             Variant: {
-                              item.variant.name
+                              item.variant.variant_name
+                              || item.variant.name
                               || item.variant.sku
                             }
                           </p>

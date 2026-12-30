@@ -300,7 +300,7 @@ class TicketCreateSerializer(serializers.ModelSerializer):
                     "ticket": ticket,
                     "recipient_email": email,
                     "subject": (
-                        f"NexaMart Complaint Registered - "
+                        f"Zarposh Complaint Registered - "
                         f"{ticket.ticket_number}"
                     ),
                     "message": (
@@ -311,7 +311,7 @@ class TicketCreateSerializer(serializers.ModelSerializer):
                         f"Current Status: {ticket.status}\n\n"
                         f"Our support team will review your complaint "
                         f"and notify you when its status changes.\n\n"
-                        f"NexaMart Support Team"
+                        f"Zarposh Support Team"
                     ),
                 },
             )

@@ -1,5 +1,5 @@
 import {
-  StrictMode,
+  StrictMode, useEffect as useZpEffect,
 } from "react";
 
 import {
@@ -7,7 +7,7 @@ import {
 } from "react-dom/client";
 
 import {
-  BrowserRouter,
+  BrowserRouter, useNavigate as useZpNavigate,
 } from "react-router-dom";
 
 import App from "./App";
@@ -43,11 +43,34 @@ import "./styles/admin-shipping-rates.css";
 import "./styles/admin-store-settings.css";
 
 
+function ZarposhChatRoutes() {
+  const navigate = useZpNavigate();
+  useZpEffect(() => {
+    const pages = new Set(["/", "/products", "/products?gender=MEN", "/products?gender=WOMEN",
+      "/products?gender=KIDS", "/fashion-studio", "/virtual-try-on", "/account",
+      "/wishlist", "/cart", "/checkout", "/orders", "/returns", "/tickets", "/tickets/create",
+      "/coupons", "/shipments", "/size-finder", "/notifications", "/recently-viewed",
+      "/complete-my-look", "/digital-wardrobe", "/product-comparison", "/fabric-intelligence",
+      "/try-on-history", "/fashion-profile", "/color-advisor", "/reviews", "/security",
+      "/email-preferences", "/store-information"]);
+    function openPage(event) {
+      if (!pages.has(event.detail)) return;
+      event.preventDefault();
+      navigate(event.detail);
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("zarposh:open-page", openPage);
+    return () => window.removeEventListener("zarposh:open-page", openPage);
+  }, [navigate]);
+  return null;
+}
+
 createRoot(
   document.getElementById("root"),
 ).render(
   <StrictMode>
     <BrowserRouter>
+      <ZarposhChatRoutes />
       <StoreSettingsProvider>
         <AuthProvider>
           <AppDataProviders>
@@ -66,3 +89,5 @@ import "./zarposhRoyal/House.css";
 import "./zarposhArch/Arch.js";
 
 import "./zarposhStudio/studio.js";
+
+import "./zpProductMotion.js";

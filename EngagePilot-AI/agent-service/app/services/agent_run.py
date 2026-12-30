@@ -667,6 +667,7 @@ class AgentRunService:
                 if handled:
                     # Detect a NEW checkout, not a later checkout turn.
                     from app.services.checkout_dialogue import is_start
+                    from app.services.checkout_session import get_checkout
 
                     previous_checkout_state = (
                         current_metadata.get("in_chat_checkout_v1")
@@ -678,7 +679,7 @@ class AgentRunService:
                     )
 
                     initial_checkout = (
-                        not previous_checkout_state
+                        get_checkout(current_metadata) is None
                         and new_checkout_state.get("status") == "collecting"
                         and is_start(source_message.content)
                     )
@@ -752,7 +753,7 @@ class AgentRunService:
                         )
 
                     elif (
-                        previous_checkout.get("status") == "shipping_options"
+                        previous_checkout.get("status") in {"shipping_options", "quote_ready"}
                         and current_checkout.get("status") == "shipping_selected"
                     ):
                         checkout_result = AgentRouterResult(
@@ -762,6 +763,7 @@ class AgentRunService:
                             arguments={
                                 "address_id": current_checkout["selected_address_id"],
                                 "shipping_method_code": current_checkout["shipping_method_code"],
+                                "coupon_code": current_checkout.get("coupon_code", ""),
                                 "payment_method": "CASH_ON_DELIVERY",
                             },
                             normalized_user_request="Calculate final COD total",
@@ -775,7 +777,7 @@ class AgentRunService:
                     elif (
                         previous_checkout.get("status") == "quote_ready"
                         and current_checkout.get("status") == "quote_ready"
-                        and source_message.content.strip().casefold()
+                        and " ".join(source_message.content.casefold().split())
                         == "confirm order"
                     ):
                         from decimal import Decimal, InvalidOperation
@@ -868,6 +870,7 @@ class AgentRunService:
                                     "expected_lines": lines,
                                     "expected_address": snapshot,
                                     "expected_total_amount": str(amount),
+                                    "coupon_code": quote.get("coupon_code", ""),
                                 },
                                 normalized_user_request=(
                                     "Place my confirmed Cash on Delivery order"

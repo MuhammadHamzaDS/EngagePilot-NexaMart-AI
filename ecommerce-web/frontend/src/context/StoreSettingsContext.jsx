@@ -110,9 +110,7 @@ export function StoreSettingsProvider({
   }, [refreshStoreSettings]);
 
   useEffect(() => {
-    document.title =
-      storeSettings.store_name
-      || "ShopSphere";
+    document.title = "ZARPOSH ✦ Wear the Royalty";
 
     updateDocumentFavicon(
       storeSettings.favicon_url,

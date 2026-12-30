@@ -146,69 +146,43 @@ def send_order_placed_email(*, order):
         customer
     )
 
-    subject = (
-        f"Order received - "
-        f"{order.order_number}"
+    from html import escape
+    if not store_name or store_name.strip().casefold() in {"nexamart", "ecommerce store"}:
+        store_name = "Zarposh"
+    subject = f"{store_name} | Order received - {order.order_number}"
+    rows = [
+        ("Order number", order.order_number),
+        ("Status", order.get_status_display()),
+        ("Payment", order.get_payment_method_display()),
+    ]
+    rows.extend((f"{item.product_name} × {item.quantity}", f"PKR {item.line_total}")
+                for item in order.items.all())
+    rows.extend([
+        ("Subtotal", f"PKR {order.subtotal}"),
+        ("Delivery", f"PKR {order.shipping_fee}"),
+        ("Discount", f"PKR {order.discount_amount}"),
+        ("Total", f"PKR {order.total_amount}"),
+        ("Deliver to", ", ".join(str(v) for v in (
+            order.address_line_1, order.address_line_2, order.city, order.province,
+            order.postal_code, order.country) if v)),
+        ("Support", support_email),
+    ])
+    message = (f"Hello {customer_name},\nThank you for shopping with {store_name}. "
+               "We received your order.\n\n" +
+               "\n".join(f"{label}: {value}" for label, value in rows))
+    body = "".join(
+        f'<tr><td style="padding:9px;border-bottom:1px solid #e4d4bf">{escape(str(label))}</td>'
+        f'<td style="padding:9px;border-bottom:1px solid #e4d4bf">{escape(str(value))}</td></tr>'
+        for label, value in rows
     )
-
-    message = (
-        f"Hello {customer_name},\n\n"
-        f"Thank you for shopping with {store_name}.\n\n"
-        f"Your order has been received successfully.\n\n"
-        f"Order number: {order.order_number}\n"
-        f"Order status: {order.get_status_display()}\n"
-        f"Payment method: "
-        f"{order.get_payment_method_display()}\n"
-        f"Payment status: "
-        f"{order.get_payment_status_display()}\n"
-        f"Subtotal: {order.subtotal}\n"
-        f"Shipping fee: {order.shipping_fee}\n"
-        f"Discount: {order.discount_amount}\n"
-        f"Total amount: {order.total_amount}\n\n"
-        f"Delivery address:\n"
-        f"{order.address_line_1}\n"
-        f"{order.city}, {order.province}\n"
-        f"{order.country}\n\n"
-        f"Support: {support_email}"
+    html_message = (
+        '<div style="max-width:580px;margin:auto;background:#fff9ef;color:#341019;font:16px Arial">'
+        '<div style="padding:22px;background:#400d19;color:#ffe2a6;font:28px Georgia">'
+        f'{escape(str(store_name))}</div><div style="padding:22px"><h2>Order received</h2>'
+        f'<p>Hello {escape(str(customer_name))}, thank you for your order.</p>'
+        f'<table width="100%" cellspacing="0">{body}</table>'
+        '<p>Sign in and open My Orders to track your order.</p></div></div>'
     )
-
-    html_message = f"""
-    <h2>Order Received</h2>
-    <p>Hello {customer_name},</p>
-
-    <p>
-        Thank you for shopping with
-        <strong>{store_name}</strong>.
-    </p>
-
-    <p>
-        Your order has been received successfully.
-    </p>
-
-    <table cellpadding="6">
-        <tr>
-            <td><strong>Order number</strong></td>
-            <td>{order.order_number}</td>
-        </tr>
-        <tr>
-            <td><strong>Status</strong></td>
-            <td>{order.get_status_display()}</td>
-        </tr>
-        <tr>
-            <td><strong>Payment method</strong></td>
-            <td>{order.get_payment_method_display()}</td>
-        </tr>
-        <tr>
-            <td><strong>Total</strong></td>
-            <td>{order.total_amount}</td>
-        </tr>
-    </table>
-
-    <p>
-        Support:
-        {support_email}
-    </p>
-    """
 
     return send_transactional_email(
         email_type=(

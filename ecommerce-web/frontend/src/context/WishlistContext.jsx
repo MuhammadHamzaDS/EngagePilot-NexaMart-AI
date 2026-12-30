@@ -114,6 +114,13 @@ export function WishlistProvider({
     refreshWishlist,
   ]);
 
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    const sync = () => { refreshWishlist().catch(() => {}); };
+    window.addEventListener("zarposh:wishlist-changed", sync);
+    return () => window.removeEventListener("zarposh:wishlist-changed", sync);
+  }, [isAuthenticated, refreshWishlist]);
+
   const getWishlistItem =
     useCallback(
       (productId) =>
